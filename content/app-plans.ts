@@ -705,8 +705,10 @@ export const appPlans: Record<Locale, AppPlans> = {
          "Free for 3 months" and a price is read, not recited. The Terms spell
          it out in words, which is where the detail belongs. */
       priceNote: "for 3 months",
-      /* Her line, 5 December 2026, word for word. */
-      priceDetail: "For each child, starting the day you add them.",
+      /* Her line, 5 December 2026. She first wrote "starting the day you add
+         them" and changed it the same day: "them" for a child is the one
+         pronoun her copy rules rule out, on every page, in both languages. */
+      priceDetail: "For each child, starting the day you add that child.",
       /* Her words, 23 October 2026 (onboarding.choose.school). */
       heading: "Understand your child’s report cards.",
       includes: [
