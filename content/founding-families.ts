@@ -169,7 +169,10 @@ export const checkoutReady = CHECKOUT_URL !== "";
  * one-time code Stripe sends her. Needed for online cancellation (California
  * Bus. & Prof. Code 17602(d) requires it for online sign-ups).
  */
-export const MANAGE_URL = "https://billing.stripe.com/p/login/eVq00igzb9Zj6Qz5k4e7m00";
+/* MOVED 5 December 2026 to content/manage-url.ts, and it must not come back.
+   components/footer.tsx is a client component in the root layout, so importing
+   one string from this file sent the whole file to the browser on every page,
+   prices and all. That file says the rest. Import MANAGE_URL from there. */
 
 export const TERMS_PATH = "/terms-of-service";
 

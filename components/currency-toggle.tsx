@@ -6,7 +6,9 @@ import type { Locale } from "@/content/i18n";
  * The three currency buttons, in one place.
  *
  * Her brief, 28 October 2026: "Reuse any existing selector rather than creating
- * a duplicate." One already existed, inside components/offer-price.tsx, built
+ * a duplicate." One already existed, inside components/offer-price.tsx (now
+ * deleted, 5 December 2026: nothing imported it and it existed only to render
+ * the paused Founding Families prices), built
  * for the Founding Families offer on 1 October. That component is not rendered
  * anywhere today (sales paused, 2 October) but it is intact and ready, and the
  * app plans need the same control with a different price under it.

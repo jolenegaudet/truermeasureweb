@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SocialLinks } from "@/components/social-links";
 import { SHOW_EU_WITHDRAWAL } from "@/content/availability";
-import { MANAGE_URL } from "@/content/founding-families";
+import { MANAGE_URL } from "@/content/manage-url";
 import { localeFromPath, shell } from "@/content/i18n";
 
 /**

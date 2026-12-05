@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { WithdrawalForm } from "@/components/withdrawal-form";
-import { MANAGE_URL } from "@/content/founding-families";
+import { MANAGE_URL } from "@/content/manage-url";
 import { alternatesFor } from "@/content/i18n";
 
 export const metadata: Metadata = {
