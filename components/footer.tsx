@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SocialLinks } from "@/components/social-links";
-import { SHOW_EU_WITHDRAWAL } from "@/content/availability";
+import { SHOW_EU_WITHDRAWAL, SUPPORT_EMAIL } from "@/content/availability";
 import { MANAGE_URL } from "@/content/manage-url";
 import { localeFromPath, shell } from "@/content/i18n";
 
@@ -98,6 +98,24 @@ export default function Footer() {
             {t.withdraw}
           </Link>
         )}
+        {/* HOW TO REACH A PERSON, her instruction of 5 December 2026: "Add a
+            contact email, support@truermeasure.com, to the footer of every
+            marketing page, English and French, unless it's already there." It
+            was not. It appeared on two pages only, inside the "Join the list"
+            mailto in the plan section, and nowhere at all on /learn,
+            /inner-circle or any legal page.
+
+            THE LINK TEXT IS THE ADDRESS, in both languages. A label would have
+            to be written twice and translated once, and "Contact us" tells a
+            reader less than the address does: this way they can see where it
+            goes before they click, and copy it without opening a mail client.
+
+            One definition, imported rather than retyped: the same constant the
+            Québec and EU line uses for its mailto. An address written twice is
+            an address that will be changed once. */}
+        <a href={`mailto:${SUPPORT_EMAIL}`} className={link}>
+          {SUPPORT_EMAIL}
+        </a>
         <span>
           © {new Date().getFullYear()} {t.rights}
         </span>
