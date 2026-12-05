@@ -241,15 +241,21 @@ export function PlanCards({
                  United States CA$47 for about 650ms before it corrected, and a
                  false price is worse than a slow one. */
               prices.map((p) => {
+                /* Pulled out of `p` so TypeScript carries the narrowing into
+                   the note below, where the yearly figures need a number and
+                   not `number | null`. Reading it off `p.amount` again inside
+                   the JSX loses it: nothing tells the compiler that a rendered
+                   `amount` means the amount was set. */
+                const set = p.amount;
                 const amount =
-                  p.amount === null
+                  set === null
                     ? null
-                    : money(p.symbol, yearly ? yearlyAmount(p.amount) : p.amount);
+                    : money(p.symbol, yearly ? yearlyAmount(set) : set);
                 const tax =
                   p.tax === "inclusive" ? t.taxInclusive : t.taxExclusive;
                 return (
                   <div key={p.code} data-tm-price={p.code}>
-                    {amount ? (
+                    {amount !== null && set !== null ? (
                       <>
                         <div
                           className="font-heading text-parchment"
@@ -264,14 +270,23 @@ export function PlanCards({
                           className="mt-[7px] font-sans text-muted"
                           style={{ fontSize: 11, lineHeight: 1.45 }}
                         >
-                          {yearly && p.amount !== null
+                          {/* Yearly view: what it works out to monthly and
+                              what it saves. Monthly view: the yearly total, so
+                              the whole offer is on the card without touching
+                              the toggle, which is her instruction of 5
+                              December 2026. Both come from `p.amount` through
+                              the same two helpers, so there is still one price
+                              per currency in this codebase. */}
+                          {yearly
                             ? t.yearlyNote(
-                                money(p.symbol, monthlyEquivalent(p.amount)),
-                                money(p.symbol, yearlySaving(p.amount)),
+                                money(p.symbol, monthlyEquivalent(set)),
+                                money(p.symbol, yearlySaving(set)),
                               ) +
                               " " +
                               tax
-                            : tax}
+                            : t.orYearly(money(p.symbol, yearlyAmount(set))) +
+                              " " +
+                              tax}
                         </div>
                       </>
                     ) : (
@@ -334,6 +349,24 @@ export function PlanCards({
               {t.demoNote}
             </p>
           )}
+          {/* HOW TO CANCEL, under the button that starts the subscription. Her
+              instruction of 5 December 2026 put it here: "the pricing section
+              and the main buttons' surrounding text".
+
+              AFTER the button, not before it, so it does not move. She
+              measured this card at 390px on 2 November to get the price, the
+              billing choice and the button inside the first screen of a 667px
+              phone in both languages, and text added above the button would
+              undo that work.
+
+              Not behind SHOW_PRICES: it is a term, not an amount, and it is
+              true whether or not the build carries approved prices. */}
+          <p
+            className="mt-[10px] text-parchment/60"
+            style={{ fontSize: 11, lineHeight: 1.5 }}
+          >
+            {t.paid.cancelLine}
+          </p>
         </div>
 
         {/* 2. School · Free — one card, whole, as it has always been.
@@ -346,12 +379,34 @@ export function PlanCards({
           <div className="text-[12px] font-semibold uppercase tracking-[0.22em] text-rose">
             {t.free.eyebrow}
           </div>
+          {/* "Free for 3 months", her instruction of 5 December 2026, set the
+              way the paid card sets "CA$47 / month": the word large, the term
+              small beside it. Same two elements, same sizes, so the cards still
+              scan alike, and the line reads as one phrase.
+
+              It said "Free" alone until today, which did not match the Terms a
+              parent agrees to on the way in: section 1 gives School free for
+              three months from the day a child is added, once for each child.
+              The card is where the offer is made, so the card has to say it. */}
           <div
             className="font-heading mt-2 text-bark"
             style={{ fontSize: 36, lineHeight: 1.05 }}
           >
             {t.free.price}
+            <span className="ml-2 font-sans text-[13px] text-smoke">
+              {t.free.priceNote}
+            </span>
           </div>
+          {/* Who the three months belong to and when they start, her line of
+              5 December 2026. Directly under the price, at the paid card's
+              note size and spacing, so the same slot on both cards carries the
+              same kind of detail about the figure above it. */}
+          <p
+            className="mt-[7px] text-smoke"
+            style={{ fontSize: 11, lineHeight: 1.45 }}
+          >
+            {t.free.priceDetail}
+          </p>
           <p
             className="mt-[10px] text-smoke"
             style={{ fontSize: 12.5, lineHeight: 1.5 }}

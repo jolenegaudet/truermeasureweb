@@ -525,6 +525,40 @@ type AppPlans = {
   free: {
     eyebrow: string;
     price: string;
+    /**
+     * "for 3 months", the qualifier beside the word Free.
+     *
+     * Added 5 December 2026 on her instruction: "make 'Free' (on this site) and
+     * 'Free for 3 months' (in the app and terms) consistent: say 'Free for 3
+     * months' wherever the School plan is described."
+     *
+     * She is correcting a real mismatch, not a wording preference. The live
+     * Terms, section 1, say School is free for "three months from the day you
+     * add a child, once for each child", and this card said "Free" with nothing
+     * after it. A parent agreeing to those Terms was being shown a different
+     * offer on the way in.
+     *
+     * IT IS A SEPARATE FIELD so the card can set it the way the paid card sets
+     * "/ month": the amount large, the period small beside it. On screen the
+     * line reads "Free for 3 months" either way, but at 36px in a 340px card
+     * one string wraps after "for 3" and the two cards stop scanning alike.
+     * Keep them in step: this pairs with `perMonth` on the other card.
+     */
+    priceNote: string;
+    /**
+     * The line under "Free for 3 months", 5 December 2026.
+     *
+     * Her words: "Under 'Free for 3 months', add one short line: 'For each
+     * child, starting the day you add them.'" It closes the gap I flagged when
+     * the three months went on the card: the Terms give them per child and
+     * start the clock when a child is added, and a card that says three months
+     * and stops can be read as three months for the household.
+     *
+     * Terms section 1, for whoever changes this: free for "three months from
+     * the day you add a child, once for each child". Section 3 says the same
+     * from the other side: "Each child can use School free for three months."
+     */
+    priceDetail: string;
     heading: string;
     includes: string[];
     /** Her sentence that the free plan takes report cards and nothing else. */
@@ -554,6 +588,33 @@ type AppPlans = {
     cta: string;
     billing: string;
     cancel: string;
+    /**
+     * HOW TO CANCEL, under the paid button. Her line, 5 December 2026:
+     * "One plain line on cancelling: you can cancel any time in the app under
+     * Settings, or by emailing support@truermeasure.com, and access lasts to
+     * the end of the period you paid for."
+     *
+     * NOT THE SAME FIELD AS `cancel` ABOVE, and the difference matters. That
+     * one is her sentence of 20 October, which the APP shows on the purchase
+     * confirmation sheet; it is kept in this file for whoever wires these
+     * buttons and has never been rendered on the website. This one is for the
+     * website, and it is the first time the pricing section says how to cancel
+     * at all.
+     *
+     * CHECKED AGAINST THE LIVE TERMS before it went on the page, because a
+     * sales page promising a cancellation route the contract does not give is
+     * the worst kind of wrong. Terms section 4 says both routes in her order:
+     * "Cancel online at any time, in the app: open Settings and choose Cancel
+     * School & Life for that child… You can also cancel by emailing
+     * support@truermeasure.com", and "School & Life continues for that child
+     * until the end of the billing period you have already paid for."
+     *
+     * NO REFUND WORDING, her instruction the same day: "Do NOT add any refund
+     * wording; the refund sentence is deliberately left out until a lawyer
+     * provides it." The Terms' own "We do not refund part of a billing period"
+     * is deliberately not repeated here. Do not add it.
+     */
+    cancelLine: string;
   };
   perMonth: string;
   perYear: string;
@@ -563,6 +624,25 @@ type AppPlans = {
   yearlyWord: string;
   /** Under a yearly amount: what it comes to monthly, and what it saves. */
   yearlyNote: (monthly: string, saved: string) => string;
+  /**
+   * Under a MONTHLY amount: the same subscription's yearly total.
+   *
+   * Added 5 December 2026 on her instruction: "Show the yearly total using the
+   * site's existing computed price (currently about CA$507.60 a year). Don't
+   * hardcode a second copy of any price; reuse whatever the page already uses
+   * for each currency."
+   *
+   * So it takes the total as an argument and states no figure of its own. The
+   * caller builds it with `money(symbol, yearlyAmount(amount))`, the same two
+   * functions the yearly view has always used, on the same `amount` from
+   * content/app-prices.ts. There is one price per currency in this codebase and
+   * this does not make a second one: change the 47 and this line follows.
+   *
+   * Before today the yearly total existed on the card but only after a parent
+   * moved the billing toggle, so the monthly view was the whole offer as most
+   * people read it.
+   */
+  orYearly: (total: string) => string;
   /** Beside the amount, per currency: tax on top, or tax already inside. */
   taxExclusive: string;
   taxInclusive: string;
@@ -621,6 +701,12 @@ export const appPlans: Record<Locale, AppPlans> = {
     free: {
       eyebrow: "School",
       price: "Free",
+      /* "for 3 months", 5 December 2026. Her digit, not "three": she wrote
+         "Free for 3 months" and a price is read, not recited. The Terms spell
+         it out in words, which is where the detail belongs. */
+      priceNote: "for 3 months",
+      /* Her line, 5 December 2026, word for word. */
+      priceDetail: "For each child, starting the day you add them.",
       /* Her words, 23 October 2026 (onboarding.choose.school). */
       heading: "Understand your child’s report cards.",
       includes: [
@@ -671,9 +757,15 @@ export const appPlans: Record<Locale, AppPlans> = {
       tagline: "Get the Truer Measure.",
       cta: "School and Life",
       billing: "Pay monthly or yearly.",
-      /* Her cancel sentence, 20 October 2026, in her words. */
+      /* Her cancel sentence, 20 October 2026, in her words. The app shows this
+         one; the website shows cancelLine below. */
       cancel:
         "Cancel any time. School & Life stays until the end of the paid period, and everything you added stays with you.",
+      /* Her line of 5 December 2026, word for word, with a capital at the
+         front. Left as one sentence on purpose: it is hers, and three short
+         ones under a button read as three separate warnings. */
+      cancelLine:
+        "You can cancel any time in the app under Settings, or by emailing support@truermeasure.com, and access lasts to the end of the period you paid for.",
     },
 
     perMonth: "/ month",
@@ -683,6 +775,7 @@ export const appPlans: Record<Locale, AppPlans> = {
     yearlyWord: "Yearly",
     yearlyNote: (monthly, saved) =>
       `${monthly} a month, paid once a year. You save ${saved}.`,
+    orYearly: (total) => `Or ${total} a year.`,
     taxExclusive: "Plus applicable taxes.",
     taxInclusive: "VAT included.",
     priceToBeConfirmed: "Price to be confirmed",
@@ -761,6 +854,13 @@ export const appPlans: Record<Locale, AppPlans> = {
     free: {
       eyebrow: "École",
       price: "Gratuit",
+      /* "pendant 3 mois", 5 December 2026, with the English. "Gratuit 3 mois"
+         would fit the slot better and is how a price tag would say it, but it
+         drops the preposition French needs to stay a sentence fragment rather
+         than a label. */
+      priceNote: "pendant 3 mois",
+      /* Her French, 5 December 2026, with the file's curly apostrophe. */
+      priceDetail: "Pour chaque enfant, à partir du jour où vous l’ajoutez.",
       heading: "Comprenez les bulletins de votre enfant.",
       includes: [
         "Ajoutez un bulletin, en PDF ou en photo.",
@@ -794,6 +894,14 @@ export const appPlans: Record<Locale, AppPlans> = {
       billing: "Payez au mois ou à l’année.",
       cancel:
         "Annulez quand vous voulez. École et vie reste jusqu’à la fin de la période payée, et tout ce que vous avez ajouté reste avec vous.",
+      /* SETTINGS STAYS IN ENGLISH, and that is deliberate. The app's interface
+         is English only, so "sous Réglages" would send a French parent looking
+         for a label that is not on the screen. The word is the thing to tap,
+         so it is quoted as it appears there, the way a French manual names an
+         English button. Translate it the day the app has a French interface,
+         and not before. */
+      cancelLine:
+        "Vous pouvez annuler à tout moment dans l’application, sous Settings, ou en écrivant à support@truermeasure.com, et l’accès se poursuit jusqu’à la fin de la période payée.",
     },
 
     perMonth: "/ mois",
@@ -803,6 +911,7 @@ export const appPlans: Record<Locale, AppPlans> = {
     yearlyWord: "Par année",
     yearlyNote: (monthly, saved) =>
       `${monthly} par mois, payé une fois par année. Vous économisez ${saved}.`,
+    orYearly: (total) => `Ou ${total} par année.`,
     taxExclusive: "Plus les taxes applicables.",
     taxInclusive: "TVA incluse.",
     priceToBeConfirmed: "Prix à confirmer",
