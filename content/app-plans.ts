@@ -793,6 +793,28 @@ type AppPlans = {
      * is deliberately not repeated here. Do not add it.
      */
     cancelLine: string;
+    /**
+     * Beside the price: that it renews by itself. Her sentence, 5 December
+     * 2026, given exactly.
+     *
+     * CHECKED AGAINST THE LIVE TERMS before it went on the page, because a
+     * price card that is silent about renewal is the kind of silence a
+     * regulator reads as a dark pattern. Terms section 2: "Your School & Life
+     * subscription renews automatically at the start of each billing period,
+     * monthly or yearly, and your card is charged again unless you cancel
+     * first." Her line is that sentence in nine words.
+     *
+     * IT GOES WITH THE PRICE, NOT WITH THE CANCEL LINE under the button. A
+     * parent decides at the amount, and "47 a month" and "it will keep
+     * charging" are one fact, not two. `cancelLine` then says how to stop,
+     * which is the next question and not the same one.
+     *
+     * NOTHING ABOUT REMINDERS. The Terms give one before a yearly renewal and
+     * none before a monthly one; that is a real difference and it is not
+     * something to compress into a note beside a price. It stays where a
+     * parent reads it in full.
+     */
+    renews: string;
   };
   perMonth: string;
   perYear: string;
@@ -977,6 +999,8 @@ export const appPlans: Record<Locale, AppPlans> = {
          ones under a button read as three separate warnings. */
       cancelLine:
         "You can cancel any time in the app under Settings, or by emailing support@truermeasure.com, and access lasts to the end of the period you paid for.",
+      /* Her sentence, 5 December 2026, word for word. */
+      renews: "Renews automatically unless you cancel.",
     },
 
     perMonth: "/ month",
@@ -1150,6 +1174,8 @@ export const appPlans: Record<Locale, AppPlans> = {
          and not before. */
       cancelLine:
         "Vous pouvez annuler à tout moment dans l’application, sous Settings, ou en écrivant à support@truermeasure.com, et l’accès se poursuit jusqu’à la fin de la période payée.",
+      /* Her sentence, word for word. */
+      renews: "Se renouvelle automatiquement, sauf si vous annulez.",
     },
 
     perMonth: "/ mois",

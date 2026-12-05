@@ -326,8 +326,27 @@ export function PlanCards({
             </div>
           )}
 
+          {/* THAT IT RENEWS BY ITSELF, her sentence of 5 December 2026, with
+              the price rather than with the cancel line under the button. A
+              parent decides at the amount, and "47 a month" and "it keeps
+              charging" are one fact rather than two; the cancel line then
+              answers the next question, which is how to stop.
+
+              Above `covers` because it is about the money and `covers` is
+              about the child, and the group reads price, terms, scope.
+
+              The live Terms, section 2, say the same thing at length: the
+              subscription renews automatically at the start of each billing
+              period and the card is charged again unless it is cancelled
+              first. */}
           <p
             className="mt-4 text-parchment/70"
+            style={{ fontSize: 12.5, lineHeight: 1.5 }}
+          >
+            {t.paid.renews}
+          </p>
+          <p
+            className="mt-[6px] text-parchment/70"
             style={{ fontSize: 12.5, lineHeight: 1.5 }}
           >
             {t.covers}
