@@ -428,6 +428,22 @@ export function PlanCards({
           >
             {t.free.priceDetail}
           </p>
+          {/* AND WHAT HAPPENS ON DAY 91, her two sentences of 5 December 2026,
+              directly under the line that says when the three months start.
+              The card named the beginning of the free period and said nothing
+              about its end, which left a parent to guess whether the record
+              locks or goes. It does neither: Terms section 1 keeps it readable
+              and exportable and stops only new additions.
+
+              Same size and colour as the line above it, one step further from
+              the price, because the two belong to each other: when it starts,
+              then what it becomes. */}
+          <p
+            className="mt-[7px] text-smoke"
+            style={{ fontSize: 11, lineHeight: 1.45 }}
+          >
+            {t.free.priceAfter}
+          </p>
           <p
             className="mt-[10px] text-smoke"
             style={{ fontSize: 12.5, lineHeight: 1.5 }}

@@ -712,6 +712,29 @@ type AppPlans = {
      */
     priceDetail: string;
     /**
+     * WHAT HAPPENS WHEN THE THREE MONTHS END, under `priceDetail`. Her two
+     * sentences, 5 December 2026, given exactly and used exactly.
+     *
+     * The card said when the free period starts and for whom, and stopped
+     * there. A parent could reasonably read that as the record locking, or
+     * disappearing, on day 91. It does neither, and the Terms have always said
+     * so; this is the first time the offer says it.
+     *
+     * CHECKED AGAINST THE LIVE TERMS before it went on the page, the same way
+     * the renewal and cancellation lines were. Section 1: "After those three
+     * months, that child's record stays in your account for you to read and
+     * export, and nothing new can be added until you start School & Life for
+     * them." Section 4 repeats it from the other side, for a subscription that
+     * ends, and section 7 again for a payment that fails. Her two sentences are
+     * that paragraph in twenty words, with nothing added to it.
+     *
+     * THE FRENCH NAMES THE PLAN THE WAY /fr NAMES IT. She wrote "École et Vie"
+     * and asked for "the French plan name exactly as the /fr pages already
+     * write it", which is "École et vie", lowercase v, as in `paid.eyebrow` and
+     * `paid.cta` below. One plan, one spelling, on one page.
+     */
+    priceAfter: string;
+    /**
      * RETIRED 5 December 2026. Nothing renders this.
      *
      * It was the heading over the free card's four bullets: "Understand your
@@ -940,6 +963,11 @@ export const appPlans: Record<Locale, AppPlans> = {
          them" and changed it the same day: "them" for a child is the one
          pronoun her copy rules rule out, on every page, in both languages. */
       priceDetail: "For each child, starting the day you add that child.",
+      /* Her two sentences, 5 December 2026, word for word. They match Terms
+         section 1: the record stays readable and exportable, and only adding
+         stops. */
+      priceAfter:
+        "After 3 months, you can still read and export everything. To keep adding, switch to School & Life.",
       /* Her words, 23 October 2026 (onboarding.choose.school). */
       heading: "Understand your child’s report cards.",
       includes: [
@@ -1133,6 +1161,12 @@ export const appPlans: Record<Locale, AppPlans> = {
       priceNote: "pendant 3 mois",
       /* Her French, 5 December 2026, with the file's curly apostrophe. */
       priceDetail: "Pour chaque enfant, à partir du jour où vous l’ajoutez.",
+      /* Her French, 5 December 2026, word for word, with the file's curly
+         apostrophe and the plan named as /fr names it: "École et vie". She
+         typed "École et Vie" and asked for the spelling the French pages
+         already use, which is this one. */
+      priceAfter:
+        "Après 3 mois, vous pouvez toujours consulter et exporter tout ce qui a été ajouté. Pour continuer à en ajouter, passez à École et vie.",
       heading: "Comprenez les bulletins de votre enfant.",
       includes: [
         "Ajoutez un bulletin, en PDF ou en photo.",
