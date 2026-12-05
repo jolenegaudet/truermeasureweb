@@ -93,8 +93,25 @@ const fr = readFileSync(join(OUT, "fr.html"), "utf8");
 /* ── Which build is this ──────────────────────────────────────────────────── */
 
 const hasAmounts = en.includes("CA$47") || en.includes("US$47");
-const onDemo = en.includes(DEMO);
-const kind = !hasAmounts ? "maintenance" : onDemo ? "review" : "launch";
+/* WHAT TELLS A REVIEW BUILD FROM A LAUNCH BUILD, rewritten 5 December 2026.
+ *
+ * It used to be "does the page mention the demo at all", which was a sound
+ * signal for as long as only a review build had any reason to. Her instruction
+ * that day put a "See a demo" button on the launch pages beside the real
+ * buttons, so the mere presence of the URL stopped meaning anything, and this
+ * script read the live launch build as a review build and then failed it
+ * against the wrong half of its own rules.
+ *
+ * The honest signal is where the PLAN BUTTONS go, which is the thing the two
+ * builds actually differ by. A launch build's plan links carry the currency
+ * handoff, because content/app-plans.ts only adds `?currency=` once the app
+ * host is set; a review build's buttons are the bare demo URL with no query at
+ * all, and the review branch below asserts exactly that. So the parameter is
+ * the signal, and it does not care how many other links on the page point at
+ * the demo.
+ */
+const toRegistration = /href="[^"]*[?&]currency=[^"]*"/.test(en);
+const kind = !hasAmounts ? "maintenance" : toRegistration ? "launch" : "review";
 
 console.log(`out/ is a ${kind.toUpperCase()} build.`);
 
@@ -483,9 +500,23 @@ const planSource = readFileSync(
   "utf8",
 );
 const planCtas = [...planSource.matchAll(/^\s*cta:\s*"([^"]+)"/gm)].map((m) => m[1]);
-if (planCtas.length < 4) {
+/* EXACTLY FOUR, not "at least four", tightened 5 December 2026.
+ *
+ * It was `< 4`, which meant a fifth `cta:` anywhere in that file passed the
+ * guard and then poisoned everything downstream: the four labels are read
+ * positionally, so an extra one shifted the French pair out of position and
+ * this script reported that it could not find both plan choices on the French
+ * home page. That is what happened the moment a "See a demo" button was added
+ * with a field called `cta`, and the symptom pointed nowhere near the cause.
+ *
+ * Four is the real number: free and paid, English and French. Any other count
+ * means this file's shape changed and the positional read below is no longer
+ * safe, so it stops here instead of guessing. */
+if (planCtas.length !== 4) {
   fail(
-    `content/app-plans.ts: expected four button labels (free and paid, EN and FR), found ${planCtas.length}`,
+    `content/app-plans.ts: expected exactly four button labels (free and paid, ` +
+      `EN and FR), found ${planCtas.length}: ${planCtas.join(", ")}. A non-plan ` +
+      `field called "cta" will do this; name it something else.`,
   );
 }
 /* `free: { … cta }` then `paid: { … cta }`, English block then French. */
@@ -538,11 +569,69 @@ if (kind === "launch") {
       }
     }
   }
+  /* THE DEMO IS LINKED ON PURPOSE from 5 December 2026, which is why this
+     stopped being a blanket ban.
+
+     It used to fail any launch page containing the demo URL at all, and that
+     was right while the demo was where the PLAN BUTTONS went: a launch build
+     whose buttons opened a demo would have taken a parent's intent to
+     subscribe and dropped it on a page where nobody can. Her instruction that
+     day asks for the opposite thing, a deliberate second action beside the
+     real buttons: "Link the live demo at https://demo.truermeasure.com from
+     the main call-to-action area."
+
+     So the check now says what it always meant. The plan buttons must point at
+     the app, which the --app-host loop above already proves for every button
+     label. What is forbidden here is the old NOTE, "Opens the demo in a new
+     tab.", because that sentence sat under the plan buttons and described
+     them; on a launch build it would now be a false statement about a button
+     that goes to registration. And the demo link must be a real link, not a
+     dead string. */
   for (const [html, lang] of [[en, "EN"], [fr, "FR"]]) {
     if (html.includes("Opens the demo") || html.includes("Ouvre la d")) {
-      fail(`the demo note is still on the ${lang} page`);
+      fail(
+        `the demo note is still on the ${lang} page: it described plan buttons ` +
+          `that now go to the app`,
+      );
     }
-    if (html.includes(DEMO)) fail(`the ${lang} page still links to the demo`);
+    if (!html.includes(`href="${DEMO}"`)) {
+      fail(`the ${lang} page does not link the demo (her instruction, 5 December 2026)`);
+    }
+  }
+  /* And no plan button may be the thing that links it. Belt and braces: the
+     host loop above checks the buttons by label, this checks from the other
+     direction, that the demo URL is never a plan button's href. */
+  for (const href of buttonHrefs) {
+    if (href === DEMO) fail(`a plan button points at the demo instead of the app`);
+  }
+
+  /* "WHAT YOU'LL SEE", her instruction of the same day, on the two product
+     pages. The frames are marked placeholders until she supplies screenshots,
+     so the marker is checked too: a frame that silently lost its label would
+     be an empty box on a sales page, which is worse than no section.
+
+     Her sentence naming the demo-only previews is checked here rather than on
+     the home page, because that is where the section is. It is the thing that
+     stops a parent coming back from the demo expecting a yearly report. */
+  for (const [file, lang, marker, note] of [
+    ["the-truer-measure.html", "EN", "Screenshot coming", "They are not in the app at launch."],
+    ["fr/the-truer-measure.html", "FR", "Capture d", "au lancement."],
+  ]) {
+    const path = join(OUT, ...file.split("/"));
+    if (!existsSync(path)) {
+      fail(`${file} is missing, so the demo section cannot be checked`);
+      continue;
+    }
+    const html = readFileSync(path, "utf8");
+    if (!html.includes(`href="${DEMO}"`)) {
+      fail(`the ${lang} product page does not link the demo`);
+    }
+    if (!html.includes(marker)) {
+      fail(`the ${lang} product page has no screenshot placeholders ("${marker}")`);
+    }
+    if (!html.includes(note)) {
+      fail(`the ${lang} product page is missing the demo-only sentence`);
+    }
   }
 } else {
   /* Review and maintenance both still go to the demo, and must say so. Her

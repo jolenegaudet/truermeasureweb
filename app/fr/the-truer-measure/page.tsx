@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { closing } from "@/content/founding-families";
 import { FrameworkList } from "@/components/framework-list";
 import { PlanCards } from "@/components/plan-cards";
+import { DemoPreview } from "@/components/demo-preview";
 import { APP_PRICES } from "@/content/app-prices";
 import { alternatesFor } from "@/content/i18n";
 
@@ -164,6 +165,19 @@ export default function FrenchHiddenReportCardPage() {
           <PlanCards locale="fr" prices={APP_PRICES} showEyebrow={false} />
         </div>
       </section>
+
+      {/* 2b. What you'll see, her instruction of 5 December 2026. It follows
+          the plans rather than preceding them: a parent who has just read the
+          price is the one who wants to look inside, and putting frames above
+          the cards would have pushed the price down the page. The section lives
+          on this page and not on the home page, to keep the phone view short
+          there; raised with her.
+
+          The frames are marked placeholders. No screenshot could be captured:
+          no Chrome extension is connected to this session, and the demo is a
+          JavaScript application whose HTML holds no screens to read. See
+          components/demo-preview.tsx. */}
+      <DemoPreview locale="fr" />
 
       {/* 3. Contrast */}
       <section className="bg-blush px-6 py-16 md:px-10 md:py-[100px]">

@@ -589,6 +589,61 @@ type AppPlans = {
    */
   compare: { free: string; paid: string };
   /**
+   * THE DEMO, linked on purpose from 5 December 2026.
+   *
+   * Her instruction: "Link the live demo at https://demo.truermeasure.com from
+   * the main call-to-action area (for example a 'See a demo' button next to the
+   * main buttons), on English and French pages. Add a short 'What you'll see'
+   * section with a sample report and a few screenshots from the demo."
+   *
+   * ── THIS IS NOT THE OLD DEMO WIRING ──────────────────────────────────────
+   *
+   * Until 9 November the plan BUTTONS went to the demo, because the customer
+   * app did not exist, and `demoNote` sat under each one saying so. That is
+   * over: the buttons go to registration and this is a second, smaller action
+   * beside them. `demoNote` must not come back on a launch build; it described
+   * the buttons, and on a launch build it would be false about them. The build
+   * check holds that.
+   *
+   * `demoOnly` is different and IS used here. It is her sentence naming the
+   * four things the demo shows that the app does not give a customer at launch,
+   * and linking the demo is exactly the situation it was written for: a parent
+   * who clicks through should not come back expecting a yearly report. It had
+   * been rendered nowhere since the buttons stopped going to the demo.
+   */
+  demo: {
+    /**
+     * The button beside the plan buttons.
+     *
+     * NOT NAMED `cta`, deliberately. scripts/check-launch-build.mjs harvests the
+     * plan buttons' labels by matching `cta:` in this file, so a second field
+     * with that name made this a fifth plan button: the check then compared the
+     * wrong four labels and reported that it could not find both plan choices
+     * on the French page. Keep plan-button labels the only `cta` here.
+     */
+    button: string;
+    /** The section heading, her words: "a short 'What you'll see' section". */
+    seeHeading: string;
+    /**
+     * The captions under the four frames, in order: the sample report first,
+     * then three screens.
+     *
+     * WHAT THESE MAY AND MAY NOT SAY. Every caption names something the app
+     * gives a paying customer at launch, checked against the plan copy in this
+     * file and against the app's own DEFERRED list. Nothing here says yearly
+     * report, resume, a page for your child or growth since last year: those
+     * four work in the demo and are hidden from a signed-in account, which is
+     * what `demoOnly` under the section exists to say.
+     *
+     * They also contain no sample content of their own. Her instruction:
+     * "Don't invent fake parent data." A caption describes the screen; the
+     * screen's own data arrives with the screenshot, from the demo.
+     */
+    shots: string[];
+    /** Inside each empty frame until she supplies the image. */
+    placeholder: string;
+  };
+  /**
    * What one subscription covers. Her decision of 29 October 2026: ONE CHILD,
    * replacing the per-account wording this file carried on 28 October. It sits
    * in the paid card's top group, beside the price, because it is part of
@@ -813,6 +868,18 @@ export const appPlans: Record<Locale, AppPlans> = {
         "Adds everyday moments, so you see strengths grow over time.",
     },
 
+    demo: {
+      button: "See a demo",
+      seeHeading: "What you’ll see",
+      shots: [
+        "A report card, explained in plain words.",
+        "Adding a report card. A PDF or a photo works.",
+        "A moment kept, and what it shows.",
+        "Reflect together: a few questions with your child.",
+      ],
+      placeholder: "Screenshot coming",
+    },
+
     covers: "One subscription covers one child.",
 
     free: {
@@ -988,6 +1055,18 @@ export const appPlans: Record<Locale, AppPlans> = {
       free: "Lit et explique les bulletins.",
       paid:
         "Ajoute les moments du quotidien, pour voir les forces grandir au fil du temps.",
+    },
+
+    demo: {
+      button: "Voir la démo",
+      seeHeading: "Ce que vous verrez",
+      shots: [
+        "Un bulletin, expliqué en mots simples.",
+        "L’ajout d’un bulletin, en PDF ou en photo.",
+        "Un moment gardé, et ce qu’il révèle.",
+        "Réfléchissez ensemble : quelques questions avec votre enfant.",
+      ],
+      placeholder: "Capture d’écran à venir",
     },
 
     covers: "Un abonnement couvre un enfant.",

@@ -9,6 +9,7 @@ import {
 import {
   CARRIES_CHOICE,
   DEFAULT_CURRENCY,
+  DEMO_URL,
   DEFAULT_INTERVAL,
   GOES_TO_DEMO,
   SHOW_PRICES,
@@ -474,6 +475,40 @@ export function PlanCards({
             </p>
           </div>
         </div>
+      </div>
+
+      {/* ---------- See a demo ---------- */}
+      {/* Her instruction of 5 December 2026: "Link the live demo at
+          https://demo.truermeasure.com from the main call-to-action area (for
+          example a 'See a demo' button next to the main buttons)."
+
+          BESIDE THE BUTTONS, NOT IN THE CARDS. One demo serves both plans, so a
+          third button inside each card would have been the same destination
+          twice, and anything added inside the paid card pushes the price, the
+          billing choice and the button down the first phone screen she measured
+          on 2 November. Directly under the two cards is as near as it gets
+          without costing that.
+
+          Quieter than either plan button on purpose: it is an outlined text
+          link in the cards' own button shape, not a third thing competing with
+          the two that lead to registration. The styling is the free card's
+          button, one size down.
+
+          It opens in a new tab, so a parent who goes to look does not lose the
+          page with the prices on it. There is deliberately no "opens in a new
+          tab" note: that sentence exists in this codebase as `demoNote`, it
+          described the plan buttons when THEY went to the demo, and putting it
+          back would be a false statement about buttons that now go to
+          registration. Raised with her instead of invented around. */}
+      <div className="mt-6 text-center">
+        <a
+          href={DEMO_URL}
+          target="_blank"
+          rel="noopener"
+          className="inline-block rounded-[2px] border border-border bg-transparent px-5 py-[11px] text-[11.5px] font-semibold uppercase tracking-[0.13em] text-dusk no-underline hover:border-rose hover:text-bark"
+        >
+          {t.demo.button}
+        </a>
       </div>
 
       {/* ---------- The difference, one line each, side by side ---------- */}
