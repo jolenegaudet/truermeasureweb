@@ -258,6 +258,10 @@ export const shell = {
       tagline: "The Truer Measure of a Child!",
       follow: "Follow along",
       terms: "Terms of Service",
+      /* No note on an English page: the document is in English and the link
+         says so by saying nothing. The field exists in both languages so the
+         footer can read it without a locale test; see the French one. */
+      termsNote: "",
       termsPath: "/terms-of-service",
       /* THE FOOTER NOW LINKS THE PRODUCT POLICY, her instruction of 4 December
          2026: "Point the footer's privacy link at the real product privacy
@@ -302,12 +306,30 @@ export const shell = {
       brand: "Une Juste Mesure",
       tagline: "La juste mesure d’un enfant !",
       follow: "Suivez-nous",
-      terms: "Conditions d’utilisation",
-      /* POINTS AT THE ENGLISH DOCUMENT, 9 November 2026. The French Terms came
-         down with her instruction and the translation does not exist yet, so a
-         French page's footer links the English contract rather than a 404.
-         Section 13 of the document says a French version will follow. Change
-         this back the day content/conditions-d-utilisation.mdx is routed. */
+      /* THE LABEL SAYS WHAT OPENS, her instruction of 5 December 2026: "On the
+         French pages, the footer link 'Conditions d'utilisation' goes to the
+         English terms page. Relabel it 'Terms of Service (English)' and add
+         one short French note next to it: 'Une version francaise s'en vient.'"
+
+         It read "Conditions d'utilisation" from the day the footer was written,
+         and had pointed at the English document since 9 November, when the
+         French Terms came down and the translation did not exist. So a French
+         reader was promised a French contract by the label and handed an
+         English one by the link. The label is now in English because the
+         document is, which is the whole point: the language of the label is
+         the warning.
+
+         THE NOTE IS NAVIGATION COPY, NOT LEGAL TEXT. Her instruction the same
+         day: "Don't write or translate any legal text." Both strings are hers,
+         word for word, and nothing here paraphrases, summarises or translates a
+         line of the Terms. The document itself already says a French version
+         will follow, in its own section 13, and that sentence is untouched.
+
+         Change both the day content/conditions-d-utilisation.mdx is routed:
+         the label goes back to "Conditions d'utilisation", the note goes to
+         "", and termsPath goes to the French route. */
+      terms: "Terms of Service (English)",
+      termsNote: "Une version française s’en vient.",
       termsPath: "/terms-of-service",
       /* POINTS AT THE ENGLISH DOCUMENT, 4 December 2026, the same way termsPath
          above does and for the same reason: her instruction was to point this

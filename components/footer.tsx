@@ -62,9 +62,21 @@ export default function Footer() {
       </div>
 
       <div className="mx-auto mt-10 flex max-w-[1180px] flex-wrap items-center justify-center gap-x-7 gap-y-2 border-t border-charcoal pt-6 text-center text-[12px] tracking-[0.04em] text-subdued">
-        <Link href={t.termsPath} className={link}>
-          {t.terms}
-        </Link>
+        {/* The Terms, with the note beside it on a French page. Her
+            instruction of 5 December 2026 asked for the note "next to it", so
+            the two share one flex item: the row wraps, and a note that wrapped
+            away from its link would read as a remark about whatever it landed
+            beside. Dimmer than the link and not hoverable, so it is plainly
+            not a second destination. content/i18n.ts says why the French label
+            is in English. */}
+        <span className="inline-flex flex-wrap items-baseline justify-center gap-x-2">
+          <Link href={t.termsPath} className={link}>
+            {t.terms}
+          </Link>
+          {t.termsNote && (
+            <span className="text-subdued/70">{t.termsNote}</span>
+          )}
+        </span>
         <Link href={t.privacyPath} className={link}>
           {t.privacy}
         </Link>
