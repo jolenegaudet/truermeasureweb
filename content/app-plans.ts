@@ -633,6 +633,20 @@ type AppPlans = {
      * from the other side: "Each child can use School free for three months."
      */
     priceDetail: string;
+    /**
+     * RETIRED 5 December 2026. Nothing renders this.
+     *
+     * It was the heading over the free card's four bullets: "Understand your
+     * child's report cards." Her instruction, after I reported what the new
+     * side-by-side block repeats: "Cut the two list headings." The block under
+     * the cards now says the same thing in a place where both plans are
+     * visible at once, and the bullets carry the detail a heading never did.
+     *
+     * KEPT, not deleted, like `sectionHeading` above and for the same reason:
+     * these are her own words, from the app's onboarding (plan.choose.school,
+     * 23 October 2026), and the app still shows them there. Delete this field
+     * only once it is clear no heading is coming back to this card.
+     */
     heading: string;
     includes: string[];
     /** Her sentence that the free plan takes report cards and nothing else. */
@@ -655,6 +669,18 @@ type AppPlans = {
      * reason to read the amount, so it comes before the amount.
      */
     promise: string;
+    /**
+     * RETIRED 5 December 2026 with the free card's, same instruction. Nothing
+     * renders this.
+     *
+     * It was "See what everyday moments show.", over the paid card's bullets.
+     * The side-by-side block now makes that point against the free plan
+     * instead of on its own, which is what she asked the comparison to do.
+     *
+     * Not to be confused with `promise` above it, which is still on the card,
+     * at the top, over the price: "See what grades don't show." That one is
+     * the reason to read the amount and it stays.
+     */
     heading: string;
     plus: string;
     includes: string[];

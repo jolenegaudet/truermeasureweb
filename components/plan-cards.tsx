@@ -432,13 +432,14 @@ export function PlanCards({
           )}
 
           {/* What it is, under the action rather than above it. */}
+          {/* THE LIST HEADING CAME OFF, 5 December 2026. It said "Understand
+              your child's report cards." and the side-by-side block under the
+              cards now says the same thing in a place where both plans are
+              visible at once. Her instruction after I reported the overlap:
+              "Cut the two list headings." The four bullets carry the detail
+              the heading never did. Her sentence is kept, retired, in
+              content/app-plans.ts. */}
           <div className="mt-6 flex-1 border-t border-border pt-5 text-left">
-            <h3
-              className="font-heading font-medium text-bark"
-              style={{ fontSize: 20, lineHeight: 1.2 }}
-            >
-              {t.free.heading}
-            </h3>
             <Bullets items={t.free.includes} tone="light" />
           </div>
         </div>
@@ -452,14 +453,14 @@ export function PlanCards({
             <div className="mb-3 text-[12px] font-semibold uppercase tracking-[0.22em] text-rose-dark md:hidden">
               {t.paid.eyebrow}
             </div>
-            <h3
-              className="font-heading font-medium text-parchment"
-              style={{ fontSize: 20, lineHeight: 1.2 }}
-            >
-              {t.paid.heading}
-            </h3>
+            {/* THE LIST HEADING CAME OFF with the free card's, same
+                instruction. It said "See what everyday moments show.", which
+                the side-by-side block now says against the free plan rather
+                than on its own. `plus` loses its mt-3 with it: that margin
+                was the gap under the heading, and without it the line would
+                have floated below the rule. */}
             <p
-              className="mt-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-rose-dark"
+              className="text-[11px] font-semibold uppercase tracking-[0.16em] text-rose-dark"
               style={{ lineHeight: 1.4 }}
             >
               {t.paid.plus}
