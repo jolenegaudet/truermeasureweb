@@ -504,6 +504,25 @@ export function PlanCards({
       >
         {t.englishOnly}
       </p>
+      {/* WHAT HAPPENS TO A FRENCH REPORT CARD, her line of 5 December 2026,
+          directly under the sentence above and tight against it so the two
+          read as one note about language rather than two unrelated remarks.
+
+          She confirmed the behaviour before this went on the page: the app
+          reads French report cards, and the explanation comes back in English
+          for now. Both halves are here because accepting the document and
+          answering in the parent's language are different promises and only
+          the first is kept today.
+
+          The four French bullets stay as they are, her instruction. So on /fr
+          this is the only line that says which language an explanation
+          arrives in. */}
+      <p
+        className="mx-auto mt-[6px] max-w-[680px] text-center text-smoke"
+        style={{ fontSize: 12.5, lineHeight: 1.55 }}
+      >
+        {t.reportCardLanguage}
+      </p>
 
       {/* ---------- Her two closing lines ---------- */}
       {/* Her brief of 2 November: these two lines, "displayed once as a shared

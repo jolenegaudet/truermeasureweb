@@ -536,6 +536,28 @@ type AppPlans = {
    */
   englishOnly: string;
   /**
+   * What happens to a French report card, directly under `englishOnly`. Her
+   * wording, 5 December 2026, given exactly and used exactly.
+   *
+   * She confirmed the behaviour that day, which is what the previous sentence
+   * was deliberately silent about: "the app reads French report cards, and the
+   * explanation comes back in English for now."
+   *
+   * TWO FACTS, AND THE SECOND ONE IS THE POINT. Accepting the document and
+   * answering in the parent's language are different promises, and only the
+   * first is kept today. Saying so here is what makes the French card's second
+   * bullet readable: "Recevez une explication en mots simples" is a promise
+   * about output, in French, with no language named, and on its own a French
+   * parent reads it as a French explanation. Her instruction is to leave that
+   * bullet alone, so this line is where the answer lives. Do not quietly
+   * reword the bullet to say it instead.
+   *
+   * "FOR NOW" IS LOAD-BEARING. It is a statement about today, not a roadmap
+   * promise, and it pairs with "A French version is coming" above it. The day
+   * readings come back in French, this is the line that changes.
+   */
+  reportCardLanguage: string;
+  /**
    * What one subscription covers. Her decision of 29 October 2026: ONE CHILD,
    * replacing the per-account wording this file carried on 28 October. It sits
    * in the paid card's top group, beside the price, because it is part of
@@ -720,6 +742,10 @@ export const appPlans: Record<Locale, AppPlans> = {
     /* Her sentence, 5 December 2026, word for word. */
     englishOnly:
       "Truer Measure is currently English only. A French version is coming.",
+    /* Her line, 5 December 2026, word for word, after she confirmed the
+       behaviour: the app reads French report cards and answers in English. */
+    reportCardLanguage:
+      "French report cards are accepted. Explanations are in English for now.",
 
     covers: "One subscription covers one child.",
 
@@ -881,6 +907,11 @@ export const appPlans: Record<Locale, AppPlans> = {
        French that the app itself is not. */
     englishOnly:
       "Truer Measure est pour l’instant offert en anglais seulement. Une version française s’en vient.",
+    /* Her line, 5 December 2026, word for word, with the file's curly
+       apostrophe. On /fr this is the sentence that answers the question the
+       French bullets raise and do not settle. */
+    reportCardLanguage:
+      "Les bulletins en français sont acceptés. L’explication est en anglais pour l’instant.",
 
     covers: "Un abonnement couvre un enfant.",
 
