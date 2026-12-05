@@ -515,6 +515,27 @@ type AppPlans = {
   /** Named beside the demo links: in the demo, not in the app at launch. */
   demoOnly: string;
   /**
+   * The app's language, under the two cards. Her wording, 5 December 2026,
+   * given exactly and used exactly in both languages.
+   *
+   * WHY IT IS HERE AT ALL. The website is bilingual and the app is not, so a
+   * parent who read every word of /fr in French could reach an English-only
+   * app without one line of warning. Nothing on the site has ever said which
+   * language the app is in, in either direction: checked across every rendered
+   * page on 5 December 2026, and this is the first sentence on the subject.
+   *
+   * WHAT IT DOES NOT SAY, her instruction the same day: "Do NOT say anything
+   * about whether French report cards are supported or not; I'll add that
+   * sentence later once I've confirmed it." So this is about the interface and
+   * nothing else. Do not extend it to what the app can read, what language a
+   * reading comes back in, or what happens to a French bulletin. Those are
+   * three different questions and she is confirming them separately.
+   *
+   * The app repo has its own note about an announcement bar for the same fact,
+   * for whenever that interface exists. This sentence is the website's half.
+   */
+  englishOnly: string;
+  /**
    * What one subscription covers. Her decision of 29 October 2026: ONE CHILD,
    * replacing the per-account wording this file carried on 28 October. It sits
    * in the paid card's top group, beside the price, because it is part of
@@ -696,6 +717,10 @@ export const appPlans: Record<Locale, AppPlans> = {
     demoOnly:
       "The demo also shows yearly reports, pages for your child, résumé building and growth since last year. Those are demo previews. They are not in the app at launch.",
 
+    /* Her sentence, 5 December 2026, word for word. */
+    englishOnly:
+      "Truer Measure is currently English only. A French version is coming.",
+
     covers: "One subscription covers one child.",
 
     free: {
@@ -850,6 +875,12 @@ export const appPlans: Record<Locale, AppPlans> = {
     demoNote: "Ouvre la démo dans un nouvel onglet.",
     demoOnly:
       "La démo montre aussi les bilans annuels, les pages pour votre enfant, la création d’un CV et la croissance depuis l’an dernier. Ce sont des aperçus. Ils ne font pas partie de l’application au lancement.",
+
+    /* Her sentence, 5 December 2026, word for word, with the file's curly
+       apostrophes. This is the one line on /fr that tells a parent reading
+       French that the app itself is not. */
+    englishOnly:
+      "Truer Measure est pour l’instant offert en anglais seulement. Une version française s’en vient.",
 
     covers: "Un abonnement couvre un enfant.",
 

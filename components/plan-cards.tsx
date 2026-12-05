@@ -485,6 +485,26 @@ export function PlanCards({
         </p>
       )}
 
+      {/* THE APP'S LANGUAGE, her sentence of 5 December 2026, in the slot
+          between the cards and her closing block where the demo note sits in a
+          non-launch build. Near the plans, which is where she asked for it, and
+          after the buttons so nothing above them moves.
+
+          It is the only line on this site that says which language the app is
+          in. On /fr it is the one sentence telling a parent who has read the
+          whole page in French that the product is not.
+
+          It says nothing about report cards, on her instruction: whether a
+          French bulletin is read, and what language a reading comes back in,
+          are separate questions she is confirming before either goes on the
+          page. Do not add them to this sentence. */}
+      <p
+        className="mx-auto mt-5 max-w-[680px] text-center text-smoke"
+        style={{ fontSize: 12.5, lineHeight: 1.55 }}
+      >
+        {t.englishOnly}
+      </p>
+
       {/* ---------- Her two closing lines ---------- */}
       {/* Her brief of 2 November: these two lines, "displayed once as a shared
           block directly beneath the School and School & Life cards… clean
