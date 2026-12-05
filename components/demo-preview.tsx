@@ -106,12 +106,28 @@ export function DemoPreview({ locale = "en" }: { locale?: Locale }) {
         ))}
       </div>
 
+      {/* WHO IS IN THE PICTURES, her sentence of 5 December 2026, directly
+          under the frames because that is what it is about. The screens show
+          the demo's fictional child: image one carries the demo's own note
+          saying so, in a sidebar, at a size nobody reads, and the moment about
+          the park carries nothing at all.
+
+          Set a shade darker than the feature note below it. Between the two,
+          this is the one a parent needs in order to read the pictures
+          correctly, and it costs one line. */}
+      <p
+        className="mx-auto mt-6 max-w-[620px] text-center text-dusk"
+        style={{ fontSize: 12.5, lineHeight: 1.55 }}
+      >
+        {t.demo.fiction}
+      </p>
+
       {/* Her sentence naming what the demo shows and the app does not give at
           launch. It had been rendered nowhere since the plan buttons stopped
           going to the demo; linking the demo again is precisely the situation
           it was written for. */}
       <p
-        className="mx-auto mt-7 max-w-[620px] text-center text-smoke"
+        className="mx-auto mt-3 max-w-[620px] text-center text-smoke"
         style={{ fontSize: 12.5, lineHeight: 1.55 }}
       >
         {t.demoOnly}

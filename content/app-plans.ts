@@ -641,6 +641,19 @@ type AppPlans = {
      */
     shots: string[];
     /**
+     * Under the screenshots. Her sentence, 5 December 2026, after I raised that
+     * the frames show the demo's fictional child with nothing on the page
+     * saying so: image 1 carries the demo's own "Demo Child is fictional" note
+     * in its sidebar, but it is tiny at that size, and the moment about Leo at
+     * the park carries no label at all.
+     *
+     * It is not the same claim as `demoOnly` below it. That one is about
+     * FEATURES, naming the four things the demo shows that the app does not
+     * give a customer. This one is about the PEOPLE. A parent can believe the
+     * features are real and still deserve to know the family is not.
+     */
+    fiction: string;
+    /**
      * RETIRED 5 December 2026, hours after it went in. Nothing renders it.
      *
      * It was the marker inside each empty frame, "Screenshot coming", for the
@@ -887,6 +900,8 @@ export const appPlans: Record<Locale, AppPlans> = {
         "A moment kept, and what it shows.",
         "Reflect together: a few questions with your child.",
       ],
+      /* Her sentence, 5 December 2026, word for word. */
+      fiction: "Examples from our demo. The child and family are fictional.",
       placeholder: "Screenshot coming",
     },
 
@@ -1076,6 +1091,9 @@ export const appPlans: Record<Locale, AppPlans> = {
         "Un moment gardé, et ce qu’il révèle.",
         "Réfléchissez ensemble : quelques questions avec votre enfant.",
       ],
+      /* Her sentence, word for word, with the file's curly apostrophe. */
+      fiction:
+        "Exemples tirés de notre démo. L’enfant et la famille sont fictifs.",
       placeholder: "Capture d’écran à venir",
     },
 
