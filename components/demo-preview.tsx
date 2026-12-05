@@ -50,12 +50,16 @@ import type { Locale } from "@/content/i18n";
  *
  * ── THE PHONE VIEW ───────────────────────────────────────────────────────
  *
- * The sample report is one wide frame. The three screens are a swipeable strip
- * below md and a three-column grid from md up. The strip is the part that keeps
- * the phone view short: three frames side by side on a 390px screen would be
- * 106px wide, which is too small to read a screenshot in, and three stacked
- * frames would add most of a screen's height. A strip costs one frame's height
- * and scrolls.
+ * The sample report is one wide frame. The three screens stack one per row at
+ * full width under 640px, run as a swipeable strip from 640 to 768, and sit in
+ * a three-column grid from 768 up.
+ *
+ * It was the strip all the way down to 390px until 5 December 2026, to keep the
+ * phone view short, which was her instruction when the section was built. Her
+ * instruction that day replaces it: "show the demo screenshots one per row at
+ * full width on phone screens (under about 640px). Keep the laptop layout as it
+ * is." Stacking costs about two screens of scrolling and buys a screenshot a
+ * parent can actually read on a phone. See the block at the strip itself.
  */
 /**
  * The three narrow screens, in the order their captions appear in
@@ -68,6 +72,7 @@ const SCREEN_FILES = ["2-add-report-card", "3-moment", "4-reflect-together"];
 export function DemoPreview({ locale = "en" }: { locale?: Locale }) {
   const t = appPlansFor(locale);
   const [report, ...screens] = t.demo.shots;
+  const [reportAlt, ...screenAlts] = t.demo.alts;
 
   return (
     <section className="mx-auto max-w-[920px] px-6 py-14 md:px-10 md:py-[72px]">
@@ -83,25 +88,48 @@ export function DemoPreview({ locale = "en" }: { locale?: Locale }) {
           day one. */}
       <Frame
         caption={report}
+        alt={reportAlt}
         base="/demo/1-report-reading"
         width={1700}
         height={1062}
         className="aspect-[16/10]"
       />
 
-      {/* Swipeable below md, three columns from md up. `-mx-6 px-6` lets the
-          strip bleed to the screen edges on a phone so a partly visible third
-          frame signals that it scrolls, while the first frame still lines up
-          with the text above it. */}
-      <div className="mt-5 -mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-2 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0">
+      {/* THREE LAYOUTS, and the phone one changed on 5 December 2026.
+          Her instruction: "show the demo screenshots one per row at full width
+          on phone screens (under about 640px). Keep the laptop layout as it
+          is."
+
+            under 640px   stacked, one per row, full width
+            640 to 768    the swipeable strip, unchanged
+            768 and up    three columns, unchanged
+
+          640px is Tailwind's own `sm`, which is the breakpoint she described,
+          so the phone rules are the base and everything that was here moves up
+          behind `sm:`. Nothing above 640px is touched.
+
+          WHY THE STRIP WAS THERE AT ALL, so this is a decision and not a
+          regression: three frames side by side on a 390px screen are 106px
+          wide, too small to read a screenshot in, and the strip kept the phone
+          view short, which was her instruction that day. Stacked, these three
+          add roughly two screens of scrolling. She has now asked for the
+          trade the other way: legible over short, on the page where a parent
+          is deciding. At full width a 526x701 screenshot is readable on a
+          phone, which it never was in the strip.
+
+          `sm:-mx-6 sm:px-6` lets the strip bleed to the screen edges from 640
+          up so a partly visible third frame signals that it scrolls, while the
+          first frame still lines up with the text above it. */}
+      <div className="mt-5 flex flex-col gap-5 sm:-mx-6 sm:flex-row sm:snap-x sm:snap-mandatory sm:gap-4 sm:overflow-x-auto sm:px-6 sm:pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible md:px-0 md:pb-0">
         {screens.map((caption, i) => (
           <Frame
             key={caption}
             caption={caption}
+            alt={screenAlts[i]}
             base={`/demo/${SCREEN_FILES[i]}`}
             width={526}
             height={701}
-            className="aspect-[3/4] w-[62vw] shrink-0 snap-start sm:w-[42vw] md:w-auto"
+            className="aspect-[3/4] w-full sm:w-[42vw] sm:shrink-0 sm:snap-start md:w-auto"
           />
         ))}
       </div>
@@ -150,10 +178,12 @@ export function DemoPreview({ locale = "en" }: { locale?: Locale }) {
 /**
  * One frame: the screenshot, with its caption under it.
  *
- * `alt` IS EMPTY, and that is the correct value rather than a missing one. The
- * figcaption below already describes the image, to everybody; repeating it in
- * alt makes a screen reader read the same sentence twice in a row. An empty alt
- * inside a figure with a caption is the pattern for exactly this.
+ * `alt` WAS EMPTY until 5 December 2026, which is a defensible value inside a
+ * figure that has a caption: the caption describes the image to everybody, and
+ * an alt repeating it makes a screen reader say the same sentence twice. Her
+ * instruction that day asks for alt text anyway, so the two now say different
+ * things: the caption says what the screen is for, the alt says what is on it.
+ * content/app-plans.ts carries both, per language, and explains the split.
  *
  * width and height are the file's real pixels, so the browser reserves the
  * right box before the bytes arrive and the section does not jump as it loads.
@@ -165,12 +195,14 @@ export function DemoPreview({ locale = "en" }: { locale?: Locale }) {
  */
 function Frame({
   caption,
+  alt,
   base,
   width,
   height,
   className = "",
 }: {
   caption: string;
+  alt: string;
   base: string;
   width: number;
   height: number;
@@ -182,7 +214,7 @@ function Frame({
         <source srcSet={`${base}.avif`} type="image/avif" />
         <img
           src={`${base}.png`}
-          alt=""
+          alt={alt}
           width={width}
           height={height}
           loading="lazy"

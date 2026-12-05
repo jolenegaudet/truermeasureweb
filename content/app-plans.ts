@@ -641,6 +641,31 @@ type AppPlans = {
      */
     shots: string[];
     /**
+     * The alt text for the four images, in the same order as `shots`.
+     *
+     * Her instruction, 5 December 2026: "Give each image a short, plain alt
+     * text in its page's language that describes what it shows."
+     *
+     * THEY ARE NOT THE CAPTIONS AGAIN. A figure whose alt repeats its own
+     * figcaption makes a screen reader say the same sentence twice in a row,
+     * which is why alt was empty here until today. So each caption says what
+     * the screen is FOR, in her voice, and each alt says what is ON it: the
+     * panels, the fields, the buttons. Read one after the other they add up;
+     * read alone, either one stands.
+     *
+     * EVERY ONE WAS WRITTEN FROM THE IMAGE, not from the caption and not from
+     * memory of the demo. Nothing here describes a screen the app does not give
+     * a paying customer, and nothing quotes the demo's fictional child: the
+     * fiction line under the section covers what is in the pictures, and an alt
+     * that repeated a made-up name would put it somewhere that line cannot
+     * reach.
+     *
+     * DO NOT WRITE "Capture d'écran" IN THE FRENCH. It was the placeholder
+     * marker while the frames were empty, and scripts/check-launch-build.mjs
+     * still fails any build whose French product page contains it.
+     */
+    alts: string[];
+    /**
      * Under the screenshots. Her sentence, 5 December 2026, after I raised that
      * the frames show the demo's fictional child with nothing on the page
      * saying so: image 1 carries the demo's own "Demo Child is fictional" note
@@ -945,6 +970,12 @@ export const appPlans: Record<Locale, AppPlans> = {
         "A moment kept, and what it shows.",
         "Reflect together: a few questions with your child.",
       ],
+      alts: [
+        "The app side by side: a report card on the left, and on the right what is going well and where the teacher sees difficulty.",
+        "The upload panel: choose a photo, a screenshot or a PDF, or paste the report card text.",
+        "A saved moment: what the parent wrote, where it happened, and the strengths it is linked to.",
+        "Two questions to answer together, each with a box for the child’s words and a box for what you noticed.",
+      ],
       /* Her sentence, 5 December 2026, word for word. */
       fiction: "Examples from our demo. The child and family are fictional.",
       placeholder: "Screenshot coming",
@@ -1142,6 +1173,12 @@ export const appPlans: Record<Locale, AppPlans> = {
         "L’ajout d’un bulletin, en PDF ou en photo.",
         "Un moment gardé, et ce qu’il révèle.",
         "Réfléchissez ensemble : quelques questions avec votre enfant.",
+      ],
+      alts: [
+        "L’application côte à côte : un bulletin à gauche, et à droite ce qui va bien et les difficultés notées par l’enseignante.",
+        "Le panneau d’ajout : choisissez une photo, une saisie d’écran ou un PDF, ou collez le texte du bulletin.",
+        "Un moment gardé : ce que le parent a écrit, où cela s’est passé, et les forces qui s’y rattachent.",
+        "Deux questions à explorer ensemble, chacune avec une case pour les mots de l’enfant et une case pour ce que vous avez remarqué.",
       ],
       /* Her sentence, word for word, with the file's curly apostrophe. */
       fiction:
