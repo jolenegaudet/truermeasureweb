@@ -54,36 +54,42 @@ export const SHOW_EURO_PRICE = false;
 /**
  * Whether the footer carries the EU withdrawal link.
  *
- * False since 5 December 2026. The pages stay: /withdraw and /fr/withdraw are
- * still built, still answer 200 and still carry the working form. They are
- * simply not linked from anywhere, which is what she asked for.
+ * TRUE. It was false for part of 5 December 2026 and she turned it back the
+ * same day, on the reason this comment had already written down: "Show the
+ * withdrawal link in the footer again (English and French), with no euro price
+ * anywhere, until I update the Terms."
  *
- * ── READ THIS BEFORE SETTING IT TRUE OR LEAVING IT FALSE ──────────────────
+ * ── WHY IT IS BACK, WHICH IS NOT A REVERSAL ───────────────────────────────
  *
- * The live Terms, section 14, name that link: the right of withdrawal is
+ * The live Terms, section 14, name this link: the right of withdrawal is
  * exercised with "Withdraw from contract here (the link at the bottom of every
- * page of truermeasure.com), or email support@truermeasure.com". With this
- * false, the first of those two routes is not there, and the document still
- * says it is.
+ * page of truermeasure.com), or email support@truermeasure.com". A document a
+ * parent has already agreed to promises a link at the bottom of every page, so
+ * the link is at the bottom of every page. The site does not get to be right
+ * about availability at the cost of the contract being wrong about the site.
  *
- * Three things make that a flag rather than a fault, and the third is the one
- * that matters:
+ * It is the order of operations that changed, not the destination. The Terms
+ * are updated first, and the link follows the Terms. "Until I update the
+ * Terms" is her sentence, so the day section 14 no longer names a footer link,
+ * this goes false and the only edit is this line.
  *
- *  1. The email route in the same sentence still works, and support@ is live:
- *     components/withdrawal-form.tsx already gives it to a parent whose form
- *     fails.
- *  2. Sign-up refuses the EU after the "where you live" step, so no new EU
- *     subscription can start, and the fourteen days can no longer begin.
- *  3. An EU subscriber who joined BEFORE that refusal existed, and whose
- *     fourteen days are still running, would be inside the window right now
- *     with the named link gone. Nothing in this repository can tell whether
- *     such a person exists; that answer is in Stripe. It was raised with her
- *     when this went in.
+ * The open question that made it urgent is still open and still not answerable
+ * here: whether an EU subscriber who joined before sign-up began refusing the
+ * EU is inside a running fourteen-day window. That answer is in Stripe. While
+ * this is true it does not matter, which is the point of it being true.
  *
- * The Terms are hers and she instructed that the file be left alone, so this
- * code does not touch them.
+ * THE EURO PRICE IS A SEPARATE DECISION and did not come back with this. Her
+ * instruction says so in as many words: "with no euro price anywhere". The two
+ * flags were never the same question. A euro price is an offer to someone who
+ * cannot buy; a withdrawal link is a promise already made to someone who did.
+ *
+ * ── WHAT IS STILL TRUE OF THE PAGES ───────────────────────────────────────
+ *
+ * /withdraw and /fr/withdraw were never deleted, by her instruction, so
+ * nothing had to be rebuilt to put the link back: the switch is the whole of
+ * it, in both languages.
  */
-export const SHOW_EU_WITHDRAWAL = false;
+export const SHOW_EU_WITHDRAWAL = true;
 
 /** Where a parent in a closed region writes. Live, and already on the site in
  *  components/withdrawal-form.tsx and the Terms. */

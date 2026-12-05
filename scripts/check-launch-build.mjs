@@ -233,6 +233,41 @@ for (const [html, needle, what] of mustNotHold) {
   }
 }
 
+/* ── WHICH REGIONS ARE OPEN, read from the file that decides it ──────────────
+ *
+ * content/availability.ts holds two switches: whether the euro price is built
+ * into the page, and whether the footer carries the EU withdrawal link. Both
+ * moved on 5 December 2026 and the withdrawal one moved twice, so the checks
+ * below read them instead of restating them. The alternative is a check that
+ * has to be edited every time the decision changes, which is how a check ends
+ * up asserting last month's policy.
+ *
+ * Read as text, like the plan labels further down, because this is a .mjs
+ * script and that is a TypeScript module. A shape it cannot parse fails loudly
+ * rather than defaulting to either answer: a silent default here would mean
+ * the build checks nothing and says it checked.
+ */
+const availabilitySource = readFileSync(
+  new URL("../content/availability.ts", import.meta.url),
+  "utf8",
+);
+function availabilityFlag(name) {
+  const m = new RegExp(`export const ${name} = (true|false);`).exec(
+    availabilitySource,
+  );
+  if (!m) {
+    fail(`content/availability.ts: cannot read ${name}, so the page cannot be checked`);
+    return null;
+  }
+  return m[1] === "true";
+}
+const showEuWithdrawal = availabilityFlag("SHOW_EU_WITHDRAWAL");
+const showEuroPrice = availabilityFlag("SHOW_EURO_PRICE");
+notes.push(
+  `availability: euro price ${showEuroPrice ? "ON" : "off"}, ` +
+    `EU withdrawal link ${showEuWithdrawal ? "ON" : "off"}.`,
+);
+
 /* The legal row, which the root layout puts on every page. */
 for (const page of pages) {
   if (page.endsWith("404.html") || page.endsWith("_not-found.html")) continue;
@@ -259,26 +294,32 @@ for (const page of pages) {
   if (!html.includes("billing.stripe.com/p/login/")) {
     fail(`${page} has no manage-or-cancel link`);
   }
-  /* NO WITHDRAWAL LINK, and this check was reversed on 5 December 2026.
-     It used to fail a page that had no withdrawal link, because the EU
-     withdrawal right has to be reachable from every page for the whole
-     fourteen days. Her instruction that day took the link off: the app refuses
-     sign-ups from the European Union after its "where you live" step, so the
-     fourteen days cannot begin and the footer was offering a right to people
-     who cannot subscribe.
+  /* THE WITHDRAWAL LINK, CHECKED AGAINST THE DECISION rather than against
+     whichever way it was pointing when this line was last edited.
 
-     So the check now guards the new state instead of the old one, which is the
-     point of having it: if the link comes back without the flag in
-     content/availability.ts being set, something reintroduced it by accident.
+     This check moved twice on 5 December 2026: it required the link, then
+     forbade it, then required it again, because the decision behind it moved
+     twice in an afternoon. A check that has to be rewritten each time is a
+     check that will one day be rewritten wrongly, so it now reads the flag out
+     of content/availability.ts and asserts whichever state that file declares.
+     Flip the flag and this follows; there is nothing to edit here.
 
-     The withdrawal pages themselves are skipped. They are still built and
-     still answer, by her instruction not to delete them, and their own
-     hreflang tags name the other language's copy. */
+     Why the flag is true today, in short: the live Terms, section 14, name
+     "the link at the bottom of every page of truermeasure.com", and a promise
+     already made to a subscriber outranks tidying the site for a region that
+     cannot sign up. The long version is in content/availability.ts.
+
+     The withdrawal pages themselves are skipped either way. They are built and
+     answer whatever the footer does, by her instruction not to delete them,
+     and their own hreflang tags name the other language's copy. */
   const isWithdrawPage = /\/(?:fr\/)?withdraw\.html$/.test(route);
-  if (!isWithdrawPage && /href="\/(?:fr\/)?withdraw"/.test(html)) {
+  const linksWithdrawal = html.includes(french ? "/fr/withdraw" : "/withdraw");
+  if (showEuWithdrawal) {
+    if (!linksWithdrawal) fail(`${page} has no withdrawal link`);
+  } else if (!isWithdrawPage && /href="\/(?:fr\/)?withdraw"/.test(html)) {
     fail(
-      `${page} links the EU withdrawal page, which came off on 5 December 2026 ` +
-        `(content/availability.ts: SHOW_EU_WITHDRAWAL)`,
+      `${page} links the EU withdrawal page, which content/availability.ts ` +
+        `turns off (SHOW_EU_WITHDRAWAL)`,
     );
   }
   /* THE RESERVED LEGAL ADDRESSES. Three documents are linked from the app's
@@ -342,15 +383,14 @@ if (kind === "maintenance") {
 if (kind !== "maintenance") {
   /* All three amounts in the HTML, one shown by CSS from the attribute the
      edge function sets. Her monthly figures of 29 October. */
-  /* TWO AMOUNTS, NOT THREE, from 5 December 2026. The euro row came off on her
-     instruction, because the app refuses sign-ups from the European Union, and
-     a euro figure in a page anyone can fetch is a published euro price whether
-     or not a stylesheet rule reveals it. content/availability.ts carries the
-     switch and the reasoning.
+  /* THE AMOUNTS, as many as content/availability.ts says there should be. Two
+     since 5 December 2026: her instruction took the euro row out of the page
+     while the European Union is closed to sign-ups, and a euro figure in a
+     page anyone can fetch is a published euro price whether or not a
+     stylesheet rule reveals it.
 
-     The euro assertions are inverted rather than deleted, for the same reason
-     as the withdrawal link above: the job of this check is to notice the page
-     disagreeing with the decision, in either direction. */
+     The euro check asserts whichever way the flag points, like the withdrawal
+     link above, so neither direction can drift unnoticed. */
   const amounts = [
     ['data-tm-price="CAD"', "CA$47", "Plus applicable taxes."],
     ['data-tm-price="USD"', "US$47", "Plus applicable taxes."],
@@ -364,13 +404,21 @@ if (kind !== "maintenance") {
   if (!fr.includes("Plus les taxes applicables.")) fail("CAD/USD tax wording missing (FR)");
   for (const [html, lang] of [[en, "EN"], [fr, "FR"]]) {
     for (const needle of ['data-tm-price="EUR"', "€47"]) {
-      if (html.includes(needle)) {
+      if (showEuroPrice) {
+        if (!html.includes(needle)) {
+          fail(`the ${lang} page is missing ${needle}, which SHOW_EURO_PRICE turns on`);
+        }
+      } else if (html.includes(needle)) {
         fail(
-          `the ${lang} page carries ${needle}: the euro price came off on ` +
-            `5 December 2026 (content/availability.ts: SHOW_EURO_PRICE)`,
+          `the ${lang} page carries ${needle}, which content/availability.ts ` +
+            `turns off (SHOW_EURO_PRICE)`,
         );
       }
     }
+  }
+  if (showEuroPrice) {
+    if (!en.includes("VAT included.")) fail("EUR tax wording missing (EN)");
+    if (!fr.includes("TVA incluse.")) fail("EUR tax wording missing (FR)");
   }
 
   /* WHERE IT IS NOT OPEN YET, her sentence of the same day, with the mailto
