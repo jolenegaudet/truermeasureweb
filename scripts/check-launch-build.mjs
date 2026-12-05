@@ -201,6 +201,11 @@ const mustHold = [
   [en, "Inner Circle", "Inner Circle (EN)"],
   [en, "School &amp; Life", "School &amp; Life (EN)"],
   [en, "One subscription covers one child.", "one child (EN)"],
+  /* The side-by-side difference, her instruction of 5 December 2026. One
+     sentence a plan, and the only place the section states the difference in
+     her words rather than in bullets. */
+  [en, "Reads and explains report cards.", "the School line (EN)"],
+  [en, "Adds everyday moments", "the School &amp; Life line (EN)"],
   [en, "You choose what goes in. Nothing is added without you.", "closing line 1 (EN)"],
   [en, "helps you see the bigger picture.", "closing line 2 (EN)"],
   [fr, "Commencez par la clart", "Clarté (FR)"],
@@ -209,6 +214,8 @@ const mustHold = [
   [fr, "Cercle privé", "Cercle privé (FR)"],
   [fr, "cole et vie", "École et vie (FR)"],
   [fr, "Un abonnement couvre un enfant.", "un enfant (FR)"],
+  [fr, "Lit et explique les bulletins.", "the École line (FR)"],
+  [fr, "Ajoute les moments du quotidien", "the École et vie line (FR)"],
   [fr, "Rien n", "closing line 1 (FR)"],
   [fr, "portrait d", "closing line 2 (FR)"],
 ];

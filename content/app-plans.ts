@@ -558,6 +558,37 @@ type AppPlans = {
    */
   reportCardLanguage: string;
   /**
+   * THE DIFFERENCE, one plain sentence per plan, side by side.
+   *
+   * Her instruction, 5 December 2026: "Make the free and paid plans easy to
+   * tell apart. Give each plan one plain sentence and add a small side-by-side
+   * comparison on the pricing section, mobile friendly", with both sentences
+   * given:
+   *
+   *   School (free)         reads and explains report cards.
+   *   School & Life (paid)  adds everyday moments, so you see strengths grow
+   *                         over time.
+   *
+   * ── ONE ELEMENT, NOT TWO, which is the rest of her instruction ───────────
+   *
+   * "If the cards already list what the comparison shows, tell me what repeats
+   * rather than stacking both." They do, in both cards and more than once
+   * each, so a sentence on each card AND a comparison under them would have
+   * said the same thing three times on one screen.
+   *
+   * So here the sentence and the comparison are the same object: two columns,
+   * one sentence in each. The plan names are not repeated as strings; the
+   * card reuses the eyebrows below, so a plan is renamed in one place. What
+   * overlaps with the card bullets was reported to her rather than resolved by
+   * cutting copy she approved.
+   *
+   * TWO COLUMNS AT EVERY WIDTH, phone included. A comparison that stacks into
+   * one column on a phone has stopped comparing, and one sentence a side is
+   * narrow but short, which is what her two conditions together ask for:
+   * "mobile friendly" and "keep the phone view short".
+   */
+  compare: { free: string; paid: string };
+  /**
    * What one subscription covers. Her decision of 29 October 2026: ONE CHILD,
    * replacing the per-account wording this file carried on 28 October. It sits
    * in the paid card's top group, beside the price, because it is part of
@@ -747,6 +778,15 @@ export const appPlans: Record<Locale, AppPlans> = {
     reportCardLanguage:
       "French report cards are accepted. Explanations are in English for now.",
 
+    /* Her two sentences of 5 December 2026, word for word, with a capital at
+       the front of each. Written as the plan speaking, which is what makes
+       them comparable: "reads", "adds". */
+    compare: {
+      free: "Reads and explains report cards.",
+      paid:
+        "Adds everyday moments, so you see strengths grow over time.",
+    },
+
     covers: "One subscription covers one child.",
 
     free: {
@@ -912,6 +952,17 @@ export const appPlans: Record<Locale, AppPlans> = {
        French bullets raise and do not settle. */
     reportCardLanguage:
       "Les bulletins en français sont acceptés. L’explication est en anglais pour l’instant.",
+
+    /* Her two sentences in natural French, 5 December 2026. "au fil du temps"
+       rather than "avec le temps", because the French product page already
+       uses it ("Au fil du temps, vous batissez un portrait de votre
+       enfant"), and the same phrase should not arrive in two shapes. The
+       plan is the subject in both, as in the English. */
+    compare: {
+      free: "Lit et explique les bulletins.",
+      paid:
+        "Ajoute les moments du quotidien, pour voir les forces grandir au fil du temps.",
+    },
 
     covers: "Un abonnement couvre un enfant.",
 

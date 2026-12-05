@@ -475,6 +475,61 @@ export function PlanCards({
         </div>
       </div>
 
+      {/* ---------- The difference, one line each, side by side ---------- */}
+      {/* Her instruction of 5 December 2026: "Give each plan one plain
+          sentence and add a small side-by-side comparison on the pricing
+          section, mobile friendly."
+
+          ONE BLOCK, NOT TWO, which is the other half of that instruction:
+          "If the cards already list what the comparison shows, tell me what
+          repeats rather than stacking both." Both cards already say this more
+          than once each, so a sentence printed on each card plus a comparison
+          underneath would have put the same claim on screen three times. The
+          sentence and the comparison are therefore the same element: two
+          columns, one sentence in each. What still overlaps with the card
+          bullets was reported to her; none of her approved card copy was cut
+          to make room for this.
+
+          TWO COLUMNS AT EVERY WIDTH, phone included. grid-cols-2 with no
+          responsive variant is deliberate: stacking these on a phone would
+          leave two sentences one above the other, which is a list and not a
+          comparison. One sentence a side is narrow, and narrow is what keeps
+          it short, which is her other condition.
+
+          The plan names are the cards' own eyebrows, not new strings, so a
+          plan is renamed in one place. Styles are the ones already in the
+          section: the eyebrow's size, tracking and rose, the body's smoke, and
+          border-border for the rule and the divider. */}
+      {/* Tighter above and inside on a phone, looser from md up: the block
+          costs about 140px on a 390px screen and the section was already long
+          there, so the spacing it does not need is the first thing to give.
+          Not measured in a browser this session; the Chrome extension is not
+          connected, so this is the arithmetic of the type sizes, not a
+          screenshot. */}
+      <div className="mx-auto mt-7 max-w-[680px] border-t border-border pt-5 md:mt-9 md:pt-6">
+        <div className="grid grid-cols-2 gap-x-5 text-center md:gap-x-8">
+          <div>
+            <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-rose">
+              {t.free.eyebrow}
+            </div>
+            <p className="text-smoke" style={{ fontSize: 13.5, lineHeight: 1.5 }}>
+              {t.compare.free}
+            </p>
+          </div>
+          {/* The divider hangs off this column rather than sitting in a third
+              grid cell, so the two sentences keep equal width on a 320px
+              screen instead of losing a gutter to a one-pixel line. */}
+          <div className="relative before:absolute before:-left-[10px] before:top-0 before:h-full before:w-px before:bg-border md:before:-left-4">
+            <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-rose">
+              {t.paid.eyebrow}
+            </div>
+            <p className="text-smoke" style={{ fontSize: 13.5, lineHeight: 1.5 }}>
+              {t.compare.paid}
+            </p>
+          </div>
+        </div>
+      </div>
+
       {/* Her brief of 28 October: name the demo-only previews beside the demo
           links, rather than hinting at them. */}
       {GOES_TO_DEMO && (
