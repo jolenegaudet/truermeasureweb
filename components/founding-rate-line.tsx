@@ -17,7 +17,7 @@ import { useEffect, useState } from "react";
  *
  * End of 30 September 2026, Atlantic time (ADT, UTC-3) = 1 October 2026 03:00 UTC.
  * A fixed instant, so a visitor in another timezone sees it end at the same
- * moment Jolène's day ends, not theirs.
+ * moment Jolene's day ends, not theirs.
  */
 const ENDS_AT = Date.UTC(2026, 9, 1, 3, 0, 0);
 

@@ -10,7 +10,7 @@ import { localeFromPath, shell } from "@/content/i18n";
 /**
  * The footer is in the root layout, so everything here appears on every page.
  * That is why the social links live here rather than in a section of the home
- * page: Jolène asked for them on all pages, 1 October 2026.
+ * page: Jolene asked for them on all pages, 1 October 2026.
  *
  * Client-side only so it can read the locale from the path, the same way the
  * nav does. Nothing here needs the server.

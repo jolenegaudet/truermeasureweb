@@ -3,7 +3,7 @@
   Retires the US$597 annual offer, once the monthly one is actually working.
 
 .DESCRIPTION
-  Jolène's ruling: US$79 a month REPLACES the US$597 annual membership.
+  Jolene's ruling: US$79 a month REPLACES the US$597 annual membership.
 
   Replacing is two separate acts, and the order matters. new-monthly-price.ps1
   creates the monthly price and link. This script takes the annual one down, and

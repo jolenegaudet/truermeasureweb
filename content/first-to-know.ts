@@ -4,7 +4,7 @@ import type { Locale } from "@/content/i18n";
  * "Be the first to know" — the email signup that replaced the "Coming soon."
  * button while sales of the current offer are paused.
  *
- * Jolène, 4 October 2026. The brief was explicit about what this is NOT: not a
+ * Jolene, 4 October 2026. The brief was explicit about what this is NOT: not a
  * waitlist, not an application, not a programme. It is an email address and
  * nothing else, so that a parent who read the whole product page has somewhere
  * to go that costs them one field.

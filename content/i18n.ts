@@ -1,7 +1,7 @@
 /**
  * Two languages, one brand.
  *
- * Jolène's ruling, 1 October 2026: the French site is Truer Measure in French,
+ * Jolene's ruling, 1 October 2026: the French site is Truer Measure in French,
  * not a second brand. She owns justemesure.ca, which forwards to
  * truermeasure.com/fr rather than carrying a name of its own. (The domain was
  * reported as justevaleur.ca on 1 October and corrected the next day; that one
@@ -26,7 +26,7 @@ export const LOCALE_PREFIX = "/fr";
 
 /**
  * Pages whose French URL is a French phrase rather than /fr + the English path.
- * The Terms are one, by Jolène's naming: a parent reading a contract in French
+ * The Terms are one, by Jolene's naming: a parent reading a contract in French
  * should see a French address. Each entry is a path the prefix rule cannot
  * derive, so keep this list as short as it is.
  */

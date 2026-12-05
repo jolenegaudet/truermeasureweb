@@ -52,7 +52,7 @@ const circleAccess = [
  * deliberate: a parent who switches language should land on the same page, not
  * a different one.
  *
- * NAMING, following Jolène’s ruling of 1 October 2026 (one brand, two
+ * NAMING, following Jolene’s ruling of 1 October 2026 (one brand, two
  * languages). The three offers keep their English names, because they are the
  * products: A Truer Measure, Premium Parents, Inner Circle. The tier words
  * are translated, because they describe rather than name, and the section

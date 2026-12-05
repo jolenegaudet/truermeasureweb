@@ -1,5 +1,5 @@
 /**
- * Jolène's three public accounts, with each platform's mark.
+ * Jolene's three public accounts, with each platform's mark.
  * Marks are inline SVG (Substack and LinkedIn paths from Simple Icons, CC0;
  * Instagram drawn as the outline glyph) so there is no image request and they
  * take the text colour of wherever they sit.

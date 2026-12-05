@@ -25,7 +25,7 @@ const circleAccess = [
 ];
 
 /**
- * Section order, Jolène 30 September 2026, revised by her on 2 November 2026.
+ * Section order, Jolene 30 September 2026, revised by her on 2 November 2026.
  *
  *   1 Hero      the headline
  *   2 Clarity   the app: School and School & Life
@@ -36,7 +36,7 @@ const circleAccess = [
  * it to close the page instead: "after the offers and their supporting
  * explanations… Preserve its wording." Its words are unchanged.
  *
- * Social was section 4 until 1 October 2026, when Jolène asked for the links on
+ * Social was section 4 until 1 October 2026, when Jolene asked for the links on
  * every page. They moved into the footer, which the root layout puts on all of
  * them, and the section came out rather than repeat the same three links
  * immediately above the footer that now holds them.
