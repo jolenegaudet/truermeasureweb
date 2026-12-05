@@ -775,6 +775,94 @@ for (const [page, note, lastOffer] of [
   else if (n < o) fail(`${page}: the founder's note is still above the offers`);
 }
 
+/* ── robots.txt and sitemap.xml, and that the sitemap matches the site ────── */
+
+/* Her instruction of 5 December 2026 added both; they answered 404 until then.
+ *
+ * The reason this check exists is that app/sitemap.ts has to list its routes
+ * by hand, because Next cannot enumerate a static export's pages from inside
+ * that function. A hand-written list of routes beside a generated set of pages
+ * drifts the first time someone adds a page, and the failure is silent: the
+ * page simply never gets crawled. So the two are compared in both directions,
+ * with a named list of deliberate omissions in between. */
+{
+  const robotsPath = join(OUT, "robots.txt");
+  const sitemapPath = join(OUT, "sitemap.xml");
+
+  if (!existsSync(robotsPath)) fail("robots.txt is missing from the build");
+  else {
+    const robots = readFileSync(robotsPath, "utf8");
+    if (!robots.includes("Sitemap: https://truermeasure.com/sitemap.xml")) {
+      fail("robots.txt does not point at the sitemap");
+    }
+    if (/^\s*Disallow:\s*\/\s*$/m.test(robots)) {
+      fail("robots.txt disallows the whole site");
+    }
+  }
+
+  if (!existsSync(sitemapPath)) fail("sitemap.xml is missing from the build");
+  else {
+    const xml = readFileSync(sitemapPath, "utf8");
+    const listed = new Set(
+      [...xml.matchAll(/<loc>https:\/\/truermeasure\.com([^<]*)<\/loc>/g)].map(
+        (m) => (m[1] === "" ? "/" : m[1]),
+      ),
+    );
+
+    /* Every exported page should be listed, or named as an omission. The two
+       error pages are neither: nobody sitemaps a 404.
+
+       SITEMAP_OMITS is read out of app/sitemap.ts as text, the way the plan
+       labels and the availability flags are, because this is a .mjs script and
+       that is a TypeScript module. A shape it cannot parse fails loudly rather
+       than defaulting to an empty list, which would turn every deliberate
+       omission into a reported fault. */
+    const sitemapSource = readFileSync(
+      new URL("../app/sitemap.ts", import.meta.url),
+      "utf8",
+    );
+    const omitsBlock = /export const SITEMAP_OMITS = \[([\s\S]*?)\]/.exec(sitemapSource);
+    if (!omitsBlock) {
+      fail("app/sitemap.ts: cannot read SITEMAP_OMITS, so the sitemap cannot be checked");
+    }
+    const omitted = new Set(
+      omitsBlock ? [...omitsBlock[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]) : [],
+    );
+    const skip = new Set(["/404", "/_not-found"]);
+    for (const page of pages) {
+      const route = page
+        .split("\\")
+        .join("/")
+        .replace(/^out\//, "/")
+        .replace(/\.html$/, "")
+        .replace(/^\/index$/, "/");
+      if (skip.has(route)) continue;
+      if (omitted.has(route)) continue;
+      if (!listed.has(route)) {
+        fail(
+          `${route} is exported but not in sitemap.xml. Add it to PAGES in ` +
+            `app/sitemap.ts, or to SITEMAP_OMITS if that is on purpose.`,
+        );
+      }
+    }
+
+    /* And nothing listed may be missing from the build: a sitemap entry for a
+       page that does not exist is a 404 handed to a crawler. */
+    for (const route of listed) {
+      const file = route === "/" ? "index.html" : route.slice(1) + ".html";
+      if (!existsSync(join(OUT, ...file.split("/")))) {
+        fail(`sitemap.xml lists ${route}, which this build does not contain`);
+      }
+    }
+
+    /* The French pages are the half a crawler cannot guess. */
+    for (const route of ["/fr", "/fr/the-truer-measure", "/fr/learn"]) {
+      if (!listed.has(route)) fail(`sitemap.xml is missing the French page ${route}`);
+    }
+    notes.push(`sitemap: ${listed.size} urls, ${omitted.size} deliberate omissions.`);
+  }
+}
+
 /* ── The forms, untouched ─────────────────────────────────────────────────── */
 
 for (const [html, lang] of [[en, "EN"], [fr, "FR"]]) {
