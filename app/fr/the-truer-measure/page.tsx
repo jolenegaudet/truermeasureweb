@@ -29,7 +29,7 @@ export const metadata: Metadata = {
  *
  * NAMING. The product is "La juste mesure" in French, with no trademark
  * symbol: she wrote the mark on the English name and not on the French one.
- * The other two offers are Parents Élites and Cercle privé, all in
+ * The other two offers are Parents Premium and Cercle privé, all in
  * content/i18n.ts.
  *
  * RENAMED 9 November 2026, with the English. It was "Le rapport caché", one of

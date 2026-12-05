@@ -13,7 +13,7 @@ import type { Locale } from "@/content/i18n";
  *
  * Deliberately a separate component from components/waitlist-button.tsx rather
  * than a variant of it. That one asks for eight fields and posts to
- * GoHighLevel, and it is still in use on Elite Parents and Inner Circle in both
+ * GoHighLevel, and it is still in use on Premium Parents and Inner Circle in both
  * languages. Touching it to add a one-field mode would put those four pages at
  * risk for no gain, so this stands alone and borrows its visual language.
  *

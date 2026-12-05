@@ -5,7 +5,7 @@ import LearnContent from "@/content/learn.mdx";
 import { WaitlistButton } from "@/components/waitlist-button";
 
 export const metadata: Metadata = {
-  title: "Elite Parents",
+  title: "Premium Parents",
   alternates: alternatesFor("/learn"),
 };
 
@@ -21,13 +21,13 @@ export default function LearnPage() {
           className="font-heading mb-8 font-medium text-bark"
           style={{ fontSize: "clamp(44px,7vw,88px)", lineHeight: 1.0, letterSpacing: "-0.01em" }}
         >
-          Elite Parents
+          Premium Parents
         </h1>
         <p
           className="font-heading mx-auto italic text-dusk"
           style={{ fontSize: "clamp(20px,2.8vw,28px)", lineHeight: 1.45, maxWidth: 600 }}
         >
-          Elite Parents as Learning Leaders
+          Premium Parents as Learning Leaders
         </p>
 
         {/* Her brief of 2 November 2026: on this destination the waitlist is
@@ -39,8 +39,8 @@ export default function LearnPage() {
           <WaitlistButton
             tag="waitlist-elite-learning-leaders"
             label="Join the Waitlist"
-            modalEyebrow="Elite Parents"
-            modalTitle="Join the Elite Parents waitlist."
+            modalEyebrow="Premium Parents"
+            modalTitle="Join the Premium Parents waitlist."
             submitLabel="Join the waitlist"
             variant="bark"
           />
@@ -60,8 +60,8 @@ export default function LearnPage() {
           <WaitlistButton
             tag="waitlist-elite-learning-leaders"
             label="Join the Waitlist"
-            modalEyebrow="Elite Parents"
-            modalTitle="Join the Elite Parents waitlist."
+            modalEyebrow="Premium Parents"
+            modalTitle="Join the Premium Parents waitlist."
             submitLabel="Join the waitlist"
             variant="bark"
           />

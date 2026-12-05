@@ -41,7 +41,7 @@
  *   "Your first 3 months", "Founding Families", the billing terms line, the
  *   Terms consent line that belonged to the buy button, "Start here", "Join as
  *   a Founding Family", the offer section on the product page, and the hero
- *   link to it. Elite Parents and Inner Circle are untouched.
+ *   link to it. Premium Parents and Inner Circle are untouched.
  *
  * WHAT IS STILL HERE, intact and ready: every amount, the cap, the intro
  * length, the Stripe ids below, CHECKOUT_URL, `checkoutReady`, `offerFr`, and
@@ -279,7 +279,7 @@ export const faqs: Faq[] = [
     a: `Your next payment is at the standard price, ${STANDARD_LIST} a month plus applicable taxes, and so is every one after it. Nothing else changes and you do not have to do anything. We email you before it happens.`,
   },
   {
-    q: "Does this include Elite Parents or Inner Circle?",
+    q: "Does this include Premium Parents or Inner Circle?",
     a: "No. Those are separate, and joining as a founding family does not include either of them.",
   },
   {

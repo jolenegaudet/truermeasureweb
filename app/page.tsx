@@ -30,7 +30,7 @@ const circleAccess = [
  *
  *   1 Hero      the headline
  *   2 Clarity   the app: School and School & Life
- *   3 Community Elite Parents and Inner Circle
+ *   3 Community Premium Parents and Inner Circle
  *   4 Founder   who is behind it, last, immediately before the footer
  *
  * The founder's note was section 2 until 2 November 2026, when she asked for
@@ -53,7 +53,7 @@ const circleAccess = [
  *   3 Clarity    the app: School · Free and School & Life · Paid, then the
  *                detail that explains the paid experience (components/
  *                plan-cards.tsx, copy in content/app-plans.ts)
- *   4 Community  Elite Parents and Inner Circle, untouched, with the rest of
+ *   4 Community  Premium Parents and Inner Circle, untouched, with the rest of
  *      Proximity her triad as their heading
  *
  * The single dark "A Truer Measure" card that carried the sales-paused message
@@ -113,7 +113,7 @@ export default function HomePage() {
       </section>
 
       {/* 3. Community and Proximity.
-          Elite Parents and Inner Circle, exactly as they were: the same cards,
+          Premium Parents and Inner Circle, exactly as they were: the same cards,
           the same GoHighLevel waitlist and application forms, the same tags,
           the same wording. Only the row width changed, from three columns to
           two, because the app offer that used to sit beside them is now its own
@@ -135,7 +135,7 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2">
-            {/* Tier 2 — Elite Parents */}
+            {/* Tier 2 — Premium Parents */}
             <div className="flex flex-col items-center rounded-[2px] border border-border bg-ghost px-6 pb-[46px] pt-[50px] text-center md:px-9">
               <div className="mb-4 text-[11.5px] font-semibold uppercase tracking-[0.26em] text-rose">
                 Community
@@ -144,12 +144,12 @@ export default function HomePage() {
                 className="font-heading mb-[18px] font-medium text-bark"
                 style={{ fontSize: 34, lineHeight: 1.06 }}
               >
-                Elite
+                Premium
                 <br />
                 Parents
               </div>
               <p className="font-heading mb-7 text-[19px] text-dusk">
-                Elite Parents as Learning Leaders
+                Premium Parents as Learning Leaders
               </p>
               <div
                 className="mb-9 flex flex-col gap-[10px] text-smoke"
@@ -163,8 +163,8 @@ export default function HomePage() {
               <WaitlistButton
                 tag="waitlist-elite-learning-leaders"
                 label="Join the waitlist"
-                modalEyebrow="Elite Parents"
-                modalTitle="Join the Elite Parents waitlist."
+                modalEyebrow="Premium Parents"
+                modalTitle="Join the Premium Parents waitlist."
                 submitLabel="Join the waitlist"
                 variant="outline-rose-dark"
               />

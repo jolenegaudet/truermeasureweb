@@ -55,7 +55,7 @@ const circleAccess = [
  *
  * NAMING, following Jolène’s ruling of 1 October 2026 (one brand, two
  * languages). The three offers keep their English names, because they are the
- * products: A Truer Measure, Elite Parents, Inner Circle. The tier words
+ * products: A Truer Measure, Premium Parents, Inner Circle. The tier words
  * are translated, because they describe rather than name, and the section
  * heading translates them anyway. The headline uses "une juste mesure", the
  * phrase behind justemesure.ca, because "Voici A Truer Measure" reads like a
@@ -66,7 +66,7 @@ const circleAccess = [
  *
  * 28 OCTOBER 2026, her second brief: the app offer is one product with two
  * plans here too, Ecole and Ecole et vie, and /fr now has the same four
- * sections as the English page. Parents Élites and Cercle prive are
+ * sections as the English page. Parents Premium and Cercle prive are
  * untouched: same cards, same GoHighLevel forms, same French, same tags.
  *
  * The French plan copy is a DRAFT for her review (content/app-plans.ts, the
@@ -119,7 +119,7 @@ export default function FrenchHomePage() {
       </section>
 
       {/* 3. Communauté et Proximité.
-          Parents Élites and Cercle privé, exactly as they were: the same
+          Parents Premium and Cercle privé, exactly as they were: the same
           cards, the same GoHighLevel forms, the same tags, the same French.
           Only the row width changed, from three columns to two, because the
           app offer that used to sit beside them is now its own section above. */}
@@ -138,7 +138,7 @@ export default function FrenchHomePage() {
           </div>
 
           <div className="grid grid-cols-1 items-stretch gap-7 md:grid-cols-2 md:gap-8">
-            {/* Tier 2: Parents Élites */}
+            {/* Tier 2: Parents Premium */}
             <div className="flex flex-col items-center rounded-[2px] border border-border bg-ghost px-6 pb-[46px] pt-[50px] text-center md:px-9">
               <div className="mb-4 text-[11.5px] font-semibold uppercase tracking-[0.26em] text-rose">
                 Communauté
@@ -152,7 +152,7 @@ export default function FrenchHomePage() {
                 {tiers.fr.two[1]}
               </div>
               <p className="font-heading mb-7 text-[19px] text-dusk">
-                Des parents d&rsquo;exception, leaders de l&rsquo;apprentissage
+                Parents Premium, leaders de l&rsquo;apprentissage
               </p>
               <div
                 className="mb-9 flex flex-col gap-[10px] text-smoke"

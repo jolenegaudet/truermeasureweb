@@ -161,7 +161,7 @@ export function alternatesFor(englishPath: string, locale: Locale = "en") {
  *
  *   Start Here      Commencez ici
  *   The Truer Measure(TM)        La juste mesure
- *   Elite Parents   Parents Élites
+ *   Premium Parents Parents Premium
  *
  * The second term was "The Hidden Report Card(TM) / Le rapport caché" until
  * 9 November 2026, when she renamed the product: "I kind of changed it to The
@@ -171,11 +171,26 @@ export function alternatesFor(englishPath: string, locale: Locale = "en") {
  * old pair in netlify.toml; see the note at the top of
  * app/the-truer-measure/page.tsx.
  *
- * The French name was "Parents leaders" until 29 October 2026, when she
+ * THE THIRD TERM WAS RENAMED ON 5 DECEMBER 2026, her instruction: "Rename
+ * 'Elite Parents' to 'Premium Parents'… In French, replace 'Parents Élites'…
+ * with 'Parents Premium'." Both old names are dead and must not come back:
+ *
+ *   Elite Parents   Parents Élites      dead, 5 December 2026
+ *   Parents leaders Des parents d'exception, leaders de l'apprentissage
+ *
+ * The French had been "Parents leaders" until 29 October 2026, when she
  * corrected it to "Parents Élites" ("Use exactly “Parents Élites”, replacing
  * “Parents Leaders” and other outdated variants wherever they name this
- * offer"). The English name, the French brand name and the Inner Circle offer
- * are unchanged.
+ * offer"). That correction is now itself superseded; the instruction it gave,
+ * to use one name wherever the offer is named, still stands.
+ *
+ * WHAT DID NOT CHANGE WITH THE NAME. The waitlist is still a waitlist: "Join
+ * the waitlist" is the button in both languages, and the "by application" and
+ * "See if you're a fit" wording came OFF this offer the same day. Those belong
+ * to Inner Circle, which is a separate offer and keeps its name, its Apply
+ * button and its apply-only process. The GoHighLevel tag behind the form is
+ * unchanged and deliberately so: it is where the existing contacts are.
+ *
  *   Inner Circle    Cercle privé
  *
  * She wrote the trademark on the English and not on the French, so the French
@@ -190,16 +205,16 @@ export const tiers = {
   en: {
     one: ["A Truer", "Measure"],
     oneFlat: "A Truer Measure",
-    two: ["Elite", "Parents"],
-    twoFlat: "Elite Parents",
+    two: ["Premium", "Parents"],
+    twoFlat: "Premium Parents",
     three: ["Inner", "Circle"],
     threeFlat: "Inner Circle",
   },
   fr: {
     one: ["Une Juste", "Mesure"],
     oneFlat: "Une Juste Mesure",
-    two: ["Parents", "Élites"],
-    twoFlat: "Parents Élites",
+    two: ["Parents", "Premium"],
+    twoFlat: "Parents Premium",
     three: ["Cercle", "privé"],
     threeFlat: "Cercle privé",
   },
@@ -234,7 +249,7 @@ export const shell = {
     nav: {
       start: "Start Here",
       hiddenReportCard: "The Truer Measure™",
-      learn: "Elite Parents",
+      learn: "Premium Parents",
       innerCircle: "Inner Circle",
     },
     toggle: { label: "FR", aria: "Voyez cette page en français" },
@@ -279,7 +294,7 @@ export const shell = {
     nav: {
       start: "Commencez ici",
       hiddenReportCard: "La juste mesure",
-      learn: "Parents Élites",
+      learn: "Parents Premium",
       innerCircle: "Cercle privé",
     },
     toggle: { label: "EN", aria: "View this page in English" },

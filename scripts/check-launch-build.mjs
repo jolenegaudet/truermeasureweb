@@ -197,7 +197,7 @@ const mustHold = [
   [en, "See what grades don", "the paid promise (EN)"],
   [en, "Continue with Community.", "Community (EN)"],
   [en, "Grow with Proximity.", "Proximity (EN)"],
-  [en, "Elite Parents", "Elite Parents (EN)"],
+  [en, "Premium Parents", "Premium Parents (EN)"],
   [en, "Inner Circle", "Inner Circle (EN)"],
   [en, "School &amp; Life", "School &amp; Life (EN)"],
   [en, "One subscription covers one child.", "one child (EN)"],
@@ -205,7 +205,7 @@ const mustHold = [
   [en, "helps you see the bigger picture.", "closing line 2 (EN)"],
   [fr, "Commencez par la clart", "Clarté (FR)"],
   [fr, "Voyez ce que les notes ne montrent pas.", "the paid promise (FR)"],
-  [fr, "Parents Élites", "Parents Élites (FR)"],
+  [fr, "Parents Premium", "Parents Premium (FR)"],
   [fr, "Cercle privé", "Cercle privé (FR)"],
   [fr, "cole et vie", "École et vie (FR)"],
   [fr, "Un abonnement couvre un enfant.", "un enfant (FR)"],
@@ -676,7 +676,7 @@ for (const [page, note, lastOffer] of [
 
 for (const [html, lang] of [[en, "EN"], [fr, "FR"]]) {
   if (!html.includes("waitlist-elite-learning-leaders")) {
-    fail(`the Elite Parents waitlist tag is missing (${lang})`);
+    fail(`the Premium Parents waitlist tag is missing (${lang})`);
   }
   if (!html.includes("applied-inner-circle")) {
     fail(`the Inner Circle application tag is missing (${lang})`);
