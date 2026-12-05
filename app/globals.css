@@ -39,6 +39,13 @@
 [data-tm-price] {
   display: none;
 }
+/* The EUR rule stays and does nothing today: the euro amount is no longer
+ * built into the page while the European Union is closed to sign-ups
+ * (content/availability.ts, her instruction of 5 December 2026), so there is
+ * no [data-tm-price="EUR"] block for it to reveal. It is kept rather than
+ * removed so that putting the euro row back is the only edit needed the day
+ * the EU opens. An attribute that still says EUR is folded to USD before the
+ * page paints, in app/layout.tsx, so nobody lands on an empty card. */
 html[data-tm-currency="CAD"] [data-tm-price="CAD"],
 html[data-tm-currency="USD"] [data-tm-price="USD"],
 html[data-tm-currency="EUR"] [data-tm-price="EUR"],

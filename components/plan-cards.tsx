@@ -21,6 +21,7 @@ import {
   type BillingInterval,
 } from "@/content/app-plans";
 import type { AppPrice } from "@/content/app-prices";
+import { JOIN_HREF, notYetAvailable } from "@/content/availability";
 import type { Locale } from "@/content/i18n";
 
 /**
@@ -522,6 +523,34 @@ export function PlanCards({
         style={{ fontSize: 12.5, lineHeight: 1.55 }}
       >
         {t.reportCardLanguage}
+      </p>
+      {/* WHERE IT IS NOT OPEN YET, her sentence of 5 December 2026, in the same
+          cluster as the two language lines because it answers the same kind of
+          question: what a parent needs to know before pressing a button.
+
+          The app refuses sign-ups from Québec and from European Union
+          countries after its "where you live" step. Until today this site said
+          nothing about that and quoted a euro price, so a parent in Lyon or
+          Rimouski could read the whole page, choose a plan and be stopped at
+          the door. The euro price and the EU withdrawal link came off with
+          this line; content/availability.ts holds all three.
+
+          "Join the list" is a mailto, her instruction: "Don't use or build a
+          waitlist form." Nothing is collected here and no record is created.
+          The full stop is outside the link, so the underline covers her three
+          words and not the punctuation. */}
+      <p
+        className="mx-auto mt-[6px] max-w-[680px] text-center text-smoke"
+        style={{ fontSize: 12.5, lineHeight: 1.55 }}
+      >
+        {notYetAvailable[locale].lead}{" "}
+        <a
+          href={JOIN_HREF}
+          className="text-rose underline underline-offset-2 hover:text-bark"
+        >
+          {notYetAvailable[locale].join}
+        </a>
+        .
       </p>
 
       {/* ---------- Her two closing lines ---------- */}

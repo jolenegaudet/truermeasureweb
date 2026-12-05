@@ -12,6 +12,7 @@ import {
   HANDOFF,
   SHOW_PRICES,
 } from "@/content/app-plans";
+import { SHOW_EURO_PRICE } from "@/content/availability";
 import { currencyForCountry } from "@/content/currency-for-country";
 import { SIGNATURE_ATTRIBUTE, SIGNATURE_PARAM } from "@/content/currency-map";
 
@@ -87,8 +88,26 @@ if(q){var MAP=${JSON.stringify(
 )};var v=MAP[q[1].toUpperCase()];if(v)d.setAttribute("data-tm-currency",v);}
 }`;
 
+/* EUR FOLDS TO USD while the euro price is off the page.
+ *
+ * Her instruction of 5 December 2026 took the euro amount out of the HTML
+ * (content/availability.ts), so there is no EUR block left for the stylesheet
+ * to reveal. Nothing in the current code sets the attribute to EUR: the edge
+ * function and the preview override both go through currencyForCountry, which
+ * has answered USD for every euro-area country since 9 November. What this
+ * catches is a page served from a cache that predates that, where the
+ * attribute would still say EUR and every price rule would miss, leaving a
+ * card with a billing toggle and no amount above it.
+ *
+ * US dollars is the right landing place, not a guess: it is already what the
+ * euro area resolves to. Gone the day SHOW_EURO_PRICE is true again. */
+const FOLD_EUR_TO_USD = `if(d.getAttribute("data-tm-currency")==="EUR")d.setAttribute("data-tm-currency",${JSON.stringify(
+  DEFAULT_CURRENCY,
+)});`;
+
 const CURRENCY_BEFORE_PAINT = `(function(){try{
 var d=document.documentElement;
+${SHOW_EURO_PRICE ? "" : FOLD_EUR_TO_USD}
 if(!d.getAttribute("data-tm-interval"))d.setAttribute("data-tm-interval",${JSON.stringify(DEFAULT_INTERVAL)});
 /* Keep what the edge decided, where React cannot lose it. If hydration ever
    fails, React re-renders the page from scratch and the attribute it never

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SocialLinks } from "@/components/social-links";
+import { SHOW_EU_WITHDRAWAL } from "@/content/availability";
 import { MANAGE_URL } from "@/content/founding-families";
 import { localeFromPath, shell } from "@/content/i18n";
 
@@ -18,8 +19,9 @@ import { localeFromPath, shell } from "@/content/i18n";
  *   Terms              published 30 September 2026 as interim terms, by her
  *                      decision, because the checkout was live without any.
  *   Manage or cancel   online cancellation, through the Stripe customer portal.
- *   Withdraw           the EU withdrawal function, which must be reachable from
- *                      every page for the whole 14 days.
+ *   Withdraw           the EU withdrawal function. OFF since 5 December 2026,
+ *                      because sign-up refuses the EU; see the note at the
+ *                      link itself and content/availability.ts.
  *   Privacy            the PRODUCT Privacy Policy at /privacy, since her
  *                      instruction of 4 December 2026. This is the document a
  *                      parent agrees to about their child's records: where they
@@ -69,9 +71,21 @@ export default function Footer() {
         <a href={MANAGE_URL} className={link}>
           {t.manage}
         </a>
-        <Link href={t.withdrawPath} className={link}>
-          {t.withdraw}
-        </Link>
+        {/* THE EU WITHDRAWAL LINK IS OFF, her instruction of 5 December 2026:
+            the app refuses sign-ups from the European Union after the "where
+            you live" step, so the footer of every page was offering a
+            fourteen-day withdrawal right to people who cannot subscribe.
+
+            Hidden, not removed. The label, the path and both pages are intact;
+            /withdraw and /fr/withdraw still answer and still carry the working
+            form. content/availability.ts holds the switch, and the warning to
+            read before changing it: the live Terms, section 14, name this link
+            as "the link at the bottom of every page of truermeasure.com". */}
+        {SHOW_EU_WITHDRAWAL && (
+          <Link href={t.withdrawPath} className={link}>
+            {t.withdraw}
+          </Link>
+        )}
         <span>
           © {new Date().getFullYear()} {t.rights}
         </span>

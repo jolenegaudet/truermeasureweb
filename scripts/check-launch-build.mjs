@@ -259,8 +259,27 @@ for (const page of pages) {
   if (!html.includes("billing.stripe.com/p/login/")) {
     fail(`${page} has no manage-or-cancel link`);
   }
-  if (!html.includes(french ? "/fr/withdraw" : "/withdraw")) {
-    fail(`${page} has no withdrawal link`);
+  /* NO WITHDRAWAL LINK, and this check was reversed on 5 December 2026.
+     It used to fail a page that had no withdrawal link, because the EU
+     withdrawal right has to be reachable from every page for the whole
+     fourteen days. Her instruction that day took the link off: the app refuses
+     sign-ups from the European Union after its "where you live" step, so the
+     fourteen days cannot begin and the footer was offering a right to people
+     who cannot subscribe.
+
+     So the check now guards the new state instead of the old one, which is the
+     point of having it: if the link comes back without the flag in
+     content/availability.ts being set, something reintroduced it by accident.
+
+     The withdrawal pages themselves are skipped. They are still built and
+     still answer, by her instruction not to delete them, and their own
+     hreflang tags name the other language's copy. */
+  const isWithdrawPage = /\/(?:fr\/)?withdraw\.html$/.test(route);
+  if (!isWithdrawPage && /href="\/(?:fr\/)?withdraw"/.test(html)) {
+    fail(
+      `${page} links the EU withdrawal page, which came off on 5 December 2026 ` +
+        `(content/availability.ts: SHOW_EU_WITHDRAWAL)`,
+    );
   }
   /* THE RESERVED LEGAL ADDRESSES. Three documents are linked from the app's
      agreement screen and its release check needs all three to answer 200: the
@@ -323,10 +342,18 @@ if (kind === "maintenance") {
 if (kind !== "maintenance") {
   /* All three amounts in the HTML, one shown by CSS from the attribute the
      edge function sets. Her monthly figures of 29 October. */
+  /* TWO AMOUNTS, NOT THREE, from 5 December 2026. The euro row came off on her
+     instruction, because the app refuses sign-ups from the European Union, and
+     a euro figure in a page anyone can fetch is a published euro price whether
+     or not a stylesheet rule reveals it. content/availability.ts carries the
+     switch and the reasoning.
+
+     The euro assertions are inverted rather than deleted, for the same reason
+     as the withdrawal link above: the job of this check is to notice the page
+     disagreeing with the decision, in either direction. */
   const amounts = [
     ['data-tm-price="CAD"', "CA$47", "Plus applicable taxes."],
     ['data-tm-price="USD"', "US$47", "Plus applicable taxes."],
-    ['data-tm-price="EUR"', "€47", "VAT included."],
   ];
   for (const [block, amount] of amounts) {
     if (!en.includes(block)) fail(`${block} is missing from the English page`);
@@ -334,9 +361,31 @@ if (kind !== "maintenance") {
     if (!fr.includes(block)) fail(`${block} is missing from the French page`);
   }
   if (!en.includes("Plus applicable taxes.")) fail("CAD/USD tax wording missing (EN)");
-  if (!en.includes("VAT included.")) fail("EUR tax wording missing (EN)");
   if (!fr.includes("Plus les taxes applicables.")) fail("CAD/USD tax wording missing (FR)");
-  if (!fr.includes("TVA incluse.")) fail("EUR tax wording missing (FR)");
+  for (const [html, lang] of [[en, "EN"], [fr, "FR"]]) {
+    for (const needle of ['data-tm-price="EUR"', "€47"]) {
+      if (html.includes(needle)) {
+        fail(
+          `the ${lang} page carries ${needle}: the euro price came off on ` +
+            `5 December 2026 (content/availability.ts: SHOW_EURO_PRICE)`,
+        );
+      }
+    }
+  }
+
+  /* WHERE IT IS NOT OPEN YET, her sentence of the same day, with the mailto
+     she asked for and no form anywhere near it. */
+  if (!en.includes("Not yet available in Qu")) {
+    fail("the Québec and EU line is missing (EN)");
+  }
+  if (!fr.includes("Pas encore offert au Qu")) {
+    fail("the Québec and EU line is missing (FR)");
+  }
+  for (const [html, lang] of [[en, "EN"], [fr, "FR"]]) {
+    if (!html.includes("mailto:support@truermeasure.com?subject=")) {
+      fail(`the join-the-list mailto is missing (${lang})`);
+    }
+  }
 
   /* The billing choice stays; the currency selector must not come back. */
   if (!en.includes("Monthly") || !en.includes("Yearly")) {

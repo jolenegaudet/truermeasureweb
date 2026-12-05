@@ -52,6 +52,7 @@
  */
 import type { CurrencyCode } from "@/components/currency-toggle";
 import { SHOW_PRICES } from "@/content/app-plans";
+import { SHOW_EURO_PRICE } from "@/content/availability";
 
 export type AppPrice = {
   code: CurrencyCode;
@@ -69,10 +70,34 @@ export type AppPrice = {
   tax: "exclusive" | "inclusive";
 };
 
+/**
+ * THE EURO PRICE, kept and not shown.
+ *
+ * Her instruction of 5 December 2026: "Hide the euro price… Don't delete the
+ * pages or code; just stop showing them." So the row is still here, with her
+ * figure and its tax rule, and content/availability.ts decides whether it is
+ * handed to the card.
+ *
+ * It is €47 with VAT inside it, unchanged since 29 October. The reason it is
+ * not shown is not the amount: the app refuses sign-ups from the European
+ * Union after the "where you live" step, so quoting it to a visitor who would
+ * then be stopped at the door is the mismatch she is closing.
+ *
+ * Half of that was already done. Her decision of 9 November made the euro area
+ * read US dollars (content/currency-map.ts), so no visitor in the euro area
+ * has been shown this figure since. What was left is that it was still in the
+ * HTML of every page, revealed by a stylesheet rule keyed to an attribute
+ * nothing sets any more. A price in a page anyone can fetch is a published
+ * price, so it comes out of the page too.
+ *
+ * Set SHOW_EURO_PRICE true and this returns to the list in its old position.
+ */
+const EURO: AppPrice = { code: "EUR", symbol: "€", amount: 47, tax: "inclusive" };
+
 export const APP_PRICES: AppPrice[] = SHOW_PRICES
   ? [
       { code: "CAD", symbol: "CA$", amount: 47, tax: "exclusive" },
       { code: "USD", symbol: "US$", amount: 47, tax: "exclusive" },
-      { code: "EUR", symbol: "€", amount: 47, tax: "inclusive" },
+      ...(SHOW_EURO_PRICE ? [EURO] : []),
     ]
   : [];
