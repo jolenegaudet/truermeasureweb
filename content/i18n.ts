@@ -244,16 +244,25 @@ export const shell = {
       follow: "Follow along",
       terms: "Terms of Service",
       termsPath: "/terms-of-service",
-      // The document's own title, not new copy, and the qualified title she
-      // set on 5 November 2026: "utilise les titres Website Privacy Policy et
-      // Politique de confidentialite du site web". The qualifier earns its
-      // place in the footer rather than only in the tab: this policy covers the
-      // forms, the email list and visit counts, and a reader who clicks a bare
-      // "Privacy Policy" would reasonably expect the one about their child's
-      // records, which is a different document at /privacy and is not
-      // published. Shown only while PRIVACY_PATH is set, which
-      // content/first-to-know.ts governs.
-      privacy: "Website Privacy Policy",
+      /* THE FOOTER NOW LINKS THE PRODUCT POLICY, her instruction of 4 December
+         2026: "Point the footer's privacy link at the real product privacy
+         policy at /privacy, on the English pages and the French pages."
+
+         It pointed at /privacy/website from 6 November, when the website's own
+         policy was the only one published, and the label was qualified
+         ("Website Privacy Policy") for a reason the comment here used to give:
+         a reader who clicks a bare "Privacy Policy" reasonably expects the one
+         about their child's records, and that document was held back.
+
+         It is published now, at /privacy since 9 November, so the expectation
+         and the destination agree and the qualifier comes off. "Privacy Policy"
+         is the document's own title, not new copy.
+
+         The website's own policy is still at /privacy/website and still
+         published. It is no longer linked from the footer, only from its French
+         counterpart and by address. */
+      privacy: "Privacy Policy",
+      privacyPath: "/privacy",
       // Online cancellation, through the Stripe customer portal. California
       // Bus. & Prof. Code 17602(d) requires it for an online sign-up.
       manage: "Manage or cancel your membership",
@@ -285,7 +294,17 @@ export const shell = {
          Section 13 of the document says a French version will follow. Change
          this back the day content/conditions-d-utilisation.mdx is routed. */
       termsPath: "/terms-of-service",
-      privacy: "Politique de confidentialité du site web",
+      /* POINTS AT THE ENGLISH DOCUMENT, 4 December 2026, the same way termsPath
+         above does and for the same reason: her instruction was to point this
+         link at /privacy on the French pages too, and the French translation of
+         the product policy does not exist yet. content/i18n.ts drops the French
+         alternate for /privacy, so nothing claims otherwise.
+
+         The label loses the "du site web" qualifier with the English one, since
+         this is no longer the site's own policy. There is no approved French
+         title for the product policy, so this is its plain French name. */
+      privacy: "Politique de confidentialité",
+      privacyPath: "/privacy",
       manage: "Gérez ou annulez votre adhésion",
       withdraw: "Rétractez-vous de votre contrat ici",
       withdrawPath: "/fr/withdraw",

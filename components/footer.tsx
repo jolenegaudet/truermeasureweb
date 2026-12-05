@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SocialLinks } from "@/components/social-links";
 import { MANAGE_URL } from "@/content/founding-families";
-import { PRIVACY_PATH } from "@/content/first-to-know";
 import { localeFromPath, shell } from "@/content/i18n";
 
 /**
@@ -21,19 +20,23 @@ import { localeFromPath, shell } from "@/content/i18n";
  *   Manage or cancel   online cancellation, through the Stripe customer portal.
  *   Withdraw           the EU withdrawal function, which must be reachable from
  *                      every page for the whole 14 days.
- *   Privacy            the website's Privacy Policy, published 6 November
- *                      2026 in both languages, on her approval that day.
- * Each one points at its own language.
+ *   Privacy            the PRODUCT Privacy Policy at /privacy, since her
+ *                      instruction of 4 December 2026. This is the document a
+ *                      parent agrees to about their child's records: where they
+ *                      are stored, the AI model, export and deletion.
+ * Each one points at its own language, except where the French document does
+ * not exist yet; content/i18n.ts says which and why.
  *
- * The privacy row is still conditional on PRIVACY_PATH rather than hardcoded,
- * because the same mechanism holds the product's policy back: that document is
- * not published, /privacy answers 404, and nothing should link it until it
- * exists. content/first-to-know.ts carries the detail.
+ * It used to read PRIVACY_PATH from content/first-to-know.ts, which pointed at
+ * the WEBSITE policy and was conditional on a flag, because the product's
+ * policy was held back and /privacy answered 404. Both of those are history:
+ * /privacy has been published since 9 November 2026. So the path now comes from
+ * the same footer block as the other links, and PRIVACY_PATH goes back to being
+ * what its own file says it is, the link in the email signup's consent line.
  */
 export default function Footer() {
   const locale = localeFromPath(usePathname() || "/");
   const t = shell[locale].footer;
-  const privacyPath = PRIVACY_PATH[locale];
 
   const link = "text-subdued no-underline hover:text-parchment";
 
@@ -60,11 +63,9 @@ export default function Footer() {
         <Link href={t.termsPath} className={link}>
           {t.terms}
         </Link>
-        {privacyPath && (
-          <Link href={privacyPath} className={link}>
-            {t.privacy}
-          </Link>
-        )}
+        <Link href={t.privacyPath} className={link}>
+          {t.privacy}
+        </Link>
         <a href={MANAGE_URL} className={link}>
           {t.manage}
         </a>
