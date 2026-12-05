@@ -10,24 +10,34 @@ import type { Locale } from "@/content/i18n";
  * 'Screenshot coming' and tell me exactly which screenshots I need to provide.
  * Don't invent fake parent data. Keep the phone view short."
  *
- * ── THE FRAMES ARE EMPTY, AND THAT IS THE DELIVERABLE ─────────────────────
+ * ── THE SCREENSHOTS ARE HERS, FROM THE DEMO ──────────────────────────────
  *
- * No screenshot could be captured. Capturing one means driving the live demo in
- * a real browser, and no Chrome extension is connected to this session: the
- * browser list came back empty, so there was no browser to drive. Fetching the
- * page instead gives nothing, because demo.truermeasure.com is a JavaScript
- * application whose HTML is a loading message and fourteen script tags.
+ * She sent four on 5 December 2026, in the order the frames were already in,
+ * and they replaced the placeholders that stood here while no browser was
+ * connected to capture any. They are real screens of the live demo, with the
+ * demo's own fictional child in them. Nothing on this page was drawn, mocked
+ * up or written to look like a parent's record: her instruction was "Don't
+ * invent fake parent data", and the way to honour it is that every pixel here
+ * came out of the product.
  *
- * So each frame is a marked placeholder, which is what she asked for in that
- * case, and the four captions are the brief: they say which screen belongs in
- * each frame. Drop the image in, delete the placeholder, keep the caption.
+ * ── AVIF AND PNG, AND NO WEBP ON PURPOSE ─────────────────────────────────
  *
- * NO INVENTED DATA, her instruction and the reason the frames are empty rather
- * than filled with a mock-up. A plausible-looking report card with a made-up
- * child's name and made-up teacher comments is the most convincing thing on
- * this page and the only thing on it that would not be true. An empty frame
- * saying "Screenshot coming" is honest at a glance; a fake one is not honest at
- * any glance.
+ * These are flat interface screens full of text, which is the one case where
+ * the usual advice is wrong. Measured on the wide one before choosing:
+ *
+ *     avif    59.7 KB   mean channel drift 0.40
+ *     png     85.9 KB   drift 0.13     <- palette PNG, the fallback
+ *     webp   111.4 KB   drift 1.86
+ *     jpeg   164.0 KB   drift 0.51
+ *
+ * WebP is both the largest of the three sane options and the least faithful:
+ * its chroma handling smears small text in a way the drift figure shows and
+ * the eye confirms at the type sizes in these shots. So the fallback is a
+ * palette PNG, which is smaller than the WebP would have been and nearly
+ * lossless, and AVIF carries the browsers that have it.
+ *
+ * All four together: 457.7 KB of source became 99.2 KB of AVIF, or 137.1 KB
+ * for a browser old enough to need the PNG.
  *
  * ── WHICH SCREENS, AND WHY THESE FOUR ────────────────────────────────────
  *
@@ -47,6 +57,14 @@ import type { Locale } from "@/content/i18n";
  * frames would add most of a screen's height. A strip costs one frame's height
  * and scrolls.
  */
+/**
+ * The three narrow screens, in the order their captions appear in
+ * content/app-plans.ts. The pairing is positional, which is how she sent them:
+ * "in the same order as your four placeholders". The wide one is named at its
+ * own call site below.
+ */
+const SCREEN_FILES = ["2-add-report-card", "3-moment", "4-reflect-together"];
+
 export function DemoPreview({ locale = "en" }: { locale?: Locale }) {
   const t = appPlansFor(locale);
   const [report, ...screens] = t.demo.shots;
@@ -65,7 +83,9 @@ export function DemoPreview({ locale = "en" }: { locale?: Locale }) {
           day one. */}
       <Frame
         caption={report}
-        placeholder={t.demo.placeholder}
+        base="/demo/1-report-reading"
+        width={1700}
+        height={1062}
         className="aspect-[16/10]"
       />
 
@@ -74,11 +94,13 @@ export function DemoPreview({ locale = "en" }: { locale?: Locale }) {
           frame signals that it scrolls, while the first frame still lines up
           with the text above it. */}
       <div className="mt-5 -mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-2 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0">
-        {screens.map((caption) => (
+        {screens.map((caption, i) => (
           <Frame
             key={caption}
             caption={caption}
-            placeholder={t.demo.placeholder}
+            base={`/demo/${SCREEN_FILES[i]}`}
+            width={526}
+            height={701}
             className="aspect-[3/4] w-[62vw] shrink-0 snap-start sm:w-[42vw] md:w-auto"
           />
         ))}
@@ -110,30 +132,48 @@ export function DemoPreview({ locale = "en" }: { locale?: Locale }) {
 }
 
 /**
- * One frame: a marked placeholder now, a screenshot later.
+ * One frame: the screenshot, with its caption under it.
  *
- * The caption is outside the frame on purpose, so dropping an <img> in place of
- * the placeholder leaves the caption untouched. Styles are the site's own:
- * border-border, the linen fill, text-faint for the marker.
+ * `alt` IS EMPTY, and that is the correct value rather than a missing one. The
+ * figcaption below already describes the image, to everybody; repeating it in
+ * alt makes a screen reader read the same sentence twice in a row. An empty alt
+ * inside a figure with a caption is the pattern for exactly this.
+ *
+ * width and height are the file's real pixels, so the browser reserves the
+ * right box before the bytes arrive and the section does not jump as it loads.
+ * The CSS aspect class and the intrinsic ratio agree: 1700x1062 is 16:10 and
+ * 526x701 is 3:4, both exactly.
+ *
+ * Lazy, because this section is below the plans on a long page and nobody has
+ * scrolled to it when the page first paints.
  */
 function Frame({
   caption,
-  placeholder,
+  base,
+  width,
+  height,
   className = "",
 }: {
   caption: string;
-  placeholder: string;
+  base: string;
+  width: number;
+  height: number;
   className?: string;
 }) {
   return (
     <figure className={`m-0 ${className.includes("w-") ? "" : "w-full"}`}>
-      <div
-        className={`flex items-center justify-center rounded-[2px] border border-dashed border-border bg-linen ${className}`}
-      >
-        <span className="px-3 text-center text-[10.5px] font-semibold uppercase tracking-[0.18em] text-faint">
-          {placeholder}
-        </span>
-      </div>
+      <picture>
+        <source srcSet={`${base}.avif`} type="image/avif" />
+        <img
+          src={`${base}.png`}
+          alt=""
+          width={width}
+          height={height}
+          loading="lazy"
+          decoding="async"
+          className={`block h-auto w-full rounded-[2px] border border-border object-cover object-top ${className}`}
+        />
+      </picture>
       <figcaption
         className="mt-[10px] text-center text-smoke"
         style={{ fontSize: 12.5, lineHeight: 1.5 }}

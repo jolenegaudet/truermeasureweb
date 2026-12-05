@@ -640,7 +640,17 @@ type AppPlans = {
      * screen's own data arrives with the screenshot, from the demo.
      */
     shots: string[];
-    /** Inside each empty frame until she supplies the image. */
+    /**
+     * RETIRED 5 December 2026, hours after it went in. Nothing renders it.
+     *
+     * It was the marker inside each empty frame, "Screenshot coming", for the
+     * case her instruction allowed: no browser was connected to this session,
+     * so none of the four screens could be captured. She sent the four
+     * screenshots the same day and the frames now hold them.
+     *
+     * Kept, not deleted, because the next screen she wants pictured will need
+     * it again and because both languages are already written.
+     */
     placeholder: string;
   };
   /**

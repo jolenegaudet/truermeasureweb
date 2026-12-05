@@ -614,8 +614,8 @@ if (kind === "launch") {
      the home page, because that is where the section is. It is the thing that
      stops a parent coming back from the demo expecting a yearly report. */
   for (const [file, lang, marker, note] of [
-    ["the-truer-measure.html", "EN", "Screenshot coming", "They are not in the app at launch."],
-    ["fr/the-truer-measure.html", "FR", "Capture d", "au lancement."],
+    ["the-truer-measure.html", "EN", "/demo/1-report-reading.avif", "They are not in the app at launch."],
+    ["fr/the-truer-measure.html", "FR", "/demo/1-report-reading.avif", "au lancement."],
   ]) {
     const path = join(OUT, ...file.split("/"));
     if (!existsSync(path)) {
@@ -626,8 +626,15 @@ if (kind === "launch") {
     if (!html.includes(`href="${DEMO}"`)) {
       fail(`the ${lang} product page does not link the demo`);
     }
+    /* The screenshots themselves, from 5 December 2026. This checked for the
+       "Screenshot coming" marker while the frames were empty; she sent the
+       four images the same day, so it checks for an image instead. A frame
+       that lost its source would be a blank box on a sales page. */
     if (!html.includes(marker)) {
-      fail(`the ${lang} product page has no screenshot placeholders ("${marker}")`);
+      fail(`the ${lang} product page is not showing the demo screenshots (${marker})`);
+    }
+    if (html.includes("Screenshot coming") || html.includes("Capture d’écran")) {
+      fail(`the ${lang} product page still shows a screenshot placeholder`);
     }
     if (!html.includes(note)) {
       fail(`the ${lang} product page is missing the demo-only sentence`);
