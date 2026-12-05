@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { WaitlistButton } from "@/components/waitlist-button";
 import { PlanCards } from "@/components/plan-cards";
 import { APP_PRICES } from "@/content/app-prices";
@@ -218,14 +217,47 @@ export default function HomePage() {
       <section className="bg-linen px-6 py-16 md:px-10 md:py-[104px]">
         <div className="mx-auto grid max-w-[1080px] items-center gap-10 md:gap-16 md:grid-cols-[0.85fr_1.15fr]">
           <div className="flex justify-center">
-            <Image
-              src="/founder.png"
-              alt="Jolene, founder of Truer Measure"
-              width={400}
-              height={400}
-              className="block rounded-full object-cover object-top"
-              style={{ width: "min(280px, 70vw)", aspectRatio: "1/1" }}
-            />
+            {/* THE FOUNDER'S PHOTO, resized 5 December 2026. Her instruction:
+                "Compress /founder.png (about 4.5 MB, 3375 by 3375 pixels),
+                which is shown at about 280 pixels wide. Create a web-sized
+                version (about 600 pixels wide, modern format such as WebP or
+                AVIF, with a fallback), keep the same look, and update the page
+                markup to use it with correct width and height. Keep the
+                original file out of the page."
+
+                It was a 3375x3375 PNG, 4.4 MB, drawn at min(280px, 70vw).
+                Every visitor downloaded roughly a hundred and forty times the
+                pixels they were shown, and it was the largest thing on the
+                site by a wide margin.
+
+                NOT next/image. The site is a static export with
+                images.unoptimized set, so that component was emitting a plain
+                <img> and resizing nothing; it cannot express the <picture>
+                element this needs. Dropping it here costs no behaviour and
+                buys the format fallback.
+
+                width and height are the real pixels of the file the browser
+                loads, which is what she asked for and what reserves the right
+                box before it arrives. The style below still draws it at
+                min(280px, 70vw), so 600 is a little over 2x at the size it is
+                actually seen.
+
+                Not lazy, deliberately: on a phone this section is short enough
+                to be near the fold, and a face that fades in late reads as a
+                broken page. */}
+            <picture>
+              <source srcSet="/founder-600.avif" type="image/avif" />
+              <source srcSet="/founder-600.webp" type="image/webp" />
+              <img
+                src="/founder-600.jpg"
+                alt="Jolene, founder of Truer Measure"
+                width={600}
+                height={600}
+                decoding="async"
+                className="block rounded-full object-cover object-top"
+                style={{ width: "min(280px, 70vw)", aspectRatio: "1/1" }}
+              />
+            </picture>
           </div>
           <div>
             <div className="mb-[26px] text-center text-[12.5px] font-semibold uppercase tracking-[0.26em] text-rose md:text-left">
