@@ -20,6 +20,27 @@ import type { Locale } from "@/content/i18n";
  * invent fake parent data", and the way to honour it is that every pixel here
  * came out of the product.
  *
+ * FRAMES 3 AND 4 WERE RESHOT ON 6 DECEMBER 2026, and the reason is the thing
+ * to keep in mind before changing anything here. Seven demo-facing commits
+ * landed on the app's `launch` branch between 11:58 and 12:29 on 5 December,
+ * roughly ninety minutes after she captured the first set, and two of them
+ * changed what was on these two screens:
+ *
+ *   dfb23c4  a seeded moment's AI-suggested area is labelled "· you", not "· AI"
+ *   3fd09ff  Reflect together asks the demo's own questions: "What did you
+ *            enjoy?" and "What felt hard?", not the account wording
+ *
+ * So the page showed a demo that no longer existed, from the afternoon of
+ * 5 December until this commit, and nobody saw it because the frames were a
+ * 62vw strip on a phone where the type was too small to read. Stacking them
+ * (the same day) is what surfaced it.
+ *
+ * NOTHING CONNECTS THESE FILES TO THE DEMO. They are a photograph of software
+ * that is still being changed, and they go stale silently. She has decided
+ * against a checksum alarm for now, 6 December 2026, so the standing answer is
+ * manual: when the demo changes, look at these four again. Frames 1 and 2 were
+ * checked against the same seven commits and nothing in them moved.
+ *
  * ── AVIF AND PNG, AND NO WEBP ON PURPOSE ─────────────────────────────────
  *
  * These are flat interface screens full of text, which is the one case where
@@ -36,8 +57,24 @@ import type { Locale } from "@/content/i18n";
  * palette PNG, which is smaller than the WebP would have been and nearly
  * lossless, and AVIF carries the browsers that have it.
  *
- * All four together: 457.7 KB of source became 99.2 KB of AVIF, or 137.1 KB
+ * All four together: 456.2 KB of source became 98.6 KB of AVIF, or 133.9 KB
  * for a browser old enough to need the PNG.
+ *
+ * THE EXACT SETTINGS, written down on 6 December 2026 so the next reshoot does
+ * not have to find them again:
+ *
+ *     sharp(src).png({ palette: true, quality: 90, compressionLevel: 9 })
+ *     sharp(src).avif({ quality: 55, effort: 6 })
+ *
+ * They were recovered rather than remembered: re-encoding her four originals
+ * with these reproduced all eight committed files byte for byte, sha256 for
+ * sha256. Note that `effort: 6` has to be written out, because it is not
+ * sharp's own default for AVIF and leaving it off gives a different file.
+ *
+ * The reshot pair lands where the first pair did, which is the check that the
+ * recipe really is the same one: 3-moment 20.7 KB PNG at drift 0.17 and
+ * 16.4 KB AVIF at drift 0.82, 4-reflect-together 10.8 KB at 0.10 and 8.5 KB
+ * at 0.57.
  *
  * ── WHICH SCREENS, AND WHY THESE FOUR ────────────────────────────────────
  *
