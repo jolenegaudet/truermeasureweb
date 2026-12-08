@@ -9,7 +9,6 @@ import {
 import {
   CARRIES_CHOICE,
   DEFAULT_CURRENCY,
-  DEMO_URL,
   DEFAULT_INTERVAL,
   GOES_TO_DEMO,
   SHOW_PRICES,
@@ -209,12 +208,35 @@ export function PlanCards({
           what keep the two cards level, which the flex-1 spacer used to do.
           The paid card's shadow is on both of its pieces: the lower one
           paints after the upper one and covers the seam. */}
-      <div className="mx-auto grid max-w-[860px] grid-cols-1 items-stretch gap-x-5 gap-y-0 md:grid-cols-2">
-        {/* 1. School & Life · Paid — the choice */}
+      {/* ---------- One card ---------- */}
+      {/* ONE OFFER, 8 December 2026. Her instruction: "Remove the School card
+          … Show School & Life alone as the single offer … Lay it out so one
+          card looks intentional, not like something is missing."
+
+          WHAT MAKES IT LOOK INTENTIONAL rather than widowed, in order of how
+          much it does:
+
+            - A narrow card, max-w-[460px], centred. The two-card grid was
+              860px wide; one card left in a 860px box reads as a gap with a
+              card in it, and a card that spans the full width reads as a
+              banner. 460px is about the width each card had, so the thing a
+              parent saw yesterday is the thing they see today, in the middle.
+            - Everything in one box. The paid card used to be two pieces, split
+              so the price could lead on a phone while the free card sat
+              between them in the markup. With nothing between them the split
+              has no job, so the rule that separated the pieces is now a rule
+              inside one card, and the md-only seam handling is gone with it.
+            - One list, not two. The free card's four bullets moved in above
+              the paid five, and "Everything in School, plus:" came off. A
+              single offer that did not mention report cards would be a worse
+              hole than the one the free card left.
+
+          The card keeps its own colours, shadow and sizes. Nothing about the
+          offer itself changed: same price, same handoff parameters, same
+          button. */}
+      <div className="mx-auto max-w-[460px]">
         <div
-          /* A transparent border so this card has the same box as the free one,
-             which has a visible 1px border. */
-          className="mb-5 flex flex-col rounded-[2px] border border-transparent bg-bark px-6 pb-7 pt-7 text-center md:col-start-2 md:row-start-1 md:mb-0 md:rounded-b-none md:px-7 md:pb-0"
+          className="flex flex-col rounded-[2px] border border-transparent bg-bark px-6 pb-7 pt-7 text-center md:px-8"
           style={{ boxShadow: "0 12px 48px rgba(43,34,32,.18)" }}
         >
           <div className="text-[12px] font-semibold uppercase tracking-[0.22em] text-rose-dark">
@@ -418,138 +440,30 @@ export function PlanCards({
           >
             {t.paid.cancelLine}
           </p>
-        </div>
 
-        {/* 2. School · Free — one card, whole, as it has always been.
-            Only the paid card is split. The free card spans both rows, so its
-            own flex-1 below still decides where its spare height goes: under
-            the list, which is her instruction of 1 November, and not between
-            the button and the rule. Splitting this one too put the gap in
-            exactly the place she had moved it away from. */}
-        <div className="mb-8 flex flex-col rounded-[2px] border border-border bg-ghost px-6 pb-7 pt-7 text-center md:col-start-1 md:row-span-2 md:row-start-1 md:mb-0 md:px-7">
-          <div className="text-[12px] font-semibold uppercase tracking-[0.22em] text-rose">
-            {t.free.eyebrow}
-          </div>
-          {/* "Free for 3 months", her instruction of 5 December 2026, set the
-              way the paid card sets "CA$47 / month": the word large, the term
-              small beside it. Same two elements, same sizes, so the cards still
-              scan alike, and the line reads as one phrase.
+          {/* ---------- What the subscription does ---------- */}
+          {/* ONE LIST, 8 December 2026: the free card's four bullets followed
+              by the paid five. Her own words throughout, in their own order;
+              nothing was rewritten to join them.
 
-              It said "Free" alone until today, which did not match the Terms a
-              parent agrees to on the way in: section 1 gives School free for
-              three months from the day a child is added, once for each child.
-              The card is where the offer is made, so the card has to say it. */}
-          <div
-            className="font-heading mt-2 text-bark"
-            style={{ fontSize: 36, lineHeight: 1.05 }}
-          >
-            {t.free.price}
-            <span className="ml-2 font-sans text-[13px] text-smoke">
-              {t.free.priceNote}
-            </span>
-          </div>
-          {/* NO CARD, her instruction of 8 December 2026: "Keep free School as
-              the quieter choice: free for 3 months, no card."
+              The four that came across are what the product does with a report
+              card: add one, read it explained in plain words, get questions for
+              the teacher, get ideas for home. School & Life is all of that plus
+              the rest, which the Terms say in section 1 and which the heading
+              "Everything in School, plus:" used to say here. With the free card
+              gone that heading pointed at nothing, so the bullets it pointed at
+              came inside instead. A single offer that never mentioned report
+              cards would have left a worse hole than the free card did.
 
-              Directly under the price, where the other card now says "7 days
-              free" over an amount that does take one. It is the whole of the
-              contrast between the two offers, in three words, and it is said
-              on the card a parent is choosing rather than as a warning on the
-              other one. The live Terms, section 1, say the same: School is
-              free for three months "with no card".
-
-              Same size and colour as the two lines below it, so the price
-              group still reads as one block. */}
-          <p
-            className="mt-[7px] text-smoke"
-            style={{ fontSize: 11, lineHeight: 1.45 }}
-          >
-            {t.free.noCard}
-          </p>
-          {/* Who the three months belong to and when they start, her line of
-              5 December 2026. Directly under the price, at the paid card's
-              note size and spacing, so the same slot on both cards carries the
-              same kind of detail about the figure above it. */}
-          <p
-            className="mt-[7px] text-smoke"
-            style={{ fontSize: 11, lineHeight: 1.45 }}
-          >
-            {t.free.priceDetail}
-          </p>
-          {/* AND WHAT HAPPENS ON DAY 91, her two sentences of 5 December 2026,
-              directly under the line that says when the three months start.
-              The card named the beginning of the free period and said nothing
-              about its end, which left a parent to guess whether the record
-              locks or goes. It does neither: Terms section 1 keeps it readable
-              and exportable and stops only new additions.
-
-              Same size and colour as the line above it, one step further from
-              the price, because the two belong to each other: when it starts,
-              then what it becomes. */}
-          <p
-            className="mt-[7px] text-smoke"
-            style={{ fontSize: 11, lineHeight: 1.45 }}
-          >
-            {t.free.priceAfter}
-          </p>
-          <p
-            className="mt-[10px] text-smoke"
-            style={{ fontSize: 12.5, lineHeight: 1.5 }}
-          >
-            {t.free.only}
-          </p>
-          <a
-            href={planHref("school", carry)}
-            {...handoff}
-            {...(GOES_TO_DEMO ? { target: "_blank", rel: "noopener" } : {})}
-            className="mt-5 block w-full rounded-[2px] border border-rose bg-transparent px-5 py-[13px] text-[12px] font-bold uppercase tracking-[0.13em] text-bark no-underline"
-          >
-            {t.free.cta}
-          </a>
-          {GOES_TO_DEMO && (
-            <p
-              className="mt-[8px] text-smoke"
-              style={{ fontSize: 11, lineHeight: 1.45 }}
-            >
-              {t.demoNote}
-            </p>
-          )}
-
-          {/* What it is, under the action rather than above it. */}
-          {/* THE LIST HEADING CAME OFF, 5 December 2026. It said "Understand
-              your child's report cards." and the side-by-side block under the
-              cards now says the same thing in a place where both plans are
-              visible at once. Her instruction after I reported the overlap:
-              "Cut the two list headings." The four bullets carry the detail
-              the heading never did. Her sentence is kept, retired, in
-              content/app-plans.ts. */}
-          <div className="mt-6 flex-1 border-t border-border pt-5 text-left">
-            <Bullets items={t.free.includes} tone="light" />
-          </div>
-        </div>
-
-        {/* 3. School & Life — what it is. */}
-        <div
-          className="flex flex-col rounded-[2px] border border-transparent bg-bark px-6 pb-7 pt-7 text-left md:col-start-2 md:row-start-2 md:rounded-t-none md:px-7 md:pt-0"
-          style={{ boxShadow: "0 12px 48px rgba(43,34,32,.18)" }}
-        >
-          <div className="md:mt-6 md:border-t md:border-charcoal md:pt-5">
-            <div className="mb-3 text-[12px] font-semibold uppercase tracking-[0.22em] text-rose-dark md:hidden">
-              {t.paid.eyebrow}
-            </div>
-            {/* THE LIST HEADING CAME OFF with the free card's, same
-                instruction. It said "See what everyday moments show.", which
-                the side-by-side block now says against the free plan rather
-                than on its own. `plus` loses its mt-3 with it: that margin
-                was the gap under the heading, and without it the line would
-                have floated below the rule. */}
-            <p
-              className="text-[11px] font-semibold uppercase tracking-[0.16em] text-rose-dark"
-              style={{ lineHeight: 1.4 }}
-            >
-              {t.paid.plus}
-            </p>
-            <Bullets items={t.paid.includes} tone="dark" compact />
+              Above the card's own rule, where the paid list sat on a phone.
+              `compact` because nine bullets at the roomier spacing cost about
+              30px for nothing. */}
+          <div className="mt-6 border-t border-charcoal pt-5 text-left">
+            <Bullets
+              items={[...t.free.includes, ...t.paid.includes]}
+              tone="dark"
+              compact
+            />
             <p
               className="text-parchment/70"
               style={{ fontSize: 12.5, lineHeight: 1.5 }}
@@ -560,105 +474,19 @@ export function PlanCards({
         </div>
       </div>
 
-      {/* ---------- See a demo ---------- */}
-      {/* Her instruction of 5 December 2026: "Link the live demo at
-          https://demo.truermeasure.com from the main call-to-action area (for
-          example a 'See a demo' button next to the main buttons)."
+      {/* NO "SEE A DEMO" BUTTON, AND NO COMPARISON, 8 December 2026.
 
-          BESIDE THE BUTTONS, NOT IN THE CARDS. One demo serves both plans, so a
-          third button inside each card would have been the same destination
-          twice, and anything added inside the paid card pushes the price, the
-          billing choice and the button down the first phone screen she measured
-          on 2 November. Directly under the two cards is as near as it gets
-          without costing that.
+          The demo link that stood here from 5 December is gone, with every
+          other invitation to demo.truermeasure.com on the site. Her
+          instruction: "No public demo… Don't change or take down
+          demo.truermeasure.com itself: Jolene shares it directly when she
+          chooses." So the demo keeps running and the site stops pointing at
+          it. `demo.button` and `demoOnly` are kept, retired, in
+          content/app-plans.ts.
 
-          Quieter than either plan button on purpose: it is an outlined text
-          link in the cards' own button shape, not a third thing competing with
-          the two that lead to registration. The styling is the free card's
-          button, one size down.
-
-          It opens in a new tab, so a parent who goes to look does not lose the
-          page with the prices on it. There is deliberately no "opens in a new
-          tab" note: that sentence exists in this codebase as `demoNote`, it
-          described the plan buttons when THEY went to the demo, and putting it
-          back would be a false statement about buttons that now go to
-          registration. Raised with her instead of invented around. */}
-      <div className="mt-6 text-center">
-        <a
-          href={DEMO_URL}
-          target="_blank"
-          rel="noopener"
-          className="inline-block rounded-[2px] border border-border bg-transparent px-5 py-[11px] text-[11.5px] font-semibold uppercase tracking-[0.13em] text-dusk no-underline hover:border-rose hover:text-bark"
-        >
-          {t.demo.button}
-        </a>
-      </div>
-
-      {/* ---------- The difference, one line each, side by side ---------- */}
-      {/* Her instruction of 5 December 2026: "Give each plan one plain
-          sentence and add a small side-by-side comparison on the pricing
-          section, mobile friendly."
-
-          ONE BLOCK, NOT TWO, which is the other half of that instruction:
-          "If the cards already list what the comparison shows, tell me what
-          repeats rather than stacking both." Both cards already say this more
-          than once each, so a sentence printed on each card plus a comparison
-          underneath would have put the same claim on screen three times. The
-          sentence and the comparison are therefore the same element: two
-          columns, one sentence in each. What still overlaps with the card
-          bullets was reported to her; none of her approved card copy was cut
-          to make room for this.
-
-          TWO COLUMNS AT EVERY WIDTH, phone included. grid-cols-2 with no
-          responsive variant is deliberate: stacking these on a phone would
-          leave two sentences one above the other, which is a list and not a
-          comparison. One sentence a side is narrow, and narrow is what keeps
-          it short, which is her other condition.
-
-          The plan names are the cards' own eyebrows, not new strings, so a
-          plan is renamed in one place. Styles are the ones already in the
-          section: the eyebrow's size, tracking and rose, the body's smoke, and
-          border-border for the rule and the divider. */}
-      {/* Tighter above and inside on a phone, looser from md up: the block
-          costs about 140px on a 390px screen and the section was already long
-          there, so the spacing it does not need is the first thing to give.
-          Not measured in a browser this session; the Chrome extension is not
-          connected, so this is the arithmetic of the type sizes, not a
-          screenshot. */}
-      <div className="mx-auto mt-7 max-w-[680px] border-t border-border pt-5 md:mt-9 md:pt-6">
-        <div className="grid grid-cols-2 gap-x-5 text-center md:gap-x-8">
-          <div>
-            <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-rose">
-              {t.free.eyebrow}
-            </div>
-            <p className="text-smoke" style={{ fontSize: 13.5, lineHeight: 1.5 }}>
-              {t.compare.free}
-            </p>
-          </div>
-          {/* The divider hangs off this column rather than sitting in a third
-              grid cell, so the two sentences keep equal width on a 320px
-              screen instead of losing a gutter to a one-pixel line. */}
-          <div className="relative before:absolute before:-left-[10px] before:top-0 before:h-full before:w-px before:bg-border md:before:-left-4">
-            <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-rose">
-              {t.paid.eyebrow}
-            </div>
-            <p className="text-smoke" style={{ fontSize: 13.5, lineHeight: 1.5 }}>
-              {t.compare.paid}
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Her brief of 28 October: name the demo-only previews beside the demo
-          links, rather than hinting at them. */}
-      {GOES_TO_DEMO && (
-        <p
-          className="mx-auto mt-4 max-w-[860px] text-center text-smoke"
-          style={{ fontSize: 12, lineHeight: 1.55 }}
-        >
-          {t.demoOnly}
-        </p>
-      )}
+          The two-column comparison came off with the free card: it set one
+          plan's sentence against the other's, and there is one plan here now.
+          Her two sentences are kept there too. */}
 
       {/* THE APP'S LANGUAGE, her sentence of 5 December 2026, in the slot
           between the cards and her closing block where the demo note sits in a

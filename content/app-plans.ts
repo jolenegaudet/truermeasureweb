@@ -512,7 +512,21 @@ type AppPlans = {
   sectionHeading: string;
   /** Under each button, because a button label is the wrong place for it. */
   demoNote: string;
-  /** Named beside the demo links: in the demo, not in the app at launch. */
+  /**
+   * Named beside the demo links: in the demo, not in the app at launch.
+   *
+   * RETIRED 8 December 2026. Nothing renders it. It existed to stop a parent
+   * coming back from the demo expecting a yearly report, and her instruction
+   * that day removed the invitation to the demo itself: "any sentence that
+   * invites parents to the demo (for example 'La démo montre aussi…')". With
+   * nowhere on the site sending anyone to the demo, a sentence correcting what
+   * the demo shows is an advertisement for it.
+   *
+   * It stays in this file for a second reason beyond keeping her words:
+   * scripts/check-app-claims.mjs strips `demoOnly:` before matching deferred
+   * features, and this is the one string whose job is to say a feature is NOT
+   * in the app. Renaming it would make its four feature names look like claims.
+   */
   demoOnly: string;
   /**
    * The app's language, under the two cards. Her wording, 5 December 2026,
@@ -586,6 +600,11 @@ type AppPlans = {
    * one column on a phone has stopped comparing, and one sentence a side is
    * narrow but short, which is what her two conditions together ask for:
    * "mobile friendly" and "keep the phone view short".
+   *
+   * RETIRED 8 December 2026. Nothing renders it. A comparison needs two things
+   * to compare and the pricing section now offers one, so the block came off
+   * with the free card. Her two sentences are kept, for the same reason the
+   * free block above is kept.
    */
   compare: { free: string; paid: string };
   /**
@@ -620,6 +639,12 @@ type AppPlans = {
      * with that name made this a fifth plan button: the check then compared the
      * wrong four labels and reported that it could not find both plan choices
      * on the French page. Keep plan-button labels the only `cta` here.
+     *
+     * RETIRED 8 December 2026. Nothing renders it. Her instruction: "No public
+     * demo. Remove every 'See a demo' / 'Voir la démo' button and link to
+     * demo.truermeasure.com." The demo itself keeps running and she shares it
+     * directly when she chooses; what came off is every invitation to it from
+     * this site. Her words are kept for the day she links it again.
      */
     button: string;
     /** The section heading, her words: "a short 'What you'll see' section". */
@@ -699,6 +724,27 @@ type AppPlans = {
    * children would be bought, so nothing here does.
    */
   covers: string;
+  /**
+   * THE FREE CARD, RETIRED 8 December 2026. Nothing in this block is rendered.
+   *
+   * Her instruction: "One offer only. Remove the School card… Show School &
+   * Life alone as the single offer… Remove any other site text that sends
+   * parents to the free School plan."
+   *
+   * KEPT, NOT DELETED, like `sectionHeading` and the two list headings before
+   * it. School is still a real plan: the live Terms give every child three free
+   * months, the app still starts a child there, and `priceAfter` below is what
+   * happens when a subscription ends. What changed is that the website no
+   * longer offers it as a choice at the point of sale. If it comes back, it
+   * comes back in her words rather than in words written again from memory.
+   *
+   * WHAT WENT WITH IT. The free card's four bullets are not lost: they moved
+   * into the single card's list, because School & Life is everything in School
+   * plus the rest, and a card that dropped them would have stopped saying the
+   * product reads report cards at all. `plus` ("Everything in School, plus:")
+   * came off at the same time, since it pointed at a card that is no longer
+   * beside it.
+   */
   free: {
     eyebrow: string;
     price: string;
@@ -792,7 +838,18 @@ type AppPlans = {
     includes: string[];
     /** Her sentence that the free plan takes report cards and nothing else. */
     only: string;
-    cta: string;
+    /**
+     * RETIRED 8 December 2026, with the rest of this block. Nothing renders it.
+     *
+     * NAMED `ctaRetired` AND NOT `cta`, which matters more than it looks:
+     * scripts/check-launch-build.mjs harvests this file's `cta:` fields
+     * positionally to find the plan buttons, and a retired one left under its
+     * old name would still be harvested and would shift the real pair out of
+     * position. That exact failure cost an afternoon on 5 December when a demo
+     * button was called `cta`. One plan is offered now, so two labels are
+     * harvested, and this is not one of them.
+     */
+    ctaRetired: string;
   };
   paid: {
     eyebrow: string;
@@ -864,6 +921,15 @@ type AppPlans = {
      * the reason to read the amount and it stays.
      */
     heading: string;
+    /**
+     * RETIRED 8 December 2026. Nothing renders it.
+     *
+     * "Everything in School, plus:" headed the paid bullets while the free card
+     * stood beside them. With one offer on the page there is no School card to
+     * point at, so the line asked a parent to hold in mind a plan the page no
+     * longer shows. The free card's four bullets moved into this list instead,
+     * which says the same thing by showing it.
+     */
     plus: string;
     includes: string[];
     tagline: string;
@@ -1097,8 +1163,11 @@ export const appPlans: Record<Locale, AppPlans> = {
          CHOOSE SCHOOL & LIFE. I want: SCHOOL ONLY and SCHOOL AND LIFE." The
          cards render these uppercase, which is why she wrote them that way.
          Note the ampersand went with the verb: the plan is still called School
-         & Life in the eyebrow above, and the button spells the word. */
-      cta: "School only",
+         & Life in the eyebrow above, and the button spells the word.
+
+         RETIRED 8 December 2026: the free card came off the pricing section
+         and this button with it. Her words, kept. */
+      ctaRetired: "School only",
     },
 
     paid: {
@@ -1320,8 +1389,10 @@ export const appPlans: Record<Locale, AppPlans> = {
       /* "Commencer gratuitement" until 9 November 2026, with the English. The
          same reasoning: le prix est déjà affiché sur la carte. Both buttons
          lost their verb when she set the English pair, so these are the plan
-         names and nothing else. */
-      cta: "École seulement",
+         names and nothing else.
+
+         Retired 8 December 2026 with the English. */
+      ctaRetired: "École seulement",
     },
 
     paid: {

@@ -1,4 +1,4 @@
-import { DEMO_URL, appPlansFor } from "@/content/app-plans";
+import { appPlansFor } from "@/content/app-plans";
 import type { Locale } from "@/content/i18n";
 
 /**
@@ -187,27 +187,27 @@ export function DemoPreview({ locale = "en" }: { locale?: Locale }) {
         {t.demo.fiction}
       </p>
 
-      {/* Her sentence naming what the demo shows and the app does not give at
-          launch. It had been rendered nowhere since the plan buttons stopped
-          going to the demo; linking the demo again is precisely the situation
-          it was written for. */}
-      <p
-        className="mx-auto mt-3 max-w-[620px] text-center text-smoke"
-        style={{ fontSize: 12.5, lineHeight: 1.55 }}
-      >
-        {t.demoOnly}
-      </p>
+      {/* THE BUTTON AND THE DEMO-ONLY SENTENCE CAME OFF, 8 December 2026.
+          Her instruction: "No public demo. Remove every 'See a demo' / 'Voir
+          la démo' button and link to demo.truermeasure.com, plus any sentence
+          that invites parents to the demo (for example 'La démo montre
+          aussi…'). Keep the still screenshots with their 'fictional child and
+          family' caption."
 
-      <div className="mt-7 text-center">
-        <a
-          href={DEMO_URL}
-          target="_blank"
-          rel="noopener"
-          className="inline-block rounded-[2px] border border-rose bg-transparent px-6 py-[13px] text-[12px] font-bold uppercase tracking-[0.13em] text-bark no-underline"
-        >
-          {t.demo.button}
-        </a>
-      </div>
+          So what is left here is exactly that: the four pictures, their
+          captions, and the line above saying the child and the family are
+          not real. The section still shows what the product looks like; it no
+          longer offers a way in.
+
+          `demoOnly` was the sentence naming the four things the demo shows and
+          the app withholds. It existed to stop a parent coming back from the
+          demo expecting a yearly report, and with nobody sent to the demo it
+          is an advertisement for one. Both strings are kept, retired, in
+          content/app-plans.ts.
+
+          THE DEMO ITSELF IS UNTOUCHED and still answers: her instruction says
+          she shares it directly when she chooses. Nothing here takes it down,
+          and nothing here should be read as a reason to. */}
     </section>
   );
 }

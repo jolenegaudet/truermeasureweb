@@ -94,8 +94,11 @@ export const closing = {
        says the product is a place rather than a promise. */
     story:
       "The dashboard is yours to use. Bring together what you already have, start seeing what keeps showing up, and keep adding as your child grows.",
-    cta: "See the two plans",
-    /* Back to the plan cards on this same page, which carry the live prices,
+    /* "See the two plans" until 8 December 2026, when the free School card
+       came off the pricing section and there was one plan to see. Her word
+       dropped, nothing else rewritten. */
+    cta: "See the plan",
+    /* Back to the plan card on this same page, which carries the live price,
        the billing choice and the currency handoff. Not a second link into the
        app: a purchase should begin in one place. */
     ctaHref: "#plans",
@@ -104,7 +107,8 @@ export const closing = {
     heading: "C’est ouvert.",
     story:
       "Le tableau de bord est à vous. Rassemblez ce que vous avez déjà, voyez ce qui revient, et continuez d’ajouter à mesure que votre enfant grandit.",
-    cta: "Voyez les deux forfaits",
+    /* "Voyez les deux forfaits" jusqu'au 8 décembre 2026, avec l'anglais. */
+    cta: "Voyez le forfait",
     ctaHref: "#plans",
   },
 } as const;

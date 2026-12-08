@@ -218,11 +218,14 @@ const mustHold = [
   [en, "Inner Circle", "Inner Circle (EN)"],
   [en, "School &amp; Life", "School &amp; Life (EN)"],
   [en, "One subscription covers one child.", "one child (EN)"],
-  /* The side-by-side difference, her instruction of 5 December 2026. One
-     sentence a plan, and the only place the section states the difference in
-     her words rather than in bullets. */
-  [en, "Reads and explains report cards.", "the School line (EN)"],
-  [en, "Adds everyday moments", "the School &amp; Life line (EN)"],
+  /* THE SIDE-BY-SIDE DIFFERENCE CAME OFF, 8 December 2026. Her two sentences,
+     one a plan, were required here from 5 December. The pricing section now
+     offers one plan, so a comparison has nothing to compare and the block went
+     with the free card. The sentences are kept, retired, in
+     content/app-plans.ts; what replaced them in this list is the pair of lines
+     the single card has to carry instead. */
+  [en, "7 days free", "the trial lead (EN)"],
+  [en, "Card required, charged on day 7 unless you cancel.", "the trial terms (EN)"],
   [en, "You choose what goes in. Nothing is added without you.", "closing line 1 (EN)"],
   [en, "helps you see the bigger picture.", "closing line 2 (EN)"],
   [fr, "Commencez par la clart", "Clarté (FR)"],
@@ -231,8 +234,8 @@ const mustHold = [
   [fr, "Cercle privé", "Cercle privé (FR)"],
   [fr, "cole et vie", "École et vie (FR)"],
   [fr, "Un abonnement couvre un enfant.", "un enfant (FR)"],
-  [fr, "Lit et explique les bulletins.", "the École line (FR)"],
-  [fr, "Ajoute les moments du quotidien", "the École et vie line (FR)"],
+  [fr, "7 jours gratuits", "the trial lead (FR)"],
+  [fr, "Carte requise, factur", "the trial terms (FR)"],
   [fr, "Rien n", "closing line 1 (FR)"],
   [fr, "portrait d", "closing line 2 (FR)"],
 ];
@@ -547,15 +550,23 @@ const planCtas = planField("cta");
  * Four is the real number: free and paid, English and French. Any other count
  * means this file's shape changed and the positional read below is no longer
  * safe, so it stops here instead of guessing. */
-if (planCtas.length !== 4) {
+/* EXACTLY TWO since 8 December 2026, when her instruction left one offer on
+ * the pricing section: "Remove the School card… Show School & Life alone as
+ * the single offer." It was four while both plans had a button, and the free
+ * pair is now `ctaRetired` in that file, named out of this harvest on purpose.
+ *
+ * Two is the real number: the paid button, English and French. Any other count
+ * means the file's shape changed and the positional read below is no longer
+ * safe, so it stops here instead of guessing. */
+if (planCtas.length !== 2) {
   fail(
-    `content/app-plans.ts: expected exactly four button labels (free and paid, ` +
+    `content/app-plans.ts: expected exactly two button labels (the paid plan, ` +
       `EN and FR), found ${planCtas.length}: ${planCtas.join(", ")}. A non-plan ` +
       `field called "cta" will do this; name it something else.`,
   );
 }
-/* `free: { … cta }` then `paid: { … cta }`, English block then French. */
-const [freeCtaEn, paidCtaEn, freeCtaFr] = planCtas;
+/* `paid: { … cta }`, English block then French. */
+const [paidCtaEn, paidCtaFr] = planCtas;
 
 const labelAlternatives = planCtas
   .map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
@@ -575,15 +586,21 @@ if (kind === "launch") {
       if (!href.includes("billing=")) fail(`${href} does not carry the billing period`);
     }
     /* THE PLAN, her instruction of 11 November 2026: the paid button carries
-       plan=life and the free button carries plan=school. The two values are
-       read out of PLAN_PARAM in content/app-plans.ts rather than written here,
-       for the same reason the labels are: one place to change, and a shape
-       change fails loudly instead of passing on nothing.
+       plan=life. The value is read out of PLAN_PARAM in content/app-plans.ts
+       rather than written here, for the same reason the labels are: one place
+       to change, and a shape change fails loudly instead of passing on
+       nothing.
+
+       AND plan=school MUST NOT BE THERE, from 8 December 2026. The free button
+       carried it until her instruction took the School card off the pricing
+       section, so the assertion is inverted rather than deleted: a page that
+       starts offering the free plan again, by whatever accident, fails here
+       instead of going out quietly.
 
        Counted per page rather than matched to a button label, because the
        French labels carry accents and this file cannot assume how they survive
-       the export. Each page has exactly one of each button, so one occurrence
-       of each value per page is the whole claim. */
+       the export. Each page has exactly one paid button, so one occurrence of
+       its value per page is the whole claim. */
     const planBlock = /export const PLAN_PARAM = \{([\s\S]*?)\}/.exec(planSource);
     if (!planBlock) {
       fail("content/app-plans.ts: PLAN_PARAM is missing, so the plan values cannot be checked");
@@ -596,32 +613,56 @@ if (kind === "launch") {
       const paidValue = valueOf("full");
       const freeValue = valueOf("school");
       for (const [html, lang] of [[en, "EN"], [fr, "FR"]]) {
-        for (const [value, which] of [[paidValue, "paid"], [freeValue, "free"]]) {
-          if (value && !html.includes(`plan=${value}`)) {
-            fail(`the ${lang} page's ${which} button does not carry plan=${value}`);
-          }
+        if (paidValue && !html.includes(`plan=${paidValue}`)) {
+          fail(`the ${lang} page's paid button does not carry plan=${paidValue}`);
+        }
+        if (freeValue && html.includes(`plan=${freeValue}`)) {
+          fail(
+            `the ${lang} page still carries plan=${freeValue}: the free School ` +
+              `choice came off the pricing section on 8 December 2026`,
+          );
         }
       }
     }
   }
-  /* THE DEMO IS LINKED ON PURPOSE from 5 December 2026, which is why this
-     stopped being a blanket ban.
+  /* NOTHING ON THE SITE LINKS THE DEMO, from 8 December 2026.
 
-     It used to fail any launch page containing the demo URL at all, and that
-     was right while the demo was where the PLAN BUTTONS went: a launch build
-     whose buttons opened a demo would have taken a parent's intent to
-     subscribe and dropped it on a page where nobody can. Her instruction that
-     day asks for the opposite thing, a deliberate second action beside the
-     real buttons: "Link the live demo at https://demo.truermeasure.com from
-     the main call-to-action area."
+     This assertion has now been all three things it can be, which is worth
+     knowing before anyone changes it a fourth time:
 
-     So the check now says what it always meant. The plan buttons must point at
-     the app, which the --app-host loop above already proves for every button
-     label. What is forbidden here is the old NOTE, "Opens the demo in a new
-     tab.", because that sentence sat under the plan buttons and described
-     them; on a launch build it would now be a false statement about a button
-     that goes to registration. And the demo link must be a real link, not a
-     dead string. */
+       until 5 Dec   a blanket ban, correct while the PLAN BUTTONS went to the
+                     demo: a launch build whose buttons opened a demo took a
+                     parent's intent to subscribe to a page where nobody can.
+       5 Dec         a requirement, when her instruction added a deliberate
+                     "See a demo" button beside the real ones.
+       8 Dec         a ban again, and a wider one. Her instruction: "No public
+                     demo. Remove every 'See a demo' / 'Voir la démo' button
+                     and link to demo.truermeasure.com."
+
+     THE DEMO ITSELF IS UNTOUCHED and still answers. Her instruction is
+     explicit: "Don't change or take down demo.truermeasure.com itself: Jolene
+     shares it directly when she chooses." This checks the website, not the
+     demo.
+
+     EVERY EXPORTED PAGE, not the two the earlier version looked at. The
+     instruction says every page, and the whole point of checking is to catch
+     the one nobody thought of. */
+  const linking = [];
+  for (const page of pages) {
+    if (readFileSync(page, "utf8").includes("demo.truermeasure.com")) {
+      /* Windows gives these paths backslashes; normalise rather than assume. */
+      linking.push(page.slice(OUT.length + 1).split("\\").join("/"));
+    }
+  }
+  if (linking.length) {
+    fail(
+      `${linking.length} page(s) still reach demo.truermeasure.com: ` +
+        `${linking.join(", ")}. Her instruction of 8 December 2026 took every ` +
+        `link and invitation to the demo off the site.`,
+    );
+  }
+  /* The old note under the plan buttons, "Opens the demo in a new tab.", stays
+     banned for its own reason: it described buttons that now go to the app. */
   for (const [html, lang] of [[en, "EN"], [fr, "FR"]]) {
     if (html.includes("Opens the demo") || html.includes("Ouvre la d")) {
       fail(
@@ -629,50 +670,40 @@ if (kind === "launch") {
           `that now go to the app`,
       );
     }
-    if (!html.includes(`href="${DEMO}"`)) {
-      fail(`the ${lang} page does not link the demo (her instruction, 5 December 2026)`);
-    }
-  }
-  /* And no plan button may be the thing that links it. Belt and braces: the
-     host loop above checks the buttons by label, this checks from the other
-     direction, that the demo URL is never a plan button's href. */
-  for (const href of buttonHrefs) {
-    if (href === DEMO) fail(`a plan button points at the demo instead of the app`);
   }
 
-  /* "WHAT YOU'LL SEE", her instruction of the same day, on the two product
-     pages. The frames are marked placeholders until she supplies screenshots,
-     so the marker is checked too: a frame that silently lost its label would
-     be an empty box on a sales page, which is worse than no section.
+  /* "WHAT YOU'LL SEE", her instruction of 5 December 2026, on the two product
+     pages. The pictures stay: "Keep the still screenshots with their
+     'fictional child and family' caption."
 
-     Her sentence naming the demo-only previews is checked here rather than on
-     the home page, because that is where the section is. It is the thing that
-     stops a parent coming back from the demo expecting a yearly report. */
-  for (const [file, lang, marker, note] of [
-    ["the-truer-measure.html", "EN", "/demo/1-report-reading.avif", "They are not in the app at launch."],
-    ["fr/the-truer-measure.html", "FR", "/demo/1-report-reading.avif", "au lancement."],
+     WHAT IS CHECKED HERE CHANGED ON 8 DECEMBER. It used to require the demo
+     link and her demo-only sentence beside these frames. Both came off, so
+     what is left is the part that is still true: the four screenshots are
+     really there, no placeholder came back, and the line saying the child and
+     the family are invented is still under them. That line is the one thing on
+     this section a parent needs in order to read the pictures correctly. */
+  for (const [file, lang, marker, fiction] of [
+    ["the-truer-measure.html", "EN", "/demo/1-report-reading.avif", "The child and family are fictional."],
+    ["fr/the-truer-measure.html", "FR", "/demo/1-report-reading.avif", "sont fictifs."],
   ]) {
     const path = join(OUT, ...file.split("/"));
     if (!existsSync(path)) {
-      fail(`${file} is missing, so the demo section cannot be checked`);
+      fail(`${file} is missing, so the screenshots cannot be checked`);
       continue;
     }
     const html = readFileSync(path, "utf8");
-    if (!html.includes(`href="${DEMO}"`)) {
-      fail(`the ${lang} product page does not link the demo`);
-    }
     /* The screenshots themselves, from 5 December 2026. This checked for the
        "Screenshot coming" marker while the frames were empty; she sent the
        four images the same day, so it checks for an image instead. A frame
        that lost its source would be a blank box on a sales page. */
     if (!html.includes(marker)) {
-      fail(`the ${lang} product page is not showing the demo screenshots (${marker})`);
+      fail(`the ${lang} product page is not showing the screenshots (${marker})`);
     }
     if (html.includes("Screenshot coming") || html.includes("Capture d’écran")) {
       fail(`the ${lang} product page still shows a screenshot placeholder`);
     }
-    if (!html.includes(note)) {
-      fail(`the ${lang} product page is missing the demo-only sentence`);
+    if (!html.includes(fiction)) {
+      fail(`the ${lang} product page is missing the fictional-family line`);
     }
   }
 } else {
@@ -744,9 +775,15 @@ if (items.length !== 27) {
   notes.push(`${items.length} framework entries present in both languages.`);
 }
 
-/* The paid choice leads on a phone, so the price, the billing period and the
-   paid button are in the first screen. It is markup order, not CSS, which is
-   what makes this checkable here and what keeps the reading order honest.
+/* The price comes before the button, which is what her 2 November measurement
+   was protecting: price, billing period and action inside the first screen of
+   a phone, in that order. It is markup order, not CSS, which is what makes it
+   checkable here and what keeps the reading order honest.
+
+   IT USED TO COMPARE THE TWO CHOICES, failing if the free card's button came
+   before the paid price. Her instruction of 8 December 2026 left one offer on
+   the pricing section, so there is no second choice to be above or below.
+   What survives is the half that still means something.
 
    MAINTENANCE BUILDS ARE EXEMPT, fixed 9 November 2026. This loop ran on every
    build and looked for data-tm-price="CAD", which a maintenance build correctly
@@ -754,15 +791,15 @@ if (items.length !== 27) {
    failed on the only build Netlify made for five weeks, which is worse than no
    check, because a wall that cries wolf on the normal case is a wall people
    learn to ignore. It now runs where the plan cards are supposed to exist. */
-for (const [html, lang, freeCta] of kind === "maintenance"
+for (const [html, lang, paidCta] of kind === "maintenance"
   ? []
-  : [[en, "EN", freeCtaEn], [fr, "FR", freeCtaFr]]) {
+  : [[en, "EN", paidCtaEn], [fr, "FR", paidCtaFr]]) {
   const paidPrice = html.indexOf('data-tm-price="CAD"');
-  const free = html.indexOf(freeCta);
-  if (paidPrice === -1 || free === -1) {
-    fail(`cannot find both plan choices on the ${lang} home page`);
-  } else if (paidPrice > free) {
-    fail(`the paid choice is below the free choice in the ${lang} markup`);
+  const button = html.indexOf(paidCta);
+  if (paidPrice === -1 || button === -1) {
+    fail(`cannot find the price and the button on the ${lang} home page`);
+  } else if (paidPrice > button) {
+    fail(`the price is below the button in the ${lang} markup`);
   }
 }
 
