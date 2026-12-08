@@ -760,6 +760,21 @@ type AppPlans = {
      */
     priceAfter: string;
     /**
+     * THAT SCHOOL ASKS FOR NO CARD, under the price. Her instruction,
+     * 8 December 2026: "Keep free School as the quieter choice: free for 3
+     * months, no card."
+     *
+     * It earns its line because the other card changed on the same day. School
+     * & Life now opens with "7 days free", and a free week that takes a card is
+     * a different offer from three free months that do not. Said on the free
+     * card, the contrast is where a parent is choosing between the two; said
+     * only on the paid one, it would read as a warning.
+     *
+     * The live Terms agree, section 1: "School is still free for three months
+     * for each child, with no card."
+     */
+    noCard: string;
+    /**
      * RETIRED 5 December 2026. Nothing renders this.
      *
      * It was the heading over the free card's four bullets: "Understand your
@@ -795,6 +810,28 @@ type AppPlans = {
      * reason to read the amount, so it comes before the amount.
      */
     promise: string;
+    /**
+     * "7 days free", directly above the amount. Her instruction, 8 December
+     * 2026: "show '7 days free' on School & Life, followed by its current price
+     * exactly as the site already shows it, plus 'plus applicable taxes, cancel
+     * anytime.'"
+     *
+     * IT SITS WITH THE PRICE, not with the button, because it is the first
+     * thing about the price: free first, then what it becomes. It renders only
+     * when an approved amount renders, since "7 days free" with no price after
+     * it states half an offer.
+     *
+     * THE PRICE ITSELF IS UNTOUCHED, which her instruction is explicit about:
+     * the amount, the period and the yearly total still come from
+     * content/app-prices.ts through the same helpers. Nothing here writes a
+     * figure, and her "Don't write a literal placeholder like [price]" is met
+     * by never putting the price in a sentence at all.
+     *
+     * The app agrees: the trial has been live since 8 December 2026, and the
+     * sheet before the card says "Free for 7 days, then [price] plus applicable
+     * taxes on [date]." The Terms, section 1, carry the same offer.
+     */
+    trialLead: string;
     /**
      * RETIRED 5 December 2026 with the free card's, same instruction. Nothing
      * renders this.
@@ -891,7 +928,23 @@ type AppPlans = {
    * people read it.
    */
   orYearly: (total: string) => string;
-  /** Beside the amount, per currency: tax on top, or tax already inside. */
+  /**
+   * Beside the amount, per currency: tax on top, or tax already inside.
+   *
+   * BOTH NOW END WITH CANCELLING, 8 December 2026. Her instruction asks for the
+   * price to be followed by "plus applicable taxes, cancel anytime.", and that
+   * sentence already lived here, one line below the amount, in the per-currency
+   * form the three prices need. So her words went into the string that was
+   * already saying half of them, rather than beside it: a second line reading
+   * "plus applicable taxes" under a line reading "Plus applicable taxes." is
+   * the kind of thing nobody notices until a parent does.
+   *
+   * CAD and USD are both exclusive, so the live site shows her sentence exactly
+   * as she wrote it. The inclusive form exists for the euro price, which is off
+   * (content/availability.ts); it says the same two things in the order VAT
+   * requires, because "VAT included, cancel anytime" would read as one claim
+   * about tax.
+   */
   taxExclusive: string;
   taxInclusive: string;
   /** Shown for a currency whose amount is not set. */
@@ -999,6 +1052,9 @@ export const appPlans: Record<Locale, AppPlans> = {
          stops. */
       priceAfter:
         "After 3 months, you can still read and export everything. To keep adding, switch to School & Life.",
+      /* Her instruction of 8 December 2026, the quiet half of the same change
+         that put "7 days free" on the other card. */
+      noCard: "No card needed.",
       /* Her words, 23 October 2026 (onboarding.choose.school). */
       heading: "Understand your child’s report cards.",
       includes: [
@@ -1030,6 +1086,8 @@ export const appPlans: Record<Locale, AppPlans> = {
       eyebrow: "School & Life",
       /* Her line, moved here from above the cards on 9 November 2026. */
       promise: "See what grades don’t show.",
+      /* Her words, 8 December 2026, the day the trial went live in the app. */
+      trialLead: "7 days free",
       heading: "See what everyday moments show.",
       plus: "Everything in School, plus:",
       /* Her four lines, dictated on 1 November and used word for word. They
@@ -1045,9 +1103,30 @@ export const appPlans: Record<Locale, AppPlans> = {
         "Keep the moments that show it.",
         "Make five minutes together a habit.",
         "See the bigger picture.",
+        /* Her instruction, 8 December 2026: "Add one line to School & Life's
+           features: a page to bring to the teacher, in English or French."
+           Written verb-first like the four above it, which is the list's shape.
+
+           CHECKED IN THE APP before it went on the page, not taken from the
+           brief: js/ai.js writes it for School & Life only, js/account.js keeps
+           it out of the demo entirely (ACCOUNT_ONLY), and the language row is
+           open because her French labels were approved on 7 December
+           (teacherPage.frApproved). So "in English or French" is a fact about
+           today, and this is the one thing on the site that comes back in
+           French while the app's own interface does not. */
+        "Get a page to bring to the teacher, in English or French.",
       ],
       tagline: "Get the Truer Measure.",
-      cta: "School and Life",
+      /* "School and Life" from 9 November until 8 December 2026, when the trial
+         went live and her instruction replaced it: "Every main sign-up button
+         goes to app.truermeasure.com and says 'Start your free week'."
+
+         The card still names the plan twice above this, in the eyebrow and in
+         the comparison, so the button is free to say what pressing it does.
+         Rendered uppercase, like every button here. The free card's label is
+         deliberately NOT this: that button starts three free months with no
+         card, so "your free week" would be the wrong week. */
+      cta: "Start your free week",
       billing: "Pay monthly or yearly.",
       /* Her cancel sentence, 20 October 2026, in her words. The app shows this
          one; the website shows cancelLine below. */
@@ -1070,8 +1149,10 @@ export const appPlans: Record<Locale, AppPlans> = {
     yearlyNote: (monthly, saved) =>
       `${monthly} a month, paid once a year. You save ${saved}.`,
     orYearly: (total) => `Or ${total} a year.`,
-    taxExclusive: "Plus applicable taxes.",
-    taxInclusive: "VAT included.",
+    /* Her sentence of 8 December 2026, word for word, with a capital at the
+       front because it follows the yearly total. */
+    taxExclusive: "Plus applicable taxes, cancel anytime.",
+    taxInclusive: "VAT included. Cancel anytime.",
     priceToBeConfirmed: "Price to be confirmed",
 
     /**
@@ -1204,6 +1285,9 @@ export const appPlans: Record<Locale, AppPlans> = {
          already use, which is this one. */
       priceAfter:
         "Après 3 mois, vous pouvez toujours consulter et exporter tout ce qui a été ajouté. Pour continuer à en ajouter, passez à École et vie.",
+      /* Her instruction of 8 December 2026, in French. "Aucune carte requise"
+         rather than "sans carte": the English is a sentence and so is this. */
+      noCard: "Aucune carte requise.",
       heading: "Comprenez les bulletins de votre enfant.",
       includes: [
         "Ajoutez un bulletin, en PDF ou en photo.",
@@ -1224,6 +1308,8 @@ export const appPlans: Record<Locale, AppPlans> = {
       /* Déplacé au-dessus du prix le 9 novembre 2026, avec l'anglais. This is
          the sentence that was the section heading, word for word. */
       promise: "Voyez ce que les notes ne montrent pas.",
+      /* "7 days free" in French, 8 December 2026. */
+      trialLead: "7 jours gratuits",
       heading: "Voyez ce que les moments du quotidien montrent.",
       plus: "Tout ce qu’il y a dans École, plus :",
       includes: [
@@ -1231,9 +1317,15 @@ export const appPlans: Record<Locale, AppPlans> = {
         "Gardez les moments qui le révèlent.",
         "Faites de cinq minutes ensemble une habitude.",
         "Voyez le portrait d’ensemble.",
+        /* "l'enseignante" as the generic teacher, the convention this file and
+           the French card already use. */
+        "Obtenez une page à apporter à l’enseignante, en anglais ou en français.",
       ],
       tagline: "Obtenez une juste mesure.",
-      cta: "École et vie",
+      /* Her French, 8 December 2026, given exactly: "Commencer la semaine
+         gratuite". An infinitive rather than the -ez imperative the rest of
+         this file uses, because it is hers and it is a button. */
+      cta: "Commencer la semaine gratuite",
       billing: "Payez au mois ou à l’année.",
       cancel:
         "Annulez quand vous voulez. École et vie reste jusqu’à la fin de la période payée, et tout ce que vous avez ajouté reste avec vous.",
@@ -1257,8 +1349,11 @@ export const appPlans: Record<Locale, AppPlans> = {
     yearlyNote: (monthly, saved) =>
       `${monthly} par mois, payé une fois par année. Vous économisez ${saved}.`,
     orYearly: (total) => `Ou ${total} par année.`,
-    taxExclusive: "Plus les taxes applicables.",
-    taxInclusive: "TVA incluse.",
+    /* Her sentence of 8 December 2026 in French. "Annulez quand vous voulez" is
+       the file's own phrasing for it, from `paid.cancel`, so the same promise
+       does not arrive in two shapes. */
+    taxExclusive: "Plus les taxes applicables, annulez quand vous voulez.",
+    taxInclusive: "TVA incluse. Annulez quand vous voulez.",
     priceToBeConfirmed: "Prix à confirmer",
 
     /* Her two lines of 2 November, word for word, with one styling decision:

@@ -259,8 +259,22 @@ export function PlanCards({
                   <div key={p.code} data-tm-price={p.code}>
                     {amount !== null && set !== null ? (
                       <>
+                        {/* "7 DAYS FREE", her instruction of 8 December 2026,
+                            the day the trial went live in the app. Above the
+                            amount because that is the order she wrote and the
+                            order a parent decides in: free first, then what it
+                            becomes.
+
+                            Inside the per-currency block on purpose. Only one
+                            of these blocks is ever on screen (the inline script
+                            in app/layout.tsx sets the attribute before paint),
+                            so this renders once, and it cannot appear over a
+                            card whose amount turned out not to be set. */}
+                        <div className="text-[12px] font-semibold uppercase tracking-[0.18em] text-rose-dark">
+                          {t.paid.trialLead}
+                        </div>
                         <div
-                          className="font-heading text-parchment"
+                          className="font-heading mt-[6px] text-parchment"
                           style={{ fontSize: 36, lineHeight: 1.05 }}
                         >
                           {amount}
@@ -418,6 +432,24 @@ export function PlanCards({
               {t.free.priceNote}
             </span>
           </div>
+          {/* NO CARD, her instruction of 8 December 2026: "Keep free School as
+              the quieter choice: free for 3 months, no card."
+
+              Directly under the price, where the other card now says "7 days
+              free" over an amount that does take one. It is the whole of the
+              contrast between the two offers, in three words, and it is said
+              on the card a parent is choosing rather than as a warning on the
+              other one. The live Terms, section 1, say the same: School is
+              free for three months "with no card".
+
+              Same size and colour as the two lines below it, so the price
+              group still reads as one block. */}
+          <p
+            className="mt-[7px] text-smoke"
+            style={{ fontSize: 11, lineHeight: 1.45 }}
+          >
+            {t.free.noCard}
+          </p>
           {/* Who the three months belong to and when they start, her line of
               5 December 2026. Directly under the price, at the paid card's
               note size and spacing, so the same slot on both cards carries the

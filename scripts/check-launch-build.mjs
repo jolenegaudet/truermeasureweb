@@ -404,6 +404,21 @@ if (kind === "maintenance") {
 
 /* ── True of a review or launch build ─────────────────────────────────────── */
 
+/* THE COPY FILE, read once and used twice: the tax sentences just below and the
+   button labels further down both come out of it rather than being spelled out
+   here. It used to be read at the button labels alone; the tax sentences were
+   literals, and on 8 December 2026 they changed (her instruction added ", cancel
+   anytime" to each) and this wall failed on a correct build, for the second time
+   and for the same reason the comment at the labels already gives. */
+const planSource = readFileSync(
+  new URL("../content/app-plans.ts", import.meta.url),
+  "utf8",
+);
+
+/** Every value a field takes in that file, English block first, then French. */
+const planField = (name) =>
+  [...planSource.matchAll(new RegExp(`^\\s*${name}:\\s*"([^"]+)"`, "gm"))].map((m) => m[1]);
+
 if (kind !== "maintenance") {
   /* All three amounts in the HTML, one shown by CSS from the attribute the
      edge function sets. Her monthly figures of 29 October. */
@@ -416,16 +431,27 @@ if (kind !== "maintenance") {
      The euro check asserts whichever way the flag points, like the withdrawal
      link above, so neither direction can drift unnoticed. */
   const amounts = [
-    ['data-tm-price="CAD"', "CA$47", "Plus applicable taxes."],
-    ['data-tm-price="USD"', "US$47", "Plus applicable taxes."],
+    ['data-tm-price="CAD"', "CA$47"],
+    ['data-tm-price="USD"', "US$47"],
   ];
   for (const [block, amount] of amounts) {
     if (!en.includes(block)) fail(`${block} is missing from the English page`);
     if (!en.includes(amount)) fail(`${amount} is missing from the English page`);
     if (!fr.includes(block)) fail(`${block} is missing from the French page`);
   }
-  if (!en.includes("Plus applicable taxes.")) fail("CAD/USD tax wording missing (EN)");
-  if (!fr.includes("Plus les taxes applicables.")) fail("CAD/USD tax wording missing (FR)");
+  /* The tax sentence beside the amount, in whatever words the copy gives it.
+     CAD and USD are both tax-exclusive, so one string covers both. */
+  const taxExclusive = planField("taxExclusive");
+  if (taxExclusive.length !== 2) {
+    fail(
+      `content/app-plans.ts: expected taxExclusive in two languages, found ` +
+        `${taxExclusive.length}`,
+    );
+  } else {
+    const [exEn, exFr] = taxExclusive;
+    if (!en.includes(exEn)) fail(`CAD/USD tax wording missing (EN): "${exEn}"`);
+    if (!fr.includes(exFr)) fail(`CAD/USD tax wording missing (FR): "${exFr}"`);
+  }
   for (const [html, lang] of [[en, "EN"], [fr, "FR"]]) {
     for (const needle of ['data-tm-price="EUR"', "€47"]) {
       if (showEuroPrice) {
@@ -441,8 +467,18 @@ if (kind !== "maintenance") {
     }
   }
   if (showEuroPrice) {
-    if (!en.includes("VAT included.")) fail("EUR tax wording missing (EN)");
-    if (!fr.includes("TVA incluse.")) fail("EUR tax wording missing (FR)");
+    /* Read from the copy for the same reason as the exclusive pair above. */
+    const taxInclusive = planField("taxInclusive");
+    if (taxInclusive.length !== 2) {
+      fail(
+        `content/app-plans.ts: expected taxInclusive in two languages, found ` +
+          `${taxInclusive.length}`,
+      );
+    } else {
+      const [inEn, inFr] = taxInclusive;
+      if (!en.includes(inEn)) fail(`EUR tax wording missing (EN): "${inEn}"`);
+      if (!fr.includes(inFr)) fail(`EUR tax wording missing (FR): "${inFr}"`);
+    }
   }
 
   /* WHERE IT IS NOT OPEN YET, her sentence of the same day, with the mailto
@@ -494,12 +530,11 @@ if (kind !== "maintenance") {
  * where they are written, and a build whose buttons do not carry them fails.
  *
  * If the shape of that file changes so the labels cannot be found, this fails
- * loudly rather than quietly passing on nothing. */
-const planSource = readFileSync(
-  new URL("../content/app-plans.ts", import.meta.url),
-  "utf8",
-);
-const planCtas = [...planSource.matchAll(/^\s*cta:\s*"([^"]+)"/gm)].map((m) => m[1]);
+ * loudly rather than quietly passing on nothing.
+ *
+ * `planSource` and `planField` are declared above, where the tax sentences use
+ * them too. */
+const planCtas = planField("cta");
 /* EXACTLY FOUR, not "at least four", tightened 5 December 2026.
  *
  * It was `< 4`, which meant a fifth `cta:` anywhere in that file passed the
