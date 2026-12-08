@@ -833,6 +833,25 @@ type AppPlans = {
      */
     trialLead: string;
     /**
+     * WHAT THE FREE WEEK ASKS FOR, directly under `trialLead`. Her words,
+     * 8 December 2026, given exactly and used exactly in both languages.
+     *
+     * It closes the one gap left when "7 days free" went on the card: the card
+     * said free, and said cancel anytime, and never said a card is taken or
+     * when it is charged. The free card's "No card needed." carried the whole
+     * contrast by implication, and an implication is not a disclosure.
+     *
+     * It goes between the lead and the amount because that is where she put it
+     * ("right under '7 days free'"), and because the order then reads as one
+     * offer: free for 7 days, here is what that costs you to start, here is the
+     * price it becomes.
+     *
+     * The app says the same before the card is entered ("Free for 7 days, then
+     * [price] plus applicable taxes on [date]"), and the live Terms say it in
+     * section 1 and again in section 2.
+     */
+    trialTerms: string;
+    /**
      * RETIRED 5 December 2026 with the free card's, same instruction. Nothing
      * renders this.
      *
@@ -1088,6 +1107,8 @@ export const appPlans: Record<Locale, AppPlans> = {
       promise: "See what grades don’t show.",
       /* Her words, 8 December 2026, the day the trial went live in the app. */
       trialLead: "7 days free",
+      /* Her line, 8 December 2026, word for word. */
+      trialTerms: "Card required, charged on day 7 unless you cancel.",
       heading: "See what everyday moments show.",
       plus: "Everything in School, plus:",
       /* Her four lines, dictated on 1 November and used word for word. They
@@ -1310,6 +1331,8 @@ export const appPlans: Record<Locale, AppPlans> = {
       promise: "Voyez ce que les notes ne montrent pas.",
       /* "7 days free" in French, 8 December 2026. */
       trialLead: "7 jours gratuits",
+      /* Her French, 8 December 2026, word for word. */
+      trialTerms: "Carte requise, facturée au jour 7 sauf annulation.",
       heading: "Voyez ce que les moments du quotidien montrent.",
       plus: "Tout ce qu’il y a dans École, plus :",
       includes: [

@@ -273,6 +273,22 @@ export function PlanCards({
                         <div className="text-[12px] font-semibold uppercase tracking-[0.18em] text-rose-dark">
                           {t.paid.trialLead}
                         </div>
+                        {/* WHAT THE FREE WEEK ASKS FOR, her line of 8 December
+                            2026, directly under the lead where she put it. The
+                            card said free, and said cancel anytime, and never
+                            said a card is taken or when it is charged; the
+                            free card's "No card needed." carried that by
+                            implication, which is not a disclosure.
+
+                            At the note size used elsewhere on this card, not
+                            the lead's, so it reads as the condition on the
+                            offer rather than as part of the offer. */}
+                        <p
+                          className="mt-[6px] text-parchment/70"
+                          style={{ fontSize: 11, lineHeight: 1.45 }}
+                        >
+                          {t.paid.trialTerms}
+                        </p>
                         <div
                           className="font-heading mt-[6px] text-parchment"
                           style={{ fontSize: 36, lineHeight: 1.05 }}
