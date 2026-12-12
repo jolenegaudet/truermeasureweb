@@ -153,34 +153,45 @@
 
 # /live, a short link to hand out, added 12 December 2026 on her instruction.
 #
-# It points at a Kit page, not at anything on this site, so there is no page to
-# build and nothing on the site changes: a visitor who types truermeasure.com/live
-# never sees a Truer Measure page, just the hop.
+# A PROXY, NOT A REDIRECT, from the same day. It was a 302 for the first twenty
+# minutes of its life. Her reason for changing it: "so the address stays
+# truermeasure.com/live and Facebook shows truermeasure.com under the preview."
+# status = 200 makes Netlify fetch the Kit page server-side and serve it as this
+# page: the address bar keeps truermeasure.com/live, and a social crawler reads
+# the tags at this URL, so the hostname it prints under the preview is ours.
 #
-# 302 AND NOT 301, deliberately, and this is the one redirect in this file where
-# that is right. Her instruction: "I'll point /live somewhere else after
-# December 17." A 301 is cached by browsers, sometimes for months, so a visitor
-# who used the link before the change could be sent to the Kit page long after it
-# has moved, with nothing she can do about it from here. A 302 tells every
-# browser to ask again each time, which is what a link whose destination is about
-# to change needs. It also keeps /live out of search results, which a short link
-# shared by hand does not want.
+# force = true is required here and not optional. Without it Netlify serves a
+# file at the path first and only falls through to the rule when none exists;
+# with a proxy you want the rule to win, always.
+#
+# WHY IT IS SAFE TO PROXY THIS PARTICULAR PAGE, checked 12 December 2026 before
+# the change: every src and href in the Kit page is absolute, so nothing
+# resolves against truermeasure.com and breaks; the signup form posts straight
+# to https://app.kit.com/forms/10313406/subscriptions, so sign-ups still reach
+# Kit; and the page carries no og:url and no canonical, which is what lets the
+# preview take its hostname from the address it was shared under. If Kit ever
+# changes any of those three, re-check before trusting this rule.
+#
+# Nothing is built for /live and no page on this site changes.
 #
 # BOTH SPELLINGS. Netlify matches without the trailing slash, so the second rule
 # is belt and braces rather than a requirement; it costs a line and removes the
 # question.
 #
-# AFTER 17 DECEMBER: change the two `to` lines, keep the 302. If /live is ever
-# retired instead, delete this block and the catch-all below gives the 404 page.
+# AFTER 17 DECEMBER: change the two `to` lines. If the next destination is a
+# page of ours, a plain rewrite or no rule at all is simpler than a proxy. If
+# /live is retired, delete this block and the catch-all below gives the 404.
 [[redirects]]
   from   = "/live"
   to     = "https://jolene-gaudet-jolene-design.kit.com/d763acb092"
-  status = 302
+  status = 200
+  force  = true
 
 [[redirects]]
   from   = "/live/"
   to     = "https://jolene-gaudet-jolene-design.kit.com/d763acb092"
-  status = 302
+  status = 200
+  force  = true
 
 [[redirects]]
   from   = "/*"
