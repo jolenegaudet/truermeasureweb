@@ -151,6 +151,37 @@
   to     = "/inner-circle/:splat"
   status = 301
 
+# /live, a short link to hand out, added 12 December 2026 on her instruction.
+#
+# It points at a Kit page, not at anything on this site, so there is no page to
+# build and nothing on the site changes: a visitor who types truermeasure.com/live
+# never sees a Truer Measure page, just the hop.
+#
+# 302 AND NOT 301, deliberately, and this is the one redirect in this file where
+# that is right. Her instruction: "I'll point /live somewhere else after
+# December 17." A 301 is cached by browsers, sometimes for months, so a visitor
+# who used the link before the change could be sent to the Kit page long after it
+# has moved, with nothing she can do about it from here. A 302 tells every
+# browser to ask again each time, which is what a link whose destination is about
+# to change needs. It also keeps /live out of search results, which a short link
+# shared by hand does not want.
+#
+# BOTH SPELLINGS. Netlify matches without the trailing slash, so the second rule
+# is belt and braces rather than a requirement; it costs a line and removes the
+# question.
+#
+# AFTER 17 DECEMBER: change the two `to` lines, keep the 302. If /live is ever
+# retired instead, delete this block and the catch-all below gives the 404 page.
+[[redirects]]
+  from   = "/live"
+  to     = "https://jolene-gaudet-jolene-design.kit.com/d763acb092"
+  status = 302
+
+[[redirects]]
+  from   = "/live/"
+  to     = "https://jolene-gaudet-jolene-design.kit.com/d763acb092"
+  status = 302
+
 [[redirects]]
   from   = "/*"
   to     = "/404.html"
