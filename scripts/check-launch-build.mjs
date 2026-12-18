@@ -565,15 +565,45 @@ if (planCtas.length !== 2) {
       `field called "cta" will do this; name it something else.`,
   );
 }
-/* `paid: { … cta }`, English block then French. */
-const [paidCtaEn, paidCtaFr] = planCtas;
+/* `paid: { … cta }`, English block then French. Both labels are used
+   together, as alternatives in one pattern, rather than one per page: a label
+   is no longer tied to a page now that the hero carries one too. */
 
 const labelAlternatives = planCtas
   .map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
   .join("|");
-const buttonHrefs = [
-  ...en.matchAll(new RegExp(`href="([^"]+)"[^>]*>(?:${labelAlternatives})`, "g")),
-].map((m) => m[1]);
+
+/* Every button carrying a plan's label, with where it sits and where it goes.
+ *
+ * THE LABEL NO LONGER IDENTIFIES A PURCHASE, 18 December 2026. Her brief gave
+ * the hero's primary button the paid plan's own label, "Start your free week",
+ * pointing at #tiers. So two buttons on the English home page say the same
+ * words and only one of them is a way into the app. The href is what tells
+ * them apart, and the checks below split on it rather than on the words:
+ *
+ *   an in-page anchor  → must send a parent to the price, at #tiers
+ *   anything else       → must be a real way into the app, with every
+ *                         parameter the app needs
+ *
+ * Matching on the label alone is what made this fail on a correct build the
+ * first time, with "a plan button points at #tiers": true, and exactly what
+ * she asked for. */
+const ctaButtons = (html) =>
+  [
+    ...html.matchAll(new RegExp(`href="([^"]+)"[^>]*>(?:${labelAlternatives})`, "g")),
+  ].map((m) => ({ href: m[1], at: m.index }));
+
+const enCtaButtons = ctaButtons(en);
+const buttonHrefs = enCtaButtons.filter((b) => !b.href.startsWith("#")).map((b) => b.href);
+
+if (kind !== "maintenance" && buttonHrefs.length === 0) {
+  fail("no button on the EN home page with the plan's label leads out of the page");
+}
+for (const { href } of enCtaButtons.filter((b) => b.href.startsWith("#"))) {
+  if (href !== "#tiers") {
+    fail(`a button with the plan's label points at ${href}, not #tiers`);
+  }
+}
 
 if (kind === "launch") {
   if (!appHost) {
@@ -791,11 +821,16 @@ if (items.length !== 27) {
    failed on the only build Netlify made for five weeks, which is worse than no
    check, because a wall that cries wolf on the normal case is a wall people
    learn to ignore. It now runs where the plan cards are supposed to exist. */
-for (const [html, lang, paidCta] of kind === "maintenance"
+/* THE BUTTON HERE IS THE CARD'S, not the hero's, 18 December 2026. Both carry
+   the same label now, so the one that buys something is picked out by its
+   href, the same way as above. The hero's anchor is deliberately above the
+   price: that is what it is for. */
+for (const [html, lang] of kind === "maintenance"
   ? []
-  : [[en, "EN", paidCtaEn], [fr, "FR", paidCtaFr]]) {
+  : [[en, "EN"], [fr, "FR"]]) {
   const paidPrice = html.indexOf('data-tm-price="CAD"');
-  const button = html.indexOf(paidCta);
+  const leaving = ctaButtons(html).filter((b) => !b.href.startsWith("#"));
+  const button = leaving.length ? leaving[0].at : -1;
   if (paidPrice === -1 || button === -1) {
     fail(`cannot find the price and the button on the ${lang} home page`);
   } else if (paidPrice > button) {
@@ -829,22 +864,58 @@ for (const [page, action, explanation, what] of actionFirst) {
   else if (a > e) fail(`${page}: ${what} comes after the explanation`);
 }
 
-/* The founder's note closes the home page, after both offer sections.
+/* Where the founder's note sits on each home page.
    Compared inside the rendered body only: the React payload at the foot of the
    file repeats every string in source order, so searching the whole file would
-   compare the page against its own serialisation. */
-for (const [page, note, lastOffer] of [
-  ["index.html", "A note from the founder", "Help shape what"],
-  ["fr.html", "Un mot de la fondatrice", "açonner la suite"],
-]) {
-  const html = readFileSync(join(OUT, page), "utf8");
+   compare the page against its own serialisation.
+
+   THE TWO PAGES NO LONGER AGREE, and that is deliberate. Her brief of
+   2 November 2026 put the note last on both. Her brief of 18 December 2026
+   reversed it for the English page only: "so parents feel understood, see the
+   product, and meet the founder before hitting the pricing card", with /fr
+   explicitly left alone. So each page is held to its own order. */
+
+/* FRENCH: the note closes the page, after both offer sections. */
+{
+  const html = readFileSync(join(OUT, "fr.html"), "utf8");
   const footer = html.indexOf("<footer");
   const body = footer === -1 ? html : html.slice(0, footer);
-  const n = body.indexOf(note);
-  const o = body.lastIndexOf(lastOffer);
-  if (n === -1) fail(`${page}: the founder's note is not in the rendered page`);
-  else if (o === -1) fail(`${page}: the offers are not in the rendered page`);
-  else if (n < o) fail(`${page}: the founder's note is still above the offers`);
+  const n = body.indexOf("Un mot de la fondatrice");
+  const o = body.lastIndexOf("açonner la suite");
+  if (n === -1) fail("fr.html: the founder's note is not in the rendered page");
+  else if (o === -1) fail("fr.html: the offers are not in the rendered page");
+  else if (n < o) fail("fr.html: the founder's note is still above the offers");
+}
+
+/* ENGLISH: walkthrough, then the note, then the price, then Community. The
+   whole of the 18 December restructure is that sequence, so it is checked as a
+   sequence: a later edit that drops the video, or quietly returns the note to
+   the bottom of the page, fails here rather than going live unnoticed.
+
+   Markup order, not CSS, which is what a screen reader and a keyboard follow
+   as well as the eye.
+
+   MAINTENANCE BUILDS ARE EXEMPT, for the same reason as the price check above:
+   that mode carries no amounts, so data-tm-price is correctly absent. */
+if (kind !== "maintenance") {
+  const footer = en.indexOf("<footer");
+  const body = footer === -1 ? en : en.slice(0, footer);
+  const order = [
+    ["the walkthrough video", body.indexOf("youtube-nocookie.com/embed/")],
+    ["the founder's note", body.indexOf("A note from the founder")],
+    ["the price", body.indexOf('data-tm-price="CAD"')],
+    ["the Community section", body.lastIndexOf("Help shape what")],
+  ];
+  const missing = order.filter(([, at]) => at === -1).map(([what]) => what);
+  if (missing.length) {
+    fail(`index.html: cannot find ${missing.join(", ")} in the rendered page`);
+  } else {
+    for (let i = 1; i < order.length; i += 1) {
+      if (order[i][1] < order[i - 1][1]) {
+        fail(`index.html: ${order[i][0]} comes before ${order[i - 1][0]}`);
+      }
+    }
+  }
 }
 
 /* ── robots.txt and sitemap.xml, and that the sitemap matches the site ────── */

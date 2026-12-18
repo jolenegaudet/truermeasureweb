@@ -24,17 +24,55 @@ const circleAccess = [
   "A voice in what Truer Measure builds next",
 ];
 
+/* THE FIVE MOMENTS, 18 December 2026.
+   Her brief named these five, in this order, out of the eight on
+   /the-truer-measure, and said to use "the exact copy already on
+   /the-truer-measure". Each string below is character for character the one in
+   the `moments` array of app/the-truer-measure/page.tsx, curly quotes and the
+   en dash in "parent–teacher" included. If a line is ever reworded there, it
+   has to be reworded here too: they are two copies of one sentence, not two
+   sentences, and the home page is the one a stranger reads first. */
+const moments = [
+  "When your child says, “I’m not smart.”",
+  "When the report card doesn’t match the child you know",
+  "Before a parent–teacher meeting",
+  "When your child shines everywhere except on paper",
+  "When you notice something about your child you don’t want to forget",
+];
+
+// The walkthrough, same video as /watch (app/watch/page.tsx). YouTube's
+// privacy-enhanced host, and rel=0 so the suggestions at the end come from this
+// channel only. The child in it, Alex Morgan, is fictional, and the line under
+// the player says so, here as there.
+const VIDEO_ID = "f42Sp4N5HZk";
+
 /**
- * Section order, Jolene 30 September 2026, revised by her on 2 November 2026.
+ * Section order, Jolene 18 December 2026:
  *
- *   1 Hero      the headline
- *   2 Clarity   the app: School and School & Life
- *   3 Community Premium Parents and Inner Circle
- *   4 Founder   who is behind it, last, immediately before the footer
+ *   1 Hero        the headline, and the two things to do
+ *   2 Walkthrough the 5-minute video
+ *   3 Moments     when a parent would pull it up
+ *   4 Founder     who is behind it
+ *   5 Clarity     the app and its price, at #tiers
+ *   6 Community   Premium Parents and Inner Circle
  *
- * The founder's note was section 2 until 2 November 2026, when she asked for
- * it to close the page instead: "after the offers and their supporting
- * explanations… Preserve its wording." Its words are unchanged.
+ * Her brief: "so parents feel understood, see the product, and meet the founder
+ * before hitting the pricing card". Nothing in the pricing card changed, not
+ * one word or amount; it is the same <PlanCards> under the same id. What
+ * changed is how much a parent knows by the time they reach it.
+ *
+ * WHAT MOVED. The founder's note came up from the bottom, where her brief of
+ * 2 November 2026 had put it, and now sits directly above the price. Its
+ * wording is untouched, as it has been through every move. The walkthrough and
+ * the five moments are new to this page; the video is the one already on
+ * /watch and the moments are the ones already on /the-truer-measure, so no new
+ * copy was written for either.
+ *
+ * ONLY THE ENGLISH PAGE. app/fr/page.tsx still runs the 2 November order with
+ * the founder's note last, by her instruction to leave /fr alone, and
+ * scripts/check-launch-build.mjs still holds that page to it.
+ *
+ * ── EARLIER HISTORY, kept because it explains what is here ────────────────
  *
  * Social was section 4 until 1 October 2026, when Jolene asked for the links on
  * every page. They moved into the footer, which the root layout puts on all of
@@ -44,24 +82,14 @@ const circleAccess = [
  * The explanation of The Truer Measure (the contrast with a report card, the
  * qualities, what you get, when to pull it up) moved to /the-truer-measure by
  * her decision, so the home page is the door to the three offers. The
- * Clarity card's "See what is inside" link is where that explanation now lives.
+ * "See everything that's inside" link under the moments is how a parent gets
+ * to that explanation from here.
  *
- * 28 OCTOBER 2026, her brief: the app offer is now one product with two plans.
- * Section 3 split in two as a result:
- *
- *   3 Clarity    the app: School · Free and School & Life · Paid, then the
- *                detail that explains the paid experience (components/
- *                plan-cards.tsx, copy in content/app-plans.ts)
- *   4 Community  Premium Parents and Inner Circle, untouched, with the rest of
- *      Proximity her triad as their heading
- *
- * The single dark "A Truer Measure" card that carried the sales-paused message
- * from 2 October is what the two plan cards replace. The pause itself is not
- * over: nothing on this page can be bought, and the paid card's only completed
- * action is still the Kit signup. content/founding-families.ts keeps every
- * amount, the Stripe ids and SALES_PAUSED exactly as they were; this page just
- * no longer renders the pause message, because the thing it stood in for has
- * been replaced by a description of the product rather than a silence.
+ * 28 OCTOBER 2026, her brief: the app offer was one product with two plans,
+ * which became one plan on 8 December. The single dark "A Truer Measure" card
+ * that carried the sales-paused message from 2 October is what the plan cards
+ * replaced. content/founding-families.ts keeps every amount, the Stripe ids
+ * and SALES_PAUSED exactly as they were.
  */
 
 export default function HomePage() {
@@ -89,19 +117,217 @@ export default function HomePage() {
         >
           Here&rsquo;s a Truer Measure.
         </h1>
-        <div className="flex flex-wrap items-center justify-center gap-[18px]">
+        {/* TWO ACTIONS, her brief of 18 December 2026: buy, or watch first.
+            "GET STARTED" was the only button here until today.
+
+            The pair is sized as a pair. The solid button carries a border in
+            its own colour so that both are the same height to the pixel, which
+            a 1px outline on one of them would otherwise break. The type is a
+            step smaller on a phone: "WATCH HOW IT WORKS (5 MIN)" at the
+            desktop size and tracking needs about 327px, which is every pixel a
+            375px screen has left after the section's padding, so it would sit
+            on the edge of wrapping mid-label. flex-wrap puts the second button
+            on its own line when even that is not enough. */}
+        <div className="flex flex-wrap items-center justify-center gap-[14px] md:gap-[18px]">
           <a
             href="#tiers"
-            className="inline-block rounded-[2px] bg-bark px-[34px] py-[17px] text-[14px] font-semibold uppercase tracking-[0.12em] text-parchment no-underline"
+            className="inline-block rounded-[2px] border border-bark bg-bark px-[22px] py-[15px] text-[12.5px] font-semibold uppercase tracking-[0.1em] text-parchment no-underline md:px-[34px] md:py-[17px] md:text-[14px] md:tracking-[0.12em]"
           >
-            GET STARTED
+            Start your free week
+          </a>
+          <a
+            href="#walkthrough"
+            className="inline-block rounded-[2px] border border-rose-dark bg-transparent px-[22px] py-[15px] text-[12.5px] font-semibold uppercase tracking-[0.1em] text-bark no-underline transition-colors hover:border-bark md:px-[34px] md:py-[17px] md:text-[14px] md:tracking-[0.12em]"
+          >
+            Watch how it works (5 min)
           </a>
         </div>
       </section>
 
-      {/* 2. Clarity: the app, as one product with two plans.
-          Keeps id="tiers" because the hero's GET STARTED points at it and that
-          anchor is in social posts and emails that are already out. */}
+      {/* 2. The walkthrough.
+          id="walkthrough" is what the hero's second button points at. The
+          player, its attributes and the line under it match /watch exactly, so
+          the two pages behave the same way and there is one video to replace
+          rather than two. */}
+      <section
+        id="walkthrough"
+        className="bg-linen px-6 py-16 md:px-10 md:py-[104px]"
+      >
+        <div className="mx-auto max-w-[1080px]">
+          <h2
+            className="font-heading mx-auto mb-10 max-w-[640px] text-center font-medium text-bark md:mb-12"
+            style={{ fontSize: "clamp(28px,5vw,52px)", lineHeight: 1.08 }}
+          >
+            See how it works in 5 minutes.
+          </h2>
+
+          <div className="relative aspect-video w-full overflow-hidden rounded-[2px] border border-border bg-bark">
+            <iframe
+              className="absolute inset-0 h-full w-full"
+              src={`https://www.youtube-nocookie.com/embed/${VIDEO_ID}?rel=0`}
+              title="See what grades don't show: a walkthrough of Truer Measure"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          </div>
+
+          <p className="mt-4 text-center text-[14px] text-smoke">
+            Fictional child shown for demonstration.
+          </p>
+        </div>
+      </section>
+
+      {/* 3. The moments.
+          The same rows, the same heading and the same travel line as section 6
+          of /the-truer-measure, five of its eight moments, in her order. */}
+      <section className="bg-ghost px-6 py-16 md:px-10 md:py-[104px]">
+        <div className="mx-auto max-w-[1000px]">
+          <div className="mx-auto mb-[60px] max-w-[620px] text-center">
+            <div className="mb-[22px] text-[12.5px] font-semibold uppercase tracking-[0.26em] text-rose">
+              What it looks like in real life
+            </div>
+            <h2
+              className="font-heading font-medium text-bark"
+              style={{ fontSize: "clamp(32px,5vw,54px)", lineHeight: 1.08 }}
+            >
+              Pull up the Truer Measure
+              <span className="align-super text-[0.55em]">&trade;</span>
+            </h2>
+          </div>
+
+          <div className="flex flex-col">
+            {moments.map((context) => (
+              <div
+                key={context}
+                className="border-t border-border px-1 py-7 text-center"
+              >
+                <div
+                  className="font-heading italic text-dusk"
+                  style={{ fontSize: "clamp(21px,2.8vw,29px)" }}
+                >
+                  {context}
+                </div>
+              </div>
+            ))}
+            <div className="border-t border-border" />
+          </div>
+
+          {/* TRAVEL. Her words, from /the-truer-measure, where they open with
+              "Oh, and". Her brief quoted the three sentences without it, so
+              they are here as she wrote them here: on that page the aside
+              follows a paragraph it leans on, and on this one it stands by
+              itself. */}
+          <p
+            className="mx-auto mt-12 max-w-[640px] text-center text-smoke"
+            style={{ fontSize: 17, lineHeight: 1.75 }}
+          >
+            Three weeks travelling is three weeks of learning. School marks that
+            absent. Your child was present for all of it.
+          </p>
+
+          <div className="mt-7 text-center">
+            <a
+              href="/the-truer-measure"
+              className="text-[16px] text-rose underline underline-offset-4 transition-colors hover:text-bark"
+            >
+              See everything that&rsquo;s inside &rarr;
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. The founder's note, now directly above the price.
+          Her brief of 2 November 2026 moved it to the end of the page: "after
+          the offers and their supporting explanations… Preserve its wording."
+          Her brief of 18 December 2026 moved it back up, so a parent meets her
+          before the pricing card rather than after it. Not one word of it has
+          changed through either move; only where it sits. The French home page
+          keeps the 2 November position. */}
+      <section className="bg-linen px-6 py-16 md:px-10 md:py-[104px]">
+        <div className="mx-auto grid max-w-[1080px] items-center gap-10 md:gap-16 md:grid-cols-[0.85fr_1.15fr]">
+          <div className="flex justify-center">
+            {/* THE FOUNDER'S PHOTO, resized 5 December 2026. Her instruction:
+                "Compress /founder.png (about 4.5 MB, 3375 by 3375 pixels),
+                which is shown at about 280 pixels wide. Create a web-sized
+                version (about 600 pixels wide, modern format such as WebP or
+                AVIF, with a fallback), keep the same look, and update the page
+                markup to use it with correct width and height. Keep the
+                original file out of the page."
+
+                It was a 3375x3375 PNG, 4.4 MB, drawn at min(280px, 70vw).
+                Every visitor downloaded roughly a hundred and forty times the
+                pixels they were shown, and it was the largest thing on the
+                site by a wide margin.
+
+                NOT next/image. The site is a static export with
+                images.unoptimized set, so that component was emitting a plain
+                <img> and resizing nothing; it cannot express the <picture>
+                element this needs. Dropping it here costs no behaviour and
+                buys the format fallback.
+
+                width and height are the real pixels of the file the browser
+                loads, which is what she asked for and what reserves the right
+                box before it arrives. The style below still draws it at
+                min(280px, 70vw), so 600 is a little over 2x at the size it is
+                actually seen.
+
+                Not lazy, deliberately: on a phone this section is short enough
+                to be near the fold, and a face that fades in late reads as a
+                broken page. */}
+            <picture>
+              <source srcSet="/founder-600.avif" type="image/avif" />
+              <source srcSet="/founder-600.webp" type="image/webp" />
+              <img
+                src="/founder-600.jpg"
+                alt="Jolene, founder of Truer Measure"
+                width={600}
+                height={600}
+                decoding="async"
+                className="block rounded-full object-cover object-top"
+                style={{ width: "min(280px, 70vw)", aspectRatio: "1/1" }}
+              />
+            </picture>
+          </div>
+          <div>
+            <div className="mb-[26px] text-center text-[12.5px] font-semibold uppercase tracking-[0.26em] text-rose md:text-left">
+              A note from the founder
+            </div>
+            <p
+              className="font-heading mb-7 text-bark"
+              style={{
+                fontSize: "clamp(24px,3vw,34px)",
+                lineHeight: 1.4,
+              }}
+            >
+              For nearly <em>25 years</em> I helped create the report cards
+              families bring home, first as a teacher writing them, later as a
+              principal signing them.
+            </p>
+            <p
+              className="mb-[22px] text-smoke"
+              style={{ fontSize: 17, lineHeight: 1.75 }}
+            >
+              I sat through hundreds of parent–teacher meetings watching families
+              try to find their child inside a paragraph of carefully worded
+              comments. And I kept seeing the same thing: the qualities and
+              skills that mattered most, the quiet belief that a child is capable
+              of more than the box they&rsquo;ve just been placed in, were
+              nowhere on the pages.
+            </p>
+            <p className="text-smoke" style={{ fontSize: 17, lineHeight: 1.75 }}>
+              That&rsquo;s why I created A Truer Measure: a living account of
+              your child&rsquo;s education, school and{" "}
+              <em className="italic text-bark">beyond</em>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Clarity: the app and its price.
+          Keeps id="tiers" because the hero's first button points at it and that
+          anchor is in social posts and emails that are already out, and on
+          /watch and /the-truer-measure. The card itself is untouched. */}
       <section
         id="tiers"
         className="bg-parchment px-6 pb-16 pt-16 md:px-10 md:pb-[100px] md:pt-[110px]"
@@ -111,14 +337,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Community and Proximity.
+      {/* 6. Community and Proximity.
           Premium Parents and Inner Circle, exactly as they were: the same cards,
           the same GoHighLevel waitlist and application forms, the same tags,
-          the same wording. Only the row width changed, from three columns to
-          two, because the app offer that used to sit beside them is now its own
-          section above. Neither card has ever carried a price and her rule is
-          that neither ever will, so there is nothing here to keep in step with
-          the plan cards. */}
+          the same wording. Neither card has ever carried a price and her rule
+          is that neither ever will, so there is nothing here to keep in step
+          with the plan cards. */}
       <section className="bg-linen px-6 pb-16 pt-16 md:px-10 md:pb-[100px] md:pt-[104px]">
         <div className="mx-auto max-w-[860px]">
           <div className="mx-auto mb-12 max-w-[560px] text-center md:mb-14">
@@ -203,93 +427,6 @@ export default function HomePage() {
                 variant="outline-rose"
               />
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. The founder's note, last.
-          Her brief of 2 November 2026: "Move the founder's note to the last
-          content section, immediately before the footer, after the offers and
-          their supporting explanations… Preserve its wording." It was section
-          2, between the headline and the offers, from 30 September. Not one
-          word of it changed; only where it sits. The same move is made on the
-          French home page. */}
-      <section className="bg-linen px-6 py-16 md:px-10 md:py-[104px]">
-        <div className="mx-auto grid max-w-[1080px] items-center gap-10 md:gap-16 md:grid-cols-[0.85fr_1.15fr]">
-          <div className="flex justify-center">
-            {/* THE FOUNDER'S PHOTO, resized 5 December 2026. Her instruction:
-                "Compress /founder.png (about 4.5 MB, 3375 by 3375 pixels),
-                which is shown at about 280 pixels wide. Create a web-sized
-                version (about 600 pixels wide, modern format such as WebP or
-                AVIF, with a fallback), keep the same look, and update the page
-                markup to use it with correct width and height. Keep the
-                original file out of the page."
-
-                It was a 3375x3375 PNG, 4.4 MB, drawn at min(280px, 70vw).
-                Every visitor downloaded roughly a hundred and forty times the
-                pixels they were shown, and it was the largest thing on the
-                site by a wide margin.
-
-                NOT next/image. The site is a static export with
-                images.unoptimized set, so that component was emitting a plain
-                <img> and resizing nothing; it cannot express the <picture>
-                element this needs. Dropping it here costs no behaviour and
-                buys the format fallback.
-
-                width and height are the real pixels of the file the browser
-                loads, which is what she asked for and what reserves the right
-                box before it arrives. The style below still draws it at
-                min(280px, 70vw), so 600 is a little over 2x at the size it is
-                actually seen.
-
-                Not lazy, deliberately: on a phone this section is short enough
-                to be near the fold, and a face that fades in late reads as a
-                broken page. */}
-            <picture>
-              <source srcSet="/founder-600.avif" type="image/avif" />
-              <source srcSet="/founder-600.webp" type="image/webp" />
-              <img
-                src="/founder-600.jpg"
-                alt="Jolene, founder of Truer Measure"
-                width={600}
-                height={600}
-                decoding="async"
-                className="block rounded-full object-cover object-top"
-                style={{ width: "min(280px, 70vw)", aspectRatio: "1/1" }}
-              />
-            </picture>
-          </div>
-          <div>
-            <div className="mb-[26px] text-center text-[12.5px] font-semibold uppercase tracking-[0.26em] text-rose md:text-left">
-              A note from the founder
-            </div>
-            <p
-              className="font-heading mb-7 text-bark"
-              style={{
-                fontSize: "clamp(24px,3vw,34px)",
-                lineHeight: 1.4,
-              }}
-            >
-              For nearly <em>25 years</em> I helped create the report cards
-              families bring home, first as a teacher writing them, later as a
-              principal signing them.
-            </p>
-            <p
-              className="mb-[22px] text-smoke"
-              style={{ fontSize: 17, lineHeight: 1.75 }}
-            >
-              I sat through hundreds of parent–teacher meetings watching families
-              try to find their child inside a paragraph of carefully worded
-              comments. And I kept seeing the same thing: the qualities and
-              skills that mattered most, the quiet belief that a child is capable
-              of more than the box they&rsquo;ve just been placed in, were
-              nowhere on the pages.
-            </p>
-            <p className="text-smoke" style={{ fontSize: 17, lineHeight: 1.75 }}>
-              That&rsquo;s why I created A Truer Measure: a living account of
-              your child&rsquo;s education, school and{" "}
-              <em className="italic text-bark">beyond</em>.
-            </p>
           </div>
         </div>
       </section>
