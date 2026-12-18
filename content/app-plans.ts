@@ -1224,9 +1224,16 @@ export const appPlans: Record<Locale, AppPlans> = {
         "Cancel any time. School & Life stays until the end of the paid period, and everything you added stays with you.",
       /* Her line of 5 December 2026, word for word, with a capital at the
          front. Left as one sentence on purpose: it is hers, and three short
-         ones under a button read as three separate warnings. */
+         ones under a button read as three separate warnings.
+
+         "in the app under Settings" became "in Settings" on 18 December 2026,
+         her instruction, the only change to the sentence. It is also how the
+         Terms name the place, in section 4. The French line below still says
+         "dans l’application, sous Settings" and is left alone: her
+         instruction was for this card's English copy, and the reason that line
+         spells the place out is its own, recorded above it. */
       cancelLine:
-        "You can cancel any time in the app under Settings, or by emailing support@truermeasure.com, and access lasts to the end of the period you paid for.",
+        "You can cancel any time in Settings, or by emailing support@truermeasure.com, and access lasts to the end of the period you paid for.",
       /* Her sentence, 5 December 2026, word for word. */
       renews: "Renews automatically unless you cancel.",
     },
