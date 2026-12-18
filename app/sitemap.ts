@@ -53,6 +53,7 @@ const PAGES = [
   "/the-truer-measure",
   "/learn",
   "/inner-circle",
+  "/watch",
   "/withdraw",
   "/terms-of-service",
   "/privacy",

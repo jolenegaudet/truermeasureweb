@@ -102,6 +102,9 @@ export const ENGLISH_ONLY_PATHS = new Set([
   "/terms-of-service",
   "/privacy",
   "/licence",
+  // /watch, the shareable video page of 17 December 2026: English only, no
+  // French twin, so no toggle and no fr hreflang.
+  "/watch",
 ]);
 
 /**
