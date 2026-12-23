@@ -864,6 +864,148 @@ for (const [page, action, explanation, what] of actionFirst) {
   else if (a > e) fail(`${page}: ${what} comes after the explanation`);
 }
 
+/* ── The gift page ───────────────────────────────────────────────────────── */
+
+/* /gift, her brief of 23 December 2026: one month or one year of School & Life
+   bought for somebody else's child, paid once, through four Stripe Payment
+   Links she created.
+
+   Three things can go wrong on that page that nothing else here would catch,
+   and all three end with a stranger paying money.
+
+     1. A PAYMENT LINK BREAKS. There is no form and no function behind the
+        page; the link IS the checkout, so a mistyped or dropped one is a sale
+        that silently cannot happen, with nothing in any log to say so.
+
+     2. A PRICE STOPS MATCHING STRIPE. The amounts in content/gift.ts describe
+        what those links charge; the subscription prices they were set from are
+        in content/app-prices.ts. The two files have no reason to know about
+        each other, so they are compared here. A page quoting CA$47 beside a
+        link that charges something else is the worst kind of wrong, because
+        the buyer only finds out at Stripe's own checkout.
+
+     3. THE PRODUCT GETS CALLED AN APP. Her instruction is that it is "an
+        online tool for parents", never "an app" or "a software". The one
+        allowed "app" on the page is inside app.truermeasure.com, which is an
+        address and not a description, so it comes out before the test. */
+{
+  const giftPath = join(OUT, "gift.html");
+  if (!existsSync(giftPath)) {
+    fail("gift.html is missing from the build");
+  } else {
+    const giftSource = readFileSync(
+      new URL("../content/gift.ts", import.meta.url),
+      "utf8",
+    );
+    const offers = [
+      ...giftSource.matchAll(
+        /term:\s*"([^"]+)",\s*amount:\s*([\d.]+),\s*display:\s*"([^"]+)",\s*href:\s*"([^"]+)"/g,
+      ),
+    ].map((m) => ({
+      term: m[1],
+      amount: Number(m[2]),
+      display: m[3],
+      href: m[4],
+    }));
+
+    /* FOUR, not "at least four": two regions times two lengths. Any other
+       count means the file's shape changed and everything below it is reading
+       the wrong thing, so it stops here rather than passing on part of it. */
+    if (offers.length !== 4) {
+      fail(
+        `content/gift.ts: expected four gift offers (two regions, one month ` +
+          `and one year each), found ${offers.length}. If the shape of that ` +
+          `file changed, this check cannot see the prices or the links.`,
+      );
+    } else {
+      const gift = readFileSync(giftPath, "utf8");
+
+      /* The site's own prices, per currency, read where they are written. */
+      const priceSource = readFileSync(
+        new URL("../content/app-prices.ts", import.meta.url),
+        "utf8",
+      );
+      const rows = [
+        ...priceSource.matchAll(
+          /\{\s*code:\s*"(CAD|USD)",\s*symbol:\s*"([^"]+)",\s*amount:\s*([\d.]+)/g,
+        ),
+      ].map((m) => ({ code: m[1], symbol: m[2], amount: Number(m[3]) }));
+      const discountMatch = /export const YEARLY_DISCOUNT = ([\d.]+);/.exec(planSource);
+
+      if (rows.length < 2 || !discountMatch) {
+        fail(
+          "cannot read the Canadian and United States prices or the yearly " +
+            "discount, so the gift amounts cannot be checked against them",
+        );
+      } else {
+        const discount = Number(discountMatch[1]);
+        const yearly = (monthly) =>
+          Math.round(monthly * 12 * (1 - discount) * 100) / 100;
+        const printed = (symbol, amount) =>
+          symbol + (Number.isInteger(amount) ? String(amount) : amount.toFixed(2));
+
+        for (const offer of offers) {
+          const row = rows.find((r) => offer.display.startsWith(r.symbol));
+          if (!row) {
+            fail(
+              `the gift price ${offer.display} uses a currency symbol that is ` +
+                `not one of the site's own`,
+            );
+            continue;
+          }
+          const expected = offer.term === "1 year" ? yearly(row.amount) : row.amount;
+          if (offer.amount !== expected) {
+            fail(
+              `the ${offer.term} gift in ${row.code} charges ${offer.amount}, ` +
+                `but the site's own price is ${expected}. Change it in Stripe ` +
+                `first, then in content/gift.ts; never the other way round.`,
+            );
+          }
+          if (offer.display !== printed(row.symbol, offer.amount)) {
+            fail(
+              `the gift page prints ${offer.display} for an amount of ` +
+                `${offer.amount}`,
+            );
+          }
+          /* The link and the price have to be on the page together: either one
+             without the other is a button whose cost nobody can read. */
+          const links = gift.split(offer.href).length - 1;
+          if (links === 0) fail(`gift.html is missing the ${offer.term} ${row.code} payment link`);
+          if (!gift.includes(offer.display)) {
+            fail(`gift.html does not print ${offer.display}`);
+          }
+        }
+      }
+
+      /* What the parent needs, which is the only part of this that happens off
+         this site. Without either half the code arrives with nowhere to go. */
+      if (!gift.includes("app.truermeasure.com")) {
+        fail("gift.html does not say where the parent redeems the code");
+      }
+      if (!gift.includes("Have a code?")) {
+        fail('gift.html does not name the "Have a code?" field the parent uses');
+      }
+
+      /* "An online tool for parents", and never an app or a software. */
+      const footerAt = gift.indexOf("<footer");
+      const words = (footerAt === -1 ? gift : gift.slice(0, footerAt))
+        .replace(/<script[\s\S]*?<\/script>/g, " ")
+        .replace(/<[^>]+>/g, " ")
+        .split("app.truermeasure.com")
+        .join(" ");
+      const banned = /\b(an app|the app|this app|our app|a software|the software)\b/i.exec(words);
+      if (banned) {
+        fail(
+          `gift.html calls the product "${banned[1]}". Her instruction of ` +
+            `23 December 2026: it is "an online tool for parents".`,
+        );
+      }
+
+      notes.push(`gift: ${offers.length} payment links, prices match the site's.`);
+    }
+  }
+}
+
 /* Where the founder's note sits on each home page.
    Compared inside the rendered body only: the React payload at the foot of the
    file repeats every string in source order, so searching the whole file would

@@ -105,6 +105,11 @@ export const ENGLISH_ONLY_PATHS = new Set([
   // /watch, the shareable video page of 17 December 2026: English only, no
   // French twin, so no toggle and no fr hreflang.
   "/watch",
+  // /gift, the one-time gift page of 23 December 2026. English only for the
+  // same reason, and with one of its own: the gift codes are emailed by hand,
+  // in English, so a French page would promise a French transaction nobody is
+  // set up to complete.
+  "/gift",
 ]);
 
 /**

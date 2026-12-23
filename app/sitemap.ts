@@ -54,6 +54,7 @@ const PAGES = [
   "/learn",
   "/inner-circle",
   "/watch",
+  "/gift",
   "/withdraw",
   "/terms-of-service",
   "/privacy",
