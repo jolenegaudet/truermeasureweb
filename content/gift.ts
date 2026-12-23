@@ -24,21 +24,46 @@
  * build when they drift. The fix for that failure is in Stripe first, here
  * second, never the other way round.
  *
- * ── ONE REGION IS ONE CARD ───────────────────────────────────────────────
+ * ── A VISITOR SEES ONE REGION, NOT TWO ───────────────────────────────────
  *
- * Her brief asked for "a clean Canada (CAD) / United States (USD) selector (or
- * two clear side-by-side cards/sections)". It is two cards. A selector would
- * be a control to learn before a stranger can read a price, and the page has
- * only four buttons on it; both regions fit side by side on a laptop and stack
- * on a phone. It also keeps the gift page clear of `data-tm-price`, the
- * attribute the home page's card uses, which app/globals.css HIDES until the
- * before-paint script names a currency. Nothing on this page depends on
- * JavaScript, a cookie or the edge function to be readable.
+ * Both regions were side by side until 23 December 2026, later the same day
+ * her brief changed it: "show only the visitor's local currency using the
+ * site's existing currency detection (data-tm-currency, same mechanism as the
+ * main pricing section on /)", and no manual switcher on this page.
+ *
+ * So each region's card is wrapped in `data-tm-price="CAD"` or
+ * `data-tm-price="USD"`, which is the attribute the home page's pricing card
+ * has used since 29 October. app/globals.css hides every one of them and
+ * reveals the one that matches `data-tm-currency` on <html>, which
+ * netlify/edge-functions/currency.ts stamps from the visitor's country before
+ * the page is delivered. Nothing new was built for this and nothing in that
+ * mechanism was touched.
+ *
+ * WHAT A VISITOR SEES IN EVERY CASE, which is the part worth being sure of:
+ *
+ *   Canada                  CAD stamped          the Canadian card
+ *   United States           USD stamped          the United States card
+ *   the euro area           folded to USD before paint (app/layout.tsx)
+ *   anywhere else           USD, by her rule of 4 November 2026
+ *   no attribute at all     the United States card, from the
+ *                           `html:not([data-tm-currency])` rule in the
+ *                           stylesheet. That is JavaScript switched off, or
+ *                           the edge function failing, and it is also what
+ *                           her brief asks for: "the US or elsewhere".
+ *
+ * BOTH CARDS ARE STILL IN THE HTML, and one is hidden. That is how the home
+ * page's prices have always worked and it is what "the same mechanism" means:
+ * the amount cannot be briefly wrong while JavaScript decides, because the
+ * stylesheet has already chosen before the first paint. A reader sees one
+ * region; somebody reading the source sees two.
  */
 
 export interface GiftOffer {
-  /** "month" or "year", as a reader sees it. */
+  /** The machine key: which of the site's two prices this offer must equal.
+      scripts/check-launch-build.mjs reads it, so it is not display copy. */
   term: "1 month" | "1 year";
+  /** What the option is called on the page, her naming of 23 December 2026. */
+  label: string;
   /** What the Payment Link charges, in the region's currency. */
   amount: number;
   /** The price as it is printed, the site's own symbols: CA$47, US$507.60. */
@@ -50,11 +75,15 @@ export interface GiftOffer {
 }
 
 export interface GiftRegion {
-  /** The card's heading. */
+  /** Where this card is for. Not printed: the note below says it in words. */
   name: string;
-  /** The currency, named rather than abbreviated into a symbol alone. */
+  /**
+   * The currency, and the value of the card's `data-tm-price` attribute. It
+   * has to match what the edge function stamps as `data-tm-currency`, or the
+   * stylesheet reveals nothing and the page shows no prices at all.
+   */
   currency: "CAD" | "USD";
-  /** One line under the heading, saying what the buyer is charged in. */
+  /** The one line that tells a buyer what they will be charged in. */
   note: string;
   offers: GiftOffer[];
 }
@@ -67,6 +96,7 @@ export const GIFT_REGIONS: GiftRegion[] = [
     offers: [
       {
         term: "1 month",
+        label: "1 Month Gift",
         amount: 47,
         display: "CA$47",
         href: "https://buy.stripe.com/9B6eVcgzbc7rfn5cMwe7m0b",
@@ -74,6 +104,7 @@ export const GIFT_REGIONS: GiftRegion[] = [
       },
       {
         term: "1 year",
+        label: "1 Year Gift",
         amount: 507.6,
         display: "CA$507.60",
         href: "https://buy.stripe.com/8x200i82F2wRb6P13Oe7m0d",
@@ -88,6 +119,7 @@ export const GIFT_REGIONS: GiftRegion[] = [
     offers: [
       {
         term: "1 month",
+        label: "1 Month Gift",
         amount: 47,
         display: "US$47",
         href: "https://buy.stripe.com/4gM4gy0Ad7Rb6QzdQAe7m0c",
@@ -95,6 +127,7 @@ export const GIFT_REGIONS: GiftRegion[] = [
       },
       {
         term: "1 year",
+        label: "1 Year Gift",
         amount: 507.6,
         display: "US$507.60",
         href: "https://buy.stripe.com/cNi9AS96Jc7rcaT6o8e7m0e",

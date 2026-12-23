@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { KeepCurrency } from "@/components/keep-currency";
 import { APP_HOST_LABEL, GIFT_REGIONS } from "@/content/gift";
 import { JOIN_HREF, notYetAvailable } from "@/content/availability";
 import { alternatesFor } from "@/content/i18n";
@@ -119,6 +120,11 @@ export default function GiftPage() {
 
   return (
     <>
+      {/* Renders nothing. Keeps the edge function's currency stamp on <html>,
+          which is the only thing deciding which region's prices a visitor
+          sees. See components/keep-currency.tsx. */}
+      <KeepCurrency />
+
       {/* 1. What this is */}
       <section className="mx-auto max-w-[920px] px-6 pb-[52px] pt-16 text-center md:px-10 md:pb-16 md:pt-24">
         <div className="mb-[22px] text-[12.5px] font-semibold uppercase tracking-[0.26em] text-rose">
@@ -199,10 +205,24 @@ export default function GiftPage() {
         </div>
       </section>
 
-      {/* 3. The two regions.
-          Side by side on a laptop, stacked on a phone, in the order her brief
-          listed them. Every button is one of her Stripe Payment Links and goes
-          straight to Stripe's own checkout. */}
+      {/* 3. The gift, priced where the visitor is.
+          One card, not two: her brief of 23 December 2026 asked for the
+          visitor's own currency and nothing else, through the detection the
+          home page already uses, and no switcher on this page.
+
+          data-tm-price is that mechanism. app/globals.css hides every element
+          carrying it and reveals the one matching data-tm-currency, which
+          netlify/edge-functions/currency.ts stamps on <html> before the page
+          is delivered. Both cards are in the HTML and one is shown, exactly as
+          the home page's three amounts have always worked: the stylesheet has
+          chosen before the first paint, so a price is never briefly wrong.
+
+          With no attribute at all, which is the edge function failing, the
+          stylesheet falls back to USD. That is her rule too: "the US or
+          elsewhere".
+
+          Every button is one of her Stripe Payment Links and goes straight to
+          Stripe's own checkout. */}
       <section className="bg-ghost px-6 py-16 md:px-10 md:py-[104px]">
         <div className="mx-auto max-w-[920px]">
           <div className="mx-auto mb-12 max-w-[620px] text-center md:mb-14">
@@ -210,28 +230,18 @@ export default function GiftPage() {
               className="font-heading mb-[18px] font-medium text-bark"
               style={{ fontSize: "clamp(28px,5vw,50px)", lineHeight: 1.08 }}
             >
-              Choose where you are.
+              Choose a month or a year.
             </h2>
             <p className="text-smoke" style={{ fontSize: 17, lineHeight: 1.7 }}>
-              The gift is the same either way. Only the currency you are charged
-              in changes.
+              One gift, one child, paid once.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2">
-            {GIFT_REGIONS.map((region) => (
-              <div
-                key={region.currency}
-                className="flex flex-col rounded-[2px] border border-border bg-parchment px-6 pb-9 pt-[42px] text-center md:px-9"
-              >
-                <div className="mb-3 text-[11.5px] font-semibold uppercase tracking-[0.26em] text-rose">
+          {GIFT_REGIONS.map((region) => (
+            <div key={region.currency} data-tm-price={region.currency}>
+              <div className="mx-auto flex max-w-[440px] flex-col rounded-[2px] border border-border bg-parchment px-6 pb-9 pt-[42px] text-center md:px-9">
+                <div className="mb-[18px] text-[11.5px] font-semibold uppercase tracking-[0.26em] text-rose">
                   {region.currency}
-                </div>
-                <div
-                  className="font-heading mb-[14px] font-medium text-bark"
-                  style={{ fontSize: 32, lineHeight: 1.06 }}
-                >
-                  {region.name}
                 </div>
                 <p className="mb-8 text-[14px] text-smoke">{region.note}</p>
 
@@ -242,7 +252,7 @@ export default function GiftPage() {
                       className="border-t border-border pt-5 first:border-t-0 first:pt-0"
                     >
                       <div className="font-heading text-[15px] uppercase tracking-[0.16em] text-dusk">
-                        {offer.term}
+                        {offer.label}
                       </div>
                       <div
                         className="font-heading mt-1 text-bark"
@@ -264,8 +274,8 @@ export default function GiftPage() {
                   Paid once. Nothing renews.
                 </p>
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
 
           {/* WHERE THE GIFT CANNOT BE REDEEMED YET.
               Both sentences are hers, from content/availability.ts, the same

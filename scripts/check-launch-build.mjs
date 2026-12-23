@@ -899,13 +899,14 @@ for (const [page, action, explanation, what] of actionFirst) {
     );
     const offers = [
       ...giftSource.matchAll(
-        /term:\s*"([^"]+)",\s*amount:\s*([\d.]+),\s*display:\s*"([^"]+)",\s*href:\s*"([^"]+)"/g,
+        /term:\s*"([^"]+)",\s*label:\s*"([^"]+)",\s*amount:\s*([\d.]+),\s*display:\s*"([^"]+)",\s*href:\s*"([^"]+)"/g,
       ),
     ].map((m) => ({
       term: m[1],
-      amount: Number(m[2]),
-      display: m[3],
-      href: m[4],
+      label: m[2],
+      amount: Number(m[3]),
+      display: m[4],
+      href: m[5],
     }));
 
     /* FOUR, not "at least four": two regions times two lengths. Any other
@@ -974,6 +975,52 @@ for (const [page, action, explanation, what] of actionFirst) {
           if (!gift.includes(offer.display)) {
             fail(`gift.html does not print ${offer.display}`);
           }
+          if (!gift.includes(offer.label)) {
+            fail(`gift.html does not name the ${offer.label} option`);
+          }
+        }
+      }
+
+      /* ONE REGION IS SHOWN, NOT TWO, from 23 December 2026. Her brief:
+         "show only the visitor's local currency using the site's existing
+         currency detection (data-tm-currency, same mechanism as the main
+         pricing section on /)", and no switcher on this page.
+
+         Three things have to hold together for that to work, and each of
+         them is in a different file, which is why they are checked here:
+
+           the cards carry data-tm-price, one per currency
+           app/globals.css hides those and reveals the matching one
+           a page with no attribute at all still shows United States prices
+
+         Lose any one and the page either shows both regions to everybody or,
+         worse, shows no prices at all while still looking finished. */
+      for (const currency of ["CAD", "USD"]) {
+        const marks = gift.split(`data-tm-price="${currency}"`).length - 1;
+        if (marks !== 1) {
+          fail(
+            `gift.html carries data-tm-price="${currency}" ${marks} time(s), ` +
+              `expected exactly one. Without it both regions show at once.`,
+          );
+        }
+      }
+      {
+        /* The stylesheet is read as source rather than out of the build's
+           hashed CSS file, which Tailwind rewrites on every change. What is
+           being checked is the rule somebody could delete, and that is here. */
+        const css = readFileSync(
+          new URL("../app/globals.css", import.meta.url),
+          "utf8",
+        );
+        if (!/\[data-tm-price\]\s*\{\s*display:\s*none/.test(css)) {
+          fail("app/globals.css no longer hides [data-tm-price], so every region shows at once");
+        }
+        if (!css.includes('html:not([data-tm-currency]) [data-tm-price="USD"]')) {
+          fail(
+            "app/globals.css has no fallback for a page with no currency " +
+              "attribute, so a visitor the edge function cannot place would " +
+              "see no gift prices at all",
+          );
         }
       }
 
