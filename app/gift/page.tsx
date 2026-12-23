@@ -10,9 +10,25 @@ import { alternatesFor } from "@/content/i18n";
  * has already approved.
  *
  * WHO IS READING. A grandparent, an aunt, a friend. Not a parent, and not
- * somebody who has read the rest of the site. So the page says what the thing
- * is before it says what it costs, and every sentence assumes the reader has
- * never heard of Truer Measure.
+ * somebody who has read the rest of the site, so every sentence assumes the
+ * reader has never heard of Truer Measure.
+ *
+ * THE ORDER, her instruction of 23 December 2026, the third change to this
+ * page that day: intro, then the two buttons, then how the gift works.
+ *
+ *   1 What this is       one paragraph, before any amount
+ *   2 The gift           the price and the two buttons, in the visitor's
+ *                        own currency, with the Québec and EU note
+ *   3 How the gift works the four steps, and the quantity line
+ *   4 /watch             the quiet way to look first
+ *
+ * It was 1, 3, 2, 4 for the first few hours: the four steps sat between the
+ * intro and the price. Her instruction moved the price up, so somebody who
+ * already knows they want to give this can press a button without reading
+ * past it, and the explanation is there underneath for somebody who does not.
+ * The copy did not change, only where the two sections sit, and the two
+ * background tones moved with them so the page keeps its rhythm: parchment,
+ * linen, ghost, linen.
  *
  * "AN ONLINE TOOL FOR PARENTS", her instruction, and never "an app" or "a
  * software". The only "app" on this page is inside app.truermeasure.com, which
@@ -158,54 +174,7 @@ export default function GiftPage() {
         </p>
       </section>
 
-      {/* 2. How the gift works */}
-      <section className="bg-linen px-6 py-16 md:px-10 md:py-[104px]">
-        <div className="mx-auto max-w-[820px]">
-          <h2
-            className="font-heading mb-12 text-center font-medium text-bark md:mb-14"
-            style={{ fontSize: "clamp(28px,5vw,50px)", lineHeight: 1.08 }}
-          >
-            How the gift works.
-          </h2>
-
-          <ol className="flex flex-col">
-            {steps.map(({ heading, body }, i) => (
-              <li
-                key={heading}
-                className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-1 border-t border-border py-7 md:gap-x-7"
-              >
-                <div
-                  className="font-heading text-rose"
-                  style={{ fontSize: 26, lineHeight: 1.1 }}
-                >
-                  {i + 1}
-                </div>
-                <div>
-                  <div className="font-heading mb-[10px] text-[21px] text-bark md:text-[23px]">
-                    {heading}
-                  </div>
-                  <p className="text-smoke" style={{ fontSize: 16.5, lineHeight: 1.75 }}>
-                    {body}
-                  </p>
-                </div>
-              </li>
-            ))}
-            <li className="border-t border-border" />
-          </ol>
-
-          {/* Her fourth rule, which is about the checkout rather than the gift,
-              so it sits under the list instead of inside it. */}
-          <p
-            className="mx-auto mt-10 max-w-[620px] text-center text-smoke"
-            style={{ fontSize: 16.5, lineHeight: 1.75 }}
-          >
-            Buying for more than one grandchild? You can change the quantity at
-            checkout. One gift covers one child.
-          </p>
-        </div>
-      </section>
-
-      {/* 3. The gift, priced where the visitor is.
+      {/* 2. The gift, priced where the visitor is.
           One card, not two: her brief of 23 December 2026 asked for the
           visitor's own currency and nothing else, through the detection the
           home page already uses, and no switcher on this page.
@@ -223,7 +192,7 @@ export default function GiftPage() {
 
           Every button is one of her Stripe Payment Links and goes straight to
           Stripe's own checkout. */}
-      <section className="bg-ghost px-6 py-16 md:px-10 md:py-[104px]">
+      <section className="bg-linen px-6 py-16 md:px-10 md:py-[104px]">
         <div className="mx-auto max-w-[920px]">
           <div className="mx-auto mb-12 max-w-[620px] text-center md:mb-14">
             <h2
@@ -293,6 +262,53 @@ export default function GiftPage() {
               {closed.join}
             </a>
             .
+          </p>
+        </div>
+      </section>
+
+      {/* 3. How the gift works */}
+      <section className="bg-ghost px-6 py-16 md:px-10 md:py-[104px]">
+        <div className="mx-auto max-w-[820px]">
+          <h2
+            className="font-heading mb-12 text-center font-medium text-bark md:mb-14"
+            style={{ fontSize: "clamp(28px,5vw,50px)", lineHeight: 1.08 }}
+          >
+            How the gift works.
+          </h2>
+
+          <ol className="flex flex-col">
+            {steps.map(({ heading, body }, i) => (
+              <li
+                key={heading}
+                className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-1 border-t border-border py-7 md:gap-x-7"
+              >
+                <div
+                  className="font-heading text-rose"
+                  style={{ fontSize: 26, lineHeight: 1.1 }}
+                >
+                  {i + 1}
+                </div>
+                <div>
+                  <div className="font-heading mb-[10px] text-[21px] text-bark md:text-[23px]">
+                    {heading}
+                  </div>
+                  <p className="text-smoke" style={{ fontSize: 16.5, lineHeight: 1.75 }}>
+                    {body}
+                  </p>
+                </div>
+              </li>
+            ))}
+            <li className="border-t border-border" />
+          </ol>
+
+          {/* Her fourth rule, which is about the checkout rather than the gift,
+              so it sits under the list instead of inside it. */}
+          <p
+            className="mx-auto mt-10 max-w-[620px] text-center text-smoke"
+            style={{ fontSize: 16.5, lineHeight: 1.75 }}
+          >
+            Buying for more than one grandchild? You can change the quantity at
+            checkout. One gift covers one child.
           </p>
         </div>
       </section>
