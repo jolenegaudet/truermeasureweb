@@ -24,19 +24,39 @@ const circleAccess = [
   "A voice in what Truer Measure builds next",
 ];
 
-/* THE FIVE MOMENTS, 18 December 2026.
-   Her brief named these five, in this order, out of the eight on
-   /the-truer-measure, and said to use "the exact copy already on
-   /the-truer-measure". Each string below is character for character the one in
+/* THE MOMENTS. Five on 18 December 2026, six and rebalanced on 29 December.
+
+   HER BRIEF OF 29 DECEMBER, in her words: "the examples only speak to parents
+   of kids who struggle. Rebalance them so a parent of a straight-A student or
+   a high-agency kid also sees themselves." She named these six and this order.
+   Two are new, two of the old five stayed where they were, and "When your
+   child shines everywhere except on paper" came out because, as she put it, it
+   overlaps with the report-card line.
+
+   THAT SPLITS THIS LIST FROM /the-truer-measure, which it did not do before.
+   The four that carried over are still character for character the strings in
    the `moments` array of app/the-truer-measure/page.tsx, curly quotes and the
-   en dash in "parent–teacher" included. If a line is ever reworded there, it
-   has to be reworded here too: they are two copies of one sentence, not two
-   sentences, and the home page is the one a stranger reads first. */
+   en dash in "parent–teacher" included, so rewording one there still means
+   rewording it here. The two new ones exist only here: her brief was for the
+   home page, and the product page keeps its eight in both languages. Neither
+   page is wrong, and the home page is now the shorter, broader door.
+
+   NO TERMINAL FULL STOPS, which is the one place these differ from the way she
+   typed them. Every line on the site, here and on the product page, is a
+   fragment without one, and four of these six are already on the page that
+   way. Punctuating the new two to match keeps the six consistent with each
+   other and with their twins; repunctuating the other four would be a change
+   to live copy she did not ask for.
+
+   "NO ONE ASKED FOR" AND NOT "no one asked them to", which is how she wrote
+   the third one. "them" there is the child, and her standing rule is that this
+   site never calls a child "they". The meaning is hers and unchanged. */
 const moments = [
   "When your child says, “I’m not smart.”",
+  "When straight A’s are all anyone sees",
+  "When your child starts something no one asked for",
   "When the report card doesn’t match the child you know",
   "Before a parent–teacher meeting",
-  "When your child shines everywhere except on paper",
   "When you notice something about your child you don’t want to forget",
 ];
 
