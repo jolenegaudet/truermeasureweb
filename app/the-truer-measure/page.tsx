@@ -72,14 +72,47 @@ const contrasts = [
    components/framework-list.tsx. The mapping, line by line, is in
    docs/framework-2026-11-02.md. */
 
+/* THE MOMENTS, rebalanced 29 December 2026 to match the home page.
+
+   HER BRIEF, written for the home page and then extended to this page in her
+   words: "Rebalance the product page list in English and French too." The
+   complaint it answers is that the examples "only speak to parents of kids who
+   struggle", so a parent of a straight-A student or a high-agency kid does not
+   see themselves.
+
+   TWO CAME IN, her wording: "When straight A’s are all anyone sees" and "When
+   your child starts something no one asked for". Both are already live on the
+   home page and are character for character the strings in the `moments` array
+   of app/page.tsx.
+
+   TWO WENT OUT. "When your child shines everywhere except on paper", because
+   she had already cut it from the home page as overlapping the report-card
+   line, and "When confidence drops", because it says what "I’m not smart" and
+   the hard-week line already say. That leaves eight, as before.
+
+   THE ORDER is the home page’s six in her order, with this page’s own two
+   slotted in: the scholarship line after the parent–teacher meeting, and the
+   hard week before the closing one. So the home list is now this list’s six,
+   in the same relative order, and rewording a line here still means rewording
+   it there.
+
+   NO TERMINAL FULL STOPS, as everywhere else on the site. Every line in this
+   list is a fragment, and the two new ones were punctuated to match rather
+   than the other six repunctuated to match the way she typed hers.
+
+   "NO ONE ASKED FOR" AND NOT "no one asked them to", which is how she wrote
+   it. "them" there is the child, and her standing rule is that this site never
+   calls a child "they".
+
+   app/fr/the-truer-measure/page.tsx carries the same eight in the same order. */
 const moments = [
+  "When your child says, “I’m not smart.”",
+  "When straight A’s are all anyone sees",
+  "When your child starts something no one asked for",
+  "When the report card doesn’t match the child you know",
   "Before a parent–teacher meeting",
   "Before applying for a program, team, or scholarship",
-  "When the report card doesn’t match the child you know",
-  "When your child shines everywhere except on paper",
-  "When confidence drops",
   "When a hard week starts to feel like a bad year",
-  "When your child says, “I’m not smart.”",
   "When you notice something about your child you don’t want to forget",
 ];
 

@@ -33,13 +33,13 @@ const circleAccess = [
    child shines everywhere except on paper" came out because, as she put it, it
    overlaps with the report-card line.
 
-   THAT SPLITS THIS LIST FROM /the-truer-measure, which it did not do before.
-   The four that carried over are still character for character the strings in
+   /the-truer-measure WAS REBALANCED TO MATCH on the same day, in English and
+   in French, on her instruction: "Rebalance the product page list in English
+   and French too." All six of these are character for character the strings in
    the `moments` array of app/the-truer-measure/page.tsx, curly quotes and the
-   en dash in "parent–teacher" included, so rewording one there still means
-   rewording it here. The two new ones exist only here: her brief was for the
-   home page, and the product page keeps its eight in both languages. Neither
-   page is wrong, and the home page is now the shorter, broader door.
+   en dash in "parent–teacher" included, and they sit there in this order, with
+   that page’s own two slotted in to make eight. Rewording a line in either
+   place means rewording it in the other, and in the French twin.
 
    NO TERMINAL FULL STOPS, which is the one place these differ from the way she
    typed them. Every line on the site, here and on the product page, is a

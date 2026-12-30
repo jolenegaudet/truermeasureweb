@@ -72,14 +72,22 @@ const contrasts = [
    components/framework-list.tsx. The mapping, line by line and in both
    languages, is in docs/framework-2026-11-02.md. */
 
+/* LES MOMENTS, rééquilibrés le 29 décembre 2026, en même temps que la version
+   anglaise. Les huit lignes et leur ordre suivent app/the-truer-measure/page.tsx,
+   où la raison du changement est expliquée au complet.
+
+   Deux lignes entrent, traduites ici pour la première fois : "When straight A’s
+   are all anyone sees" et "When your child starts something no one asked for".
+   Deux sortent : "Quand votre enfant brille partout sauf sur papier" et "Quand
+   la confiance tombe". */
 const moments = [
+  "Quand votre enfant dit : « Je ne suis pas bon. »",
+  "Quand tout le monde ne voit que les bonnes notes",
+  "Quand votre enfant lance quelque chose que personne ne lui a demandé",
+  "Quand le bulletin ne correspond pas à l’enfant que vous connaissez",
   "Avant une rencontre avec l’enseignante",
   "Avant une demande pour un programme, une équipe ou une bourse",
-  "Quand le bulletin ne correspond pas à l’enfant que vous connaissez",
-  "Quand votre enfant brille partout sauf sur papier",
-  "Quand la confiance tombe",
   "Quand une semaine difficile commence à ressembler à une mauvaise année",
-  "Quand votre enfant dit : « Je ne suis pas bon. »",
   "Quand vous remarquez chez votre enfant quelque chose que vous ne voulez pas oublier",
 ];
 
