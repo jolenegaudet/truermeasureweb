@@ -78,11 +78,13 @@ const contrasts = [
 
    Deux lignes entrent, traduites ici pour la première fois : "When straight A’s
    are all anyone sees" et "When your child starts something no one asked for".
+   "les notes parfaites" plutôt que "les bonnes notes" : choix de Jolene, le
+   30 décembre 2026, pour dire les notes au sommet et non les notes correctes.
    Deux sortent : "Quand votre enfant brille partout sauf sur papier" et "Quand
    la confiance tombe". */
 const moments = [
   "Quand votre enfant dit : « Je ne suis pas bon. »",
-  "Quand tout le monde ne voit que les bonnes notes",
+  "Quand tout le monde ne voit que les notes parfaites",
   "Quand votre enfant lance quelque chose que personne ne lui a demandé",
   "Quand le bulletin ne correspond pas à l’enfant que vous connaissez",
   "Avant une rencontre avec l’enseignante",
